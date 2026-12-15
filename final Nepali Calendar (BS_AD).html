@@ -99,6 +99,45 @@ input[type=number]{width:92px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--sf2);padding:5px;border-radius:14px;margin-bottom:12px}
 .seg button{border:0;background:transparent;min-height:40px;border-radius:10px}
 .seg button.on{background:var(--sf);box-shadow:var(--shadow);font-weight:700;color:var(--ac)}
+/* calendar views: year / month / week / day */
+.seg.seg4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg.seg4 button{padding:6px 4px;font-size:13px;min-height:40px}
+.calendar.yeargrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.calendar.weekgrid{gap:5px}
+.calendar.daygrid{display:block;margin-top:8px}
+.mcell{background:var(--sf);border:1px solid var(--bd);border-radius:13px;padding:7px 8px;display:flex;flex-direction:column;gap:4px;cursor:pointer;min-width:0;text-align:left}
+.mcell:hover{border-color:var(--ac2)}
+.mcell:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+.mcell.today{border-color:#e4bb4f;background:var(--tdy)}
+.mcell.sel{border-color:var(--ac2);box-shadow:0 0 0 2px var(--ac2) inset}
+.mch{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+.mch b{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mch small{color:var(--mu);font-size:9.5px;white-space:nowrap}
+.mgr{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;font-size:9.5px;text-align:center;line-height:1.55;font-variant-numeric:tabular-nums}
+.mgr span{border-radius:3px;padding:0 1px}
+.mgr span.mo{visibility:hidden}
+.mgr span.mh{color:var(--mu);font-size:8.5px;font-weight:700;line-height:1.3}
+.mgr span.md{display:block}
+.mgr span.wk{color:var(--rd)}
+.mgr span.hol{color:var(--rd);font-weight:700;background:rgba(196,38,46,.10)}
+.mgr span.has{background:var(--sf2);font-weight:700}
+.mgr span.today{box-shadow:0 0 0 1px #e4bb4f}
+.mgr span.sel{background:var(--ac2);color:#fff;font-weight:700;box-shadow:none}
+.mfoot{font-size:10px;color:var(--mu);min-height:1.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day.wkcell{min-height:104px;padding:5px 4px 4px}
+.day.wkcell b{font-size:16px}
+.day.wkcell>i{margin-top:0}
+.day .wlist{display:flex;flex-direction:column;gap:2px;margin-top:3px;width:100%;min-width:0}
+.day .wlist .wl{display:block;font-size:9.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:4px;padding:0 3px;background:var(--sf2);color:var(--tx);font-style:normal;margin:0}
+.dayagenda{display:flex;flex-direction:column;gap:6px}
+.dayagenda .dasum{background:var(--sf2);border-radius:12px;padding:9px 11px;font-size:13px;line-height:1.55}
+.dayagenda .da{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;padding:8px 10px;border-radius:11px;min-height:var(--tap);font-weight:500;background:var(--sf);border:1px solid var(--bd);cursor:pointer}
+.dayagenda .da:hover{border-color:var(--ac2)}
+.dayagenda .da s{width:8px;height:8px;border-radius:50%;flex:0 0 8px;margin-top:6px;display:block}
+.dayagenda .da div{flex:1;min-width:0}
+.dayagenda .da b{display:block;font-size:13.5px;font-weight:650;overflow-wrap:anywhere}
+.dayagenda .da em{display:block;font-style:normal;color:var(--mu);font-size:11px;margin-top:1px}
+.dayagenda .dact{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
 .field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
 .field label{font-size:12px;color:var(--mu);font-weight:600}
 .field input,.field select{width:100%;min-width:0}
@@ -166,6 +205,11 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
   .date-row{grid-template-columns:1fr 1fr 1fr;gap:6px}
   .monthbar{grid-template-columns:var(--tap) 1fr var(--tap);}
   .monthbar #ys{grid-column:1/-1;grid-row:2}
+  .calendar.yeargrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .mcell{padding:6px}
+  .mch b{font-size:11.5px}
+  .mgr{font-size:9px}
+  .day.wkcell{min-height:92px;padding:4px 3px}
   .iconbtn{padding:0 8px}
 }
 @media print{
@@ -273,6 +317,12 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
       <ul id="dueList"></ul>
     </div>
     <div class="card">
+      <div class="seg seg4" id="calSeg" role="tablist" aria-label="Calendar view" data-arien="Calendar view" data-arine="क्यालेन्डर दृश्य">
+        <button type="button" data-cv="year" data-en="Year" data-ne="वर्ष">Year</button>
+        <button type="button" data-cv="month" class="on" data-en="Month" data-ne="महिना">Month</button>
+        <button type="button" data-cv="week" data-en="Week" data-ne="हप्ता">Week</button>
+        <button type="button" data-cv="day" data-en="Day" data-ne="दिन">Day</button>
+      </div>
       <div class="monthbar">
         <button id="pv" class="iconbtn" aria-label="Previous month" data-arien="Previous month" data-arine="अघिल्लो महिना">‹</button>
         <select id="ms" aria-label="BS month" data-arien="BS month" data-arine="बि.सं. महिना"></select>
@@ -304,7 +354,7 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
       <div class="sub monthsum" id="sm"></div>
       <div class="weekdays" id="wh"></div>
       <div class="calendar" id="gr" role="grid" aria-label="Calendar days" data-arien="Calendar days" data-arine="क्यालेन्डर दिन"></div>
-      <div class="legend">
+      <div class="legend" id="calLegend">
         <span><i style="background:var(--tdy);border:1px solid #e4bb4f"></i><b data-en="Today" data-ne="आज">Today</b></span>
         <span><i style="background:var(--ac2)"></i><b data-en="Selected" data-ne="छानिएको">Selected</b></span>
         <span><i style="background:var(--rd)"></i><b data-en="Holiday / weekend" data-ne="बिदा / साप्ताहिक बिदा">Holiday / weekend</b></span>
@@ -316,7 +366,8 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
         <span><i style="background:#f57c00"></i><b data-en="Event" data-ne="कार्यक्रम">Event</b></span>
         <span><i style="background:#00897b"></i><b data-en="Leave" data-ne="बिदा (छुट्टी)">Leave</b></span>
       </div>
-      <div class="hint" style="text-align:center" data-en="Tap any date in the grid for a quick-entry form: income, expense, note, task, multi-day event, custom holiday, office leave or reminder." data-ne="ग्रिडको कुनै मितिमा ट्याप गर्दा छिटो प्रविष्टि फारम खुल्छ: आय, खर्च, नोट, काम, बहुदिने कार्यक्रम, आफ्नै बिदा, कार्यालय छुट्टी वा सम्झना।">Tap any date in the grid for a quick-entry form: income, expense, note, task, multi-day event, custom holiday, office leave or reminder.</div>
+      <div class="hint" id="calHint" style="text-align:center" data-en="Tap any date in the grid for a quick-entry form: income, expense, note, task, multi-day event, custom holiday, office leave or reminder." data-ne="ग्रिडको कुनै मितिमा ट्याप गर्दा छिटो प्रविष्टि फारम खुल्छ: आय, खर्च, नोट, काम, बहुदिने कार्यक्रम, आफ्नै बिदा, कार्यालय छुट्टी वा सम्झना।">Tap any date in the grid for a quick-entry form: income, expense, note, task, multi-day event, custom holiday, office leave or reminder.</div>
+      <div class="hint" id="calHintDyn" style="text-align:center" hidden></div>
     </div>
     <div class="card" id="quickCard">
       <div class="row" style="justify-content:center;margin-bottom:6px">
@@ -948,13 +999,170 @@ function monthSum(){
   el.innerHTML=`${t("Income","आय")} ${rs(a)} · ${t("Expense","खर्च")} ${rs(b)} · ${t("Balance","बाँकी")} ${rs(a-b)}`+(al.length?`<div class="over-txt">${al.map(esc).join(" · ")}</div>`:"");
 }
 
-/* ---------- calendar rendering ---------- */
-function render(){
-  today=calcToday();reidx();
-  if(Y<Y0)Y=Y0;if(Y>Y1)Y=Y1;if(!lens(Y))Y=today[0];
-  const Ls=lens(Y)||lens(today[0]);if(!Ls)return;
-  if(M<1)M=1;if(M>12)M=12;
+/* ---------- calendar rendering: year / month / week / day views ---------- */
+let CV=null;
+const CV_VIEWS=["year","month","week","day"];
+function cvInit(){
+  if(CV)return;
+  let v="month";
+  try{const s2=JSON.parse(localStorage.getItem("npc_cv")||'"month"');if(CV_VIEWS.indexOf(s2)>=0)v=s2}catch(e){}
+  CV=v;
+}
+function cvPaint(){
+  const seg=$("calSeg");if(!seg)return;
+  seg.querySelectorAll("[data-cv]").forEach(b=>{const on=b.dataset.cv===CV;b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false")});
+  const prevNext={
+    year:[t("Previous year","अघिल्लो वर्ष"),t("Next year","पछिल्लो वर्ष")],
+    month:[t("Previous month","अघिल्लो महिना"),t("Next month","पछिल्लो महिना")],
+    week:[t("Previous week","अघिल्लो हप्ता"),t("Next week","पछिल्लो हप्ता")],
+    day:[t("Previous day","अघिल्लो दिन"),t("Next day","पछिल्लो दिन")]
+  }[CV]||["",""];
+  const p=$("pv"),nx=$("nx");
+  if(p){p.setAttribute("aria-label",prevNext[0]);p.title=prevNext[0]}
+  if(nx){nx.setAttribute("aria-label",prevNext[1]);nx.title=prevNext[1]}
+  const mh=$("calHint"),mhD=$("calHintDyn"),lg=$("calLegend"),wh=$("wh");
+  if(mh)mh.hidden=CV!=="month";
+  if(mhD){
+    if(CV==="month"){mhD.hidden=true;mhD.textContent=""}
+    else{
+      mhD.hidden=false;
+      mhD.textContent=CV==="year"
+        ?t("Tap a month to open its days (mini rows are Sunday → Saturday). Tap a day number to jump straight to that day.","महिनामा ट्याप गरेर दिन खोल्नुहोस् (सानो पङ्क्ति आइतबार → शनिबार)। दिनको अंकमा ट्याप गरेर सिधै त्यो दिनमा जानुहोस्।")
+        :CV==="week"
+        ?t("Tap any day to add an entry for that date. Use ‹ › to move a week at a time.","कुनै दिनमा ट्याप गरेर त्यो मितिको प्रविष्टि थप्नुहोस्। हप्ता सार्न ‹ › चलाउनुहोस्।")
+        :t("Everything saved on the selected date. Tap an entry to edit it, or use Quick add.","छानिएको मितिमा सुरक्षित सबै। सम्पादन गर्न प्रविष्टिमा ट्याप गर्नुहोस्, वा छिटो थप्नुहोस् चलाउनुहोस्।");
+    }
+  }
+  if(lg)lg.hidden=(CV==="year"||CV==="day");
+  if(wh)wh.hidden=(CV==="year"||CV==="day");
+}
+function cvSet(v){
+  cvInit();
+  if(CV_VIEWS.indexOf(v)<0)return;
+  CV=v;
+  try{localStorage.setItem("npc_cv",JSON.stringify(CV))}catch(e){}
+  render();syncDatePickerBoxes();
+}
+function cvWeekStart(k){const ts=bsTs(k);if(ts===null)return dk(...today);return shiftBs(k,-weekdayOf(ts))}
+function cvAdRange(s,e){if(s===null||e===null)return "";const d1=new Date(s),d2=new Date(e);return AM[d1.getUTCMonth()]+" "+d1.getUTCFullYear()+" – "+AM[d2.getUTCMonth()]+" "+d2.getUTCFullYear()}
+function cvSumRange(a,b){
+  let inc=0,ex=0;let k=a,g=0;
+  while(k<=b&&g++<800){
+    itemsOn(k).forEach(({i,occ})=>{if(i.type==="txn"&&oState(i,occ)!=="s"){if(i.kind==="income")inc+=i.amount;else ex+=i.amount}});
+    if(k===b)break;
+    const nk=shiftBs(k,1);if(nk<=k)break;k=nk;
+  }
+  return {inc,ex};
+}
+function cvShort(x){
+  const i=x.i;
+  if(i.type==="txn")return (i.kind==="income"?"+":"−")+" "+rs(i.amount)+(i.text?" "+i.text:"");
+  if(i.type==="event")return "📌 "+(i.text||"");
+  if(i.type==="leave")return "🏖 "+(i.text||t("Office leave","कार्यालय छुट्टी"));
+  if(i.type==="task")return (oState(i,x.occ)==="d"?"✓ ":"☑ ")+(i.time?n(i.time)+" ":"")+(i.text||"");
+  if(i.type==="note")return "📝 "+(i.text||"");
+  if(i.type==="bday")return "🎂 "+(i.text||"");
+  if(i.type==="shop")return "🛒 "+(i.text||"");
+  return i.text||"";
+}
+function cvStep(d){
+  cvInit();
+  if(CV==="month"){go(d);return}
+  if(CV==="year"){let y=Y+d;if(y<Y0)y=Y0;if(y>Y1)y=Y1;if(y===Y){toast(t("Reached the supported range","समर्थित दायराको सीमामा पुगियो"));return}Y=y;SEL=[Y,M,Math.min(SEL[2],lens(Y)[M-1])];render();syncDatePickerBoxes();return}
+  const step=CV==="week"?7*d:d;
+  const nk=shiftBs(dk(...SEL),step);
+  if(nk===dk(...SEL)){toast(t("Reached the supported range","समर्थित दायराको सीमामा पुगियो"));return}
+  const b=ad2bs(bsTs(nk));if(!b)return;
+  Y=b[0];M=b[1];SEL=[...b];
+  render();syncDatePickerBoxes();
+}
+const WDSHORT=["S","M","T","W","T","F","S"],WDNE_SHORT=["आ","सो","मं","बु","बि","शु","श"];
+function renderCalYear(Ls){
+  const y=Y,hm=hmap(y),selK=dk(...SEL),tk=dk(...today),s=bs2ad(y,1,1),e=bs2ad(y,12,Ls[11]);
+  $("ti").textContent=n(y)+" "+t("BS","बि.सं.");
+  $("su").textContent=cvAdRange(s,e)+" AD · "+n(sum(Ls))+" "+t("days","दिन");
+  const tot=cvSumRange(dk(y,1,1),dk(y,12,Ls[11])),smEl=$("sm");
+  if(smEl)smEl.innerHTML=(tot.inc||tot.ex)?`${t("Income","आय")} ${rs(tot.inc)} · ${t("Expense","खर्च")} ${rs(tot.ex)} · ${t("Balance","बाँकी")} ${rs(tot.inc-tot.ex)}`:"";
+  let h="";
+  for(let m=1;m<=12;m++){
+    const len=Ls[m-1],mst=bs2ad(y,m,1),w0=weekdayOf(mst);
+    let cells="",hol=0,evn=0,hasToday=false,hasSel=false;
+    WDSHORT.forEach((x,i)=>{cells+=`<span class="mh${i===6||i===0?" wk":""}">${np?WDNE_SHORT[i]:x}</span>`});
+    for(let i=0;i<w0;i++)cells+='<span class="mo"></span>';
+    for(let d=1;d<=len;d++){
+      const k=dk(y,m,d),ts=mst+(d-1)*DAY,dow=(w0+d-1)%7,wk=isWeekend(dow,ts),hn=hm[m*100+d];
+      if(hn)hol++;
+      const cnt=itemsOn(k).length;if(cnt)evn++;
+      if(k===tk)hasToday=true;if(k===selK)hasSel=true;
+      const cl=["md",wk?"wk":"",hn?"hol":"",cnt?"has":"",k===tk?"today":"",k===selK?"sel":""].filter(Boolean).join(" ");
+      cells+=`<span class="${cl}" data-cd="${k}" title="${esc(bsPretty(k)+" · "+(np?WDNE[dow]:WDEN[dow])+(hn?" · "+hn[0]:""))}">${n(d)}</span>`;
+    }
+    const mc=["mcell",hasToday?"today":"",hasSel?"sel":""].filter(Boolean).join(" ");
+    const foot=[hol?`🎉 ${n(hol)}`:"",evn?`${n(evn)} ${t("marked","चिन्हित")}`:""].filter(Boolean).join(" · ");
+    h+=`<div class="${mc}" data-cm="${m}" role="button" tabindex="0" aria-label="${esc(MN[m-1][L()]+" "+n(y)+" · "+n(len)+" "+t("days","दिन"))}"><div class="mch"><b>${MN[m-1][L()]}</b><small>${n(len)} ${t("d","दि")}</small></div><div class="mgr">${cells}</div><div class="mfoot">${foot||"&nbsp;"}</div></div>`;
+  }
+  const gr=$("gr");gr.className="calendar yeargrid";gr.innerHTML=h;
+}
+function renderCalWeek(Ls){
+  const selK=dk(...SEL),ws=cvWeekStart(selK),tk=dk(...today);
+  if(bsTs(ws)===null){$("gr").className="calendar weekgrid";$("gr").innerHTML="";return}
+  const ds=[];for(let i=0;i<7;i++){const k=shiftBs(ws,i);if(ds.length&&k===ds[ds.length-1])break;ds.push(k)}
+  const we=ds[ds.length-1],s=bsTs(ws),e=bsTs(we);
+  $("ti").textContent=t("Week","हप्ता")+" · "+n(bsStr(ws))+" – "+n(bsStr(we));
+  $("su").textContent=(s!==null&&e!==null?adPretty(s)+" – "+adPretty(e)+" AD · ":"")+n(ds.length)+" "+t("days","दिन");
+  const tot=cvSumRange(ws,we),smEl=$("sm");
+  if(smEl)smEl.innerHTML=(tot.inc||tot.ex)?`${t("Income","आय")} ${rs(tot.inc)} · ${t("Expense","खर्च")} ${rs(tot.ex)} · ${t("Balance","बाँकी")} ${rs(tot.inc-tot.ex)}`:"";
+  $("wh").innerHTML=WDEN.map((x,i)=>{const k=ds[i],wkk=k!==undefined&&isWeekend(i,bsTs(k));return `<div class="wd${wkk?" wk":""}"${np?' lang="ne"':""}>${np?WDNE[i]:x}</div>`}).join("");
+  let h="";
+  ds.forEach(k=>{
+    const [yy,mm,dd]=kparts(k),ts=bsTs(k),dow=weekdayOf(ts),wk=isWeekend(dow,ts),hn=hmap(yy)[mm*100+dd]||[],its=itemsOn(k);
+    const insp=its.some(x=>{const i=x.i;return (i.type==="event"||i.type==="leave")&&isSpan(i)&&i.date<k&&k<=i.endDate});
+    const cl=["day","wkcell",dow===6?"sat":dow===0?"sun":"",wk?"weekend":"",hn.length?"hol":"",k===tk?"today":"",k===selK?"sel":"",insp?"insp":""].filter(Boolean).join(" ");
+    const dt=new Date(ts);
+    let body="";
+    if(hn.length)body+=`<i>${esc(hn[0])}</i>`;
+    if(its.length){
+      body+=`<span class="wlist">`+its.slice(0,3).map(x=>`<span class="wl" style="border-left:3px solid ${IC[x.i.type]}" title="${esc(cvShort(x))}">${esc(cvShort(x))}</span>`).join("")+(its.length>3?`<span class="wl">+${n(its.length-3)} ${t("more","थप")}</span>`:"")+`</span>`;
+    }
+    const mTag=(mm!==M||yy!==Y)?MN[mm-1][L()]+" ":"";
+    h+=`<div class="${cl}" data-k="${k}" role="gridcell" tabindex="0" aria-label="${esc(bsPretty(k)+" · "+(np?WDNE[dow]:WDEN[dow])+(hn.length?" · "+hn[0]:""))}"><b>${n(dd)}</b><small>${mTag+dt.getUTCDate()+" "+AM[dt.getUTCMonth()]}</small>${body}</div>`;
+  });
+  const gr=$("gr");gr.className="calendar weekgrid";gr.innerHTML=h;
+}
+function renderCalDay(Ls){
+  const [y,m,d]=SEL,k=dk(y,m,d),ts=bsTs(k),dt=new Date(ts),pm=PM[k],hn=hmap(y)[m*100+d]||[],dow=weekdayOf(ts),wk=isWeekend(dow,ts),its=itemsOn(k);
+  $("ti").textContent=n(d)+" "+MN[m-1][L()]+" "+n(y)+" "+t("BS","बि.सं.");
+  $("su").textContent=(np?WDNE[dow]+" · ":"")+WDEN[dow]+", "+dt.getUTCDate()+" "+AM[dt.getUTCMonth()]+" "+dt.getUTCFullYear()+" AD";
+  const smEl=$("sm");if(smEl)smEl.innerHTML="";
+  const tot=cvSumRange(k,k);
+  const lines=[];
+  if(tot.inc||tot.ex)lines.push(`<b>${t("Income","आय")} ${rs(tot.inc)} · ${t("Expense","खर्च")} ${rs(tot.ex)} · ${t("Balance","बाँकी")} ${rs(tot.inc-tot.ex)}</b>`);
+  if(hn.length)lines.push(`<span style="color:var(--rd);font-weight:700">🎉 ${hn.map(esc).join(" · ")}</span>`);
+  else if(wk)lines.push(`<span style="color:var(--rd)">${t("Weekend holiday","साप्ताहिक बिदा")} (${dow===6?t("Saturday","शनिबार"):t("Sunday","आइतबार")})</span>`);
+  if(pm&&pm.t)lines.push(`${t("Tithi","तिथि")}: <b>${esc(pm.t)}</b>${pm.f?" · "+esc(pm.f):""}`);
+  let h='<div class="dayagenda">';
+  if(lines.length)h+=`<div class="dasum">${lines.join("<br>")}</div>`;
+  if(its.length){
+    its.forEach(({i,occ})=>{
+      const st=oState(i,occ),rec=itemRec(i);
+      const meta=[qdTypeLabel(i.type)];
+      if(i.time&&(i.type==="task"||i.type==="event"))meta.push(n(i.time));
+      if(i.type==="txn"&&i.cat)meta.push(esc(catName(i.cat)));
+      if((i.type==="event"||i.type==="leave")&&isSpan(i))meta.push("↔ "+n(bsStr(i.date))+" → "+n(bsStr(i.endDate)));
+      if(rec&&i.type!=="bday")meta.push("↻ "+esc(recLabel(rec)));
+      if(st==="d")meta.push(t("done","सम्पन्न"));
+      if(st==="s")meta.push(t("skipped","छोडिएको"));
+      h+=`<button type="button" class="da" data-dedit="${i.id}"><s style="background:${IC[i.type]}"></s><div><b class="${st==="d"||st==="s"?"dn":""}">${esc(cvShort({i,occ}))}</b><em>${meta.join(" · ")}</em></div></button>`;
+    });
+  }else{
+    h+=`<div class="hint" style="margin:0;text-align:left">${t("Nothing saved on this date yet.","यो मितिमा अहिलेसम्म केही छैन।")}</div>`;
+  }
+  h+=`<div class="dact"><button type="button" class="p" id="calDayAdd">➕ ${t("Quick add","छिटो थप्नुहोस्")}</button>${pm&&pm.t?`<button type="button" id="calDayPan">🕉 ${t("Panchanga","पञ्चाङ्ग")}</button>`:""}</div></div>`;
+  const gr=$("gr");gr.className="calendar daygrid";gr.innerHTML=h;
+}
+function renderCalMonth(Ls){
   const len=Ls[M-1],st=bs2ad(Y,M,1),w=weekdayOf(st),hm=hmap(Y);
+  const gr0=$("gr");gr0.className="calendar";
   $("ti").textContent=MN[M-1][L()]+" "+n(Y);
   const e=new Date(st+(len-1)*DAY),s=new Date(st);
   $("su").textContent=AM[s.getUTCMonth()]+" "+s.getUTCFullYear()+(s.getUTCMonth()!==e.getUTCMonth()?" – "+AM[e.getUTCMonth()]+" "+e.getUTCFullYear():"");
@@ -973,6 +1181,19 @@ function render(){
     h+=`<div class="${cl}" data-d="${d}" role="gridcell" tabindex="0" aria-label="${esc(bsPretty(dk(Y,M,d))+" · "+(hn?hn[0]:"")+(wk?" · "+t("weekend","साप्ताहिक बिदा"):""))}" title="${tip}"><b>${n(d)}</b><small>${adDay===1?AM[dt.getUTCMonth()]+" 1":adDay}</small>${pm&&pm.t?`<span class="tt">${esc(pm.t)}</span>`:""}${dots(Y,M,d)}${(()=>{const sp=itsD.filter(x=>{const i=x.i;return (i.type==="event"||i.type==="leave")&&i.date===kk&&(isSpan(i)||i.type==="leave")});return sp.length?`<span class="tchips">${sp.slice(0,2).map(x=>`<s style="background:${IC[x.i.type]}" title="${esc(x.i.text)}">${esc(x.i.text.slice(0,6))}</s>`).join("")}</span>`:""})()}${hn?`<i>${esc(hn[0].split(",")[0])}</i>`:wk?`<i>${t("Holiday","बिदा")}</i>`:(itsD.length?`<i style="color:var(--mu)">${esc((itsD[0].i.type==="txn"?(itsD[0].i.text||(itsD[0].i.kind==="income"?t("Income","आय"):t("Expense","खर्च"))):itsD[0].i.text).slice(0,10))}</i>`:"")}</div>`;
   }
   $("gr").innerHTML=h;
+}
+function render(){
+  today=calcToday();reidx();
+  if(Y<Y0)Y=Y0;if(Y>Y1)Y=Y1;if(!lens(Y))Y=today[0];
+  const Ls=lens(Y)||lens(today[0]);if(!Ls)return;
+  if(M<1)M=1;if(M>12)M=12;
+  if(parseBs(bsStr(dk(...SEL)))===null)SEL=[Y,M,Math.min(Math.max(SEL[2]||1,1),Ls[M-1])];
+  cvInit();cvPaint();
+  const grEl=$("gr");if(grEl)grEl.setAttribute("role",CV==="day"?"region":"grid");
+  if(CV==="year")renderCalYear(Ls);
+  else if(CV==="week")renderCalWeek(Ls);
+  else if(CV==="day")renderCalDay(Ls);
+  else renderCalMonth(Ls);
   $("ms").value=M;$("ys").value=Y;
   syncTodayBar();
   info();hol();up();upn();renderDue();updateNotifBanner();
@@ -1114,14 +1335,44 @@ $("info").onclick=async e=>{
   }
   await addItem(o);render();
 };
-$("gr").onclick=e=>{const c=e.target.closest(".day");if(c&&c.dataset.d){SEL=[Y,M,+c.dataset.d];render();syncDatePickerBoxes();qdOpen(SEL)}};
-$("gr").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){const c=e.target.closest(".day");if(c&&c.dataset.d){e.preventDefault();SEL=[Y,M,+c.dataset.d];render();syncDatePickerBoxes();qdOpen(SEL)}}};
+$("calSeg").onclick=e=>{const b=e.target.closest("[data-cv]");if(b)cvSet(b.dataset.cv)};
+$("gr").onclick=e=>{
+  const x=e.target;
+  if(x.id==="calDayAdd"||x.closest("#calDayAdd")){qdOpen(SEL);return}
+  if(x.id==="calDayPan"||x.closest("#calDayPan")){panShow(SEL);setTab("panchanga");return}
+  const de=x.closest("[data-dedit]");
+  if(de){
+    const it=IT.find(i=>String(i.id)===de.dataset.dedit);
+    if(it){EDIT=it;info();if($("tx")&&$("tx").scrollIntoView)$("tx").scrollIntoView({behavior:"smooth",block:"center"})}
+    return;
+  }
+  const cd=x.closest("[data-cd]");
+  if(cd){
+    const k=+cd.dataset.cd,b=ad2bs(bsTs(k));
+    if(b){Y=b[0];M=b[1];SEL=[...b];cvSet("day")}
+    return;
+  }
+  const cm=x.closest("[data-cm]");
+  if(cm){M=+cm.dataset.cm;cvSet("month");return}
+  const c=x.closest(".day");
+  if(c&&c.dataset.k){const k=+c.dataset.k,b=ad2bs(bsTs(k));if(b){SEL=[...b];Y=b[0];M=b[1];render();syncDatePickerBoxes();qdOpen(SEL)}return}
+  if(c&&c.dataset.d){SEL=[Y,M,+c.dataset.d];render();syncDatePickerBoxes();qdOpen(SEL)}
+};
+$("gr").onkeydown=e=>{
+  if(e.key!=="Enter"&&e.key!==" ")return;
+  const c=e.target.closest(".day,[data-cm]");
+  if(!c)return;
+  e.preventDefault();
+  if(c.dataset.cm){M=+c.dataset.cm;cvSet("month");return}
+  if(c.dataset.k){const k=+c.dataset.k,b=ad2bs(bsTs(k));if(b){Y=b[0];M=b[1];SEL=[...b];render();syncDatePickerBoxes();qdOpen(SEL)}return}
+  if(c.dataset.d){SEL=[Y,M,+c.dataset.d];render();syncDatePickerBoxes();qdOpen(SEL)}
+};
 function go(d){M+=d;if(M<1){M=12;Y--}if(M>12){M=1;Y++}if(Y<Y0){Y=Y0;M=1}if(Y>Y1){Y=Y1;M=12}render();syncDatePickerBoxes()}
-$("pv").onclick=()=>go(-1);$("nx").onclick=()=>go(1);
+$("pv").onclick=()=>cvStep(-1);$("nx").onclick=()=>cvStep(1);
 $("td").onclick=()=>{today=calcToday();Y=today[0];M=today[1];SEL=[...today];render()};
 $("pickBtn").onclick=()=>{$("bsPick").hidden=!$("bsPick").hidden};
-$("ms").onchange=e=>{M=+e.target.value;render();syncDatePickerBoxes()};
-$("ys").onchange=e=>{Y=+e.target.value;render();syncDatePickerBoxes()};
+$("ms").onchange=e=>{cvInit();M=+e.target.value;if(CV==="year"){cvSet("month");return}if(CV==="week"||CV==="day"){SEL=[Y,M,Math.min(SEL[2],lens(Y)[M-1])]}render();syncDatePickerBoxes()};
+$("ys").onchange=e=>{cvInit();Y=+e.target.value;if(CV==="week"||CV==="day"){SEL=[Y,M,Math.min(SEL[2],lens(Y)[M-1])]}render();syncDatePickerBoxes()};
 
 
 /* ---------- quick-entry dialog (tap a date in the grid) ---------- */
@@ -1297,7 +1548,7 @@ function syncDatePickerBoxes(){
 function pkSyncFromBs(){const y=+$("pkY").value,m=+$("pkM").value,d=+$("pkD").value,ts=bs2ad(y,m,d);if(ts!==null){$("pkAD").value=new Date(ts).toISOString().slice(0,10);$("pkADHint").textContent="BS: "+bsPretty(dk(y,m,d))}}
 $("pkY").onchange=$("pkM").onchange=()=>{fillDaySelect("pkD",+$("pkY").value,+$("pkM").value,1);pkSyncFromBs()};
 $("pkD").onchange=pkSyncFromBs;
-$("pkGo").onclick=()=>{const y=+$("pkY").value,m=+$("pkM").value,d=+$("pkD").value;Y=y;M=m;SEL=[y,m,d];$("bsPick").hidden=true;render()};
+$("pkGo").onclick=()=>{const y=+$("pkY").value,m=+$("pkM").value;const Ls=lens(y);const d=Math.min(Math.max(+$("pkD").value||1,1),Ls?Ls[m-1]:30);Y=y;M=m;SEL=[y,m,d];$("bsPick").hidden=true;render();syncDatePickerBoxes()};
 $("pkToday").onclick=()=>{$("pkY").value=today[0];$("pkM").value=today[1];fillDaySelect("pkD",today[0],today[1],today[2]);$("pkAD").value=adStr(dk(...today));$("pkADHint").textContent="Today: "+bsPretty(dk(...today))};
 $("pkAD").onchange=()=>{const ts=parseAdInput($("pkAD").value);const b=ts===null?null:ad2bs(ts);if(!b){$("pkADHint").textContent="Date outside supported range (BS 2000–2199).";return}$("pkY").value=b[0];$("pkM").value=b[1];fillDaySelect("pkD",b[0],b[1],b[2]);$("pkADHint").textContent="BS: "+bsPretty(dk(...b))};
 
@@ -2464,7 +2715,7 @@ if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.se
 })();
 
 window.NPCal={Y0,Y1,S,MN,WDEN,WDNE,lens,sum,bs2ad,ad2bs,calcToday,shiftBs,bdayIn,isWeekend,parseBs,parseAdInput,adStr,adPretty,bsPretty,bsStr,dk,sc2ad:null,computeAge,normalizeItem,cleanHList,okLens,parseMonth,sig,bs2adFor:bs2ad,occAt,occList,nextOcc,itemRec,itemsOn,cleanCat,budgetAlerts,countWork,buildICS,dayShareText,astroDay,sunTimes,applyLang,spanDays,itemEnd,isSpan,holSetBetween,leaveSetBetween};
-window.NPCal.app={get today(){return today},get Y(){return Y},get M(){return M},get SEL(){return SEL},get IT(){return IT},get H(){return H},get OV(){return OV},get PM(){return PM},get BUD(){return BUD},get OCC(){return OCC},get NOTIF(){return NOTIF},get SNOOZE(){return SNOOZE},get VIS(){return VIS},get EDIT(){return EDIT},render,renderPlanner,renderBudgets,renderReports,renderNotifHist,setTab,initConverter,initBudgets,initPan,initWorkdays,fillSet,fillBsSelects,fillDaySelect,up,upn,hol,info,applyFilter,filterItems,filterState,workCalc,panShow,printMonth,buildICS,dayShareText,checkReminders,fireNotif,snooze,dueList,shareText,sharePng,applyLang,qdOpen,qdClose,qdRender,qdSave,get QD(){return QD},holSetBetween,leaveSetBetween,spanDays,itemEnd,isSpan,converterState:()=>({convMode,dobMode,asMode})};
+window.NPCal.app={get today(){return today},get Y(){return Y},get M(){return M},get SEL(){return SEL},get IT(){return IT},get H(){return H},get OV(){return OV},get PM(){return PM},get BUD(){return BUD},get OCC(){return OCC},get NOTIF(){return NOTIF},get SNOOZE(){return SNOOZE},get VIS(){return VIS},get EDIT(){return EDIT},render,renderPlanner,renderBudgets,renderReports,renderNotifHist,setTab,initConverter,initBudgets,initPan,initWorkdays,fillSet,fillBsSelects,fillDaySelect,up,upn,hol,info,applyFilter,filterItems,filterState,workCalc,panShow,printMonth,buildICS,dayShareText,checkReminders,fireNotif,snooze,dueList,shareText,sharePng,applyLang,qdOpen,qdClose,qdRender,qdSave,get QD(){return QD},get CV(){return CV},cvSet,cvStep,cvWeekStart,cvSumRange,holSetBetween,leaveSetBetween,spanDays,itemEnd,isSpan,converterState:()=>({convMode,dobMode,asMode})};
 init().then(()=>{
   today=calcToday();Y=Math.min(Y1,Math.max(Y0,today[0]));M=today[1];SEL=[...today];
   fill();applyLang();render();syncDatePickerBoxes();renderNotifHist();tick();syncStatus();renderDataSummary();autoSync();
