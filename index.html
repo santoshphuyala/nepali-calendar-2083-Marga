@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f4e8c">
 <title>Nepali Calendar · BS 2000–2199</title>
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{
   --bg:#f8f5ef;--sf:#fff;--sf2:#f2ede4;--tx:#1c1a17;--mu:#69635b;--bd:#e3dbcf;
@@ -143,58 +144,133 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
   .monthbar #ys{grid-column:1/-1;grid-row:2}
   .iconbtn{padding:0 8px}
 }
-@media print{.tabs,.topbar .iconbtn,.row{display:none!important}main{max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid}}
+@media print{
+  .tabs,.topbar,.no-print,.seg,#toasts,.toastwrap,.todaybar,#notifBanner{display:none!important}
+  main{max-width:none;padding:0}
+  .card{box-shadow:none;break-inside:avoid}
+  .print-only{display:block!important}
+  body.printing main>*:not(#printArea){display:none!important}
+  body.printing #printArea{display:block!important}
+  #printArea{display:none}
+  #v-reports .row,#v-reports .seg{display:none!important}
+}
+.print-only{display:none}
+.todaybar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:var(--sf);border:1px solid var(--bd);border-radius:999px;padding:6px 14px;margin:4px 0 6px;cursor:pointer;font-size:13px;box-shadow:var(--shadow);text-align:center}
+.todaybar b{font-weight:750;color:var(--ac)}
+.todaybar span{color:var(--mu)}
+.todaybar:hover{border-color:var(--ac2)}
+#printArea{color:#000;background:#fff}
+#printArea .pcal{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:8px}
+#printArea .pcal th{border:1px solid #999;padding:4px;font-size:11px;background:#f0f0f0}
+#printArea .pcal td{border:1px solid #999;height:84px;vertical-align:top;padding:4px;font-size:11px;line-height:1.25;width:14.28%}
+#printArea .pcal td .pd{font-size:16px;font-weight:700}
+#printArea .pcal td .pa{color:#555;font-size:9px}
+#printArea .pcal td .pt{color:#333;font-size:9px;display:block}
+#printArea .pcal td .ph{color:#b00;font-size:9px;display:block;font-weight:600}
+#printArea .pcal td .pe{font-size:9px;display:block;color:#222;overflow-wrap:anywhere}
+#printArea .pcal td.off{background:#f7f7f7}
+#printArea .pcal td.we .pd,#printArea .pcal td.hol .pd{color:#b00}
+#printArea h2{margin:0}
+#printArea .phlist{margin-top:14px}
+#printArea .phlist table{width:100%;border-collapse:collapse;font-size:11px}
+#printArea .phlist th,#printArea .phlist td{border:1px solid #999;padding:4px 6px;text-align:left}
+.sharecard{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pan-astro{font-size:12px;color:var(--mu);margin-top:6px}
+.notifitem{font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--bd)}
+.notifitem:last-child{border-bottom:0}
+.notifitem em{color:var(--mu);font-style:normal;font-size:11px;display:block}
+.selchk{min-height:0;width:18px;height:18px;flex:0 0 18px}
+.itembtns{display:flex;gap:4px;align-items:center;flex:0 0 auto}
+.itembtns button{padding:3px 8px;font-size:12px;min-height:30px;border-radius:9px}
+.rc{font-size:11px;color:var(--ac);font-weight:600}
+.over-txt{color:var(--rd);font-weight:700}
+.ok-txt{color:var(--ok);font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--sf2);border:1px solid var(--bd);border-radius:14px;padding:12px;text-align:center}
+.stat .v{font-size:20px;font-weight:800;line-height:1.2}
+.stat .l{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;margin-top:3px}
+.budget{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--bd)}.budget:last-child{border:0}
+.bar{height:8px;background:var(--bd);border-radius:5px;overflow:hidden;margin-top:5px}.bar>div{height:100%;background:var(--ac2);border-radius:5px}.bar.over>div{background:var(--rd)}
+.minibars{display:flex;align-items:flex-end;gap:5px;height:120px;padding-top:8px}.minibars .mb{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;min-width:0}.minibars .mb i{display:block;width:100%;max-width:26px;border-radius:5px 5px 0 0;background:var(--ac2);min-height:2px}.minibars .mb em{font-size:9px;color:var(--mu);font-style:normal;white-space:nowrap}
+.panchanga-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.pan-item{background:var(--sf2);border-radius:10px;padding:9px 10px}.pan-item b{display:block;font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.03em}.pan-item span{font-size:14px}
+.quickopts{display:flex;gap:8px;flex-wrap:wrap}
+.filterrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.filterrow .field{min-width:0}
+.bulkbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.entry-actions{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.entry-actions button{min-height:34px;padding:4px 9px;font-size:12px}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.cardhead h2{margin:0}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--bd);font-size:11px;color:var(--mu);font-weight:600}
+@media (max-width:560px){.grid2,.grid3{grid-template-columns:1fr}.filterrow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main>
   <div class="topbar">
-    <h1>नेपाली पात्रो <span style="color:var(--mu);font-weight:500;font-size:13px">Nepali Calendar</span></h1>
+    <h1><span id="appTitle">नेपाली पात्रो</span> <span id="appSub" style="color:var(--mu);font-weight:500;font-size:13px">Nepali Calendar</span></h1>
     <div style="display:flex;gap:4px">
-      <button id="themeBtn" class="iconbtn" aria-label="Toggle dark mode" title="Dark mode">◐</button>
-      <button id="langBtn" class="iconbtn" aria-label="Switch Nepali or English" title="नेपाली / EN">ने/EN</button>
-      <button id="numBtn" class="iconbtn" aria-label="Switch Nepali or English digits" title="१२३ / 123">१२३</button>
-      <button id="gearBtn" class="iconbtn" aria-label="Settings" title="Settings">⚙</button>
+      <button id="themeBtn" class="iconbtn" aria-label="Toggle dark mode" data-arien="Toggle dark mode" data-arine="डार्क मोड टगल" title="Dark mode" data-tien="Dark mode" data-tine="डार्क मोड">◐</button>
+      <button id="langBtn" class="iconbtn" aria-label="Switch Nepali or English" data-arien="Switch Nepali or English" data-arine="नेपाली वा अंग्रेजी बदल्नुहोस्" title="नेपाली / EN" data-en="ने/EN" data-ne="ने/EN">ने/EN</button>
+      <button id="numBtn" class="iconbtn" aria-label="Switch Nepali or English digits" data-arien="Switch Nepali or English digits" data-arine="नेपाली वा अंग्रेजी अंक बदल्नुहोस्" title="१२३ / 123" data-en="१२३" data-ne="१२३">१२३</button>
+      <button id="gearBtn" class="iconbtn" aria-label="Settings" data-arien="Settings" data-arine="सेटिङ" title="Settings" data-tien="Settings" data-tine="सेटिङ">⚙</button>
     </div>
   </div>
 
-  <nav class="tabs" id="tabs" aria-label="Sections">
-    <button class="tab on" data-view="calendar">📅 Calendar</button>
-    <button class="tab" data-view="converter">🔄 BS ↔ AD</button>
-    <button class="tab" data-view="age">🎂 Age</button>
-    <button class="tab" data-view="planner">📝 Planner</button>
-    <button class="tab" data-view="holidays">🎉 Holidays</button>
-    <button class="tab" data-view="sync">☁ Sync</button>
-    <button class="tab" data-view="backup">💾 Backup</button>
-    <button class="tab" data-view="settings">⚙ Settings</button>
+  <div class="todaybar" id="todayBar" role="button" tabindex="0" title="Go to today" data-tien="Go to today" data-tine="आजमा जानुहोस्" aria-label="Today" data-arien="Today" data-arine="आज">
+    <b id="tbBs"></b><span id="tbAd"></span>
+  </div>
+
+  <nav class="tabs" id="tabs" aria-label="Sections" data-arien="Sections" data-arine="खण्डहरू">
+    <button class="tab on" data-view="calendar" data-en="📅 Calendar" data-ne="📅 क्यालेन्डर">📅 Calendar</button>
+    <button class="tab" data-view="converter" data-en="🔄 BS ↔ AD" data-ne="🔄 बि.सं. ↔ ई.सं.">🔄 BS ↔ AD</button>
+    <button class="tab" data-view="planner" data-en="📝 Planner" data-ne="📝 योजना">📝 Planner</button>
+    <button class="tab" data-view="panchanga" data-en="🕉 Panchanga" data-ne="🕉 पञ्चाङ्ग">🕉 Panchanga</button>
+    <button class="tab" data-view="workdays" data-en="🗓 Workdays" data-ne="🗓 कार्य दिन">🗓 Workdays</button>
+    <button class="tab" data-view="reports" data-en="📊 Reports" data-ne="📊 प्रतिवेदन">📊 Reports</button>
+    <button class="tab" data-view="budgets" data-en="💰 Budgets" data-ne="💰 बजेट">💰 Budgets</button>
+    <button class="tab" data-view="holidays" data-en="🎉 Holidays" data-ne="🎉 बिदा">🎉 Holidays</button>
+    <button class="tab" data-view="sync" data-en="☁ Sync" data-ne="☁ सिंक">☁ Sync</button>
+    <button class="tab" data-view="backup" data-en="💾 Backup" data-ne="💾 ब्याकअप">💾 Backup</button>
+    <button class="tab" data-view="settings" data-en="⚙ Settings" data-ne="⚙ सेटिङ">⚙ Settings</button>
   </nav>
 
   <!-- Calendar -->
   <section class="view" id="v-calendar">
+    <div class="card" id="notifBanner" hidden>
+      <div class="row" style="margin:0">
+        <span class="grow" id="notifBannerTxt"></span>
+        <button id="notifBannerAsk" class="p no-print" data-en="Enable" data-ne="सक्रिय गर्नुहोस्">Enable</button>
+        <button id="notifBannerClose" class="x no-print" aria-label="Dismiss" data-arien="Dismiss" data-arine="बन्द गर्नुहोस्">✕</button>
+      </div>
+    </div>
+    <div class="card" id="dueCard" hidden>
+      <h2 data-en="⏰ Due now — snooze or finish" data-ne="⏰ अहिलेको सम्झना — पछि सार्नुहोस् वा सम्पन्न गर्नुहोस्">⏰ Due now — snooze or finish</h2>
+      <ul id="dueList"></ul>
+    </div>
     <div class="card">
       <div class="monthbar">
-        <button id="pv" class="iconbtn" aria-label="Previous month">‹</button>
-        <select id="ms" aria-label="BS month"></select>
-        <select id="ys" aria-label="BS year" style="width:112px"></select>
-        <button id="nx" class="iconbtn" aria-label="Next month">›</button>
+        <button id="pv" class="iconbtn" aria-label="Previous month" data-arien="Previous month" data-arine="अघिल्लो महिना">‹</button>
+        <select id="ms" aria-label="BS month" data-arien="BS month" data-arine="बि.सं. महिना"></select>
+        <select id="ys" aria-label="BS year" data-arien="BS year" data-arine="बि.सं. वर्ष" style="width:112px"></select>
+        <button id="nx" class="iconbtn" aria-label="Next month" data-arien="Next month" data-arine="पछिल्लो महिना">›</button>
       </div>
       <div class="row" style="margin-top:8px">
-        <button id="td" class="p grow">Today</button>
-        <button id="pickBtn">📅 Pick BS date</button>
+        <button id="td" class="p grow" data-en="Today" data-ne="आज">Today</button>
+        <button id="pickBtn" data-en="📅 Pick BS date" data-ne="📅 बि.सं. मिति छान्नुहोस्">📅 Pick BS date</button>
       </div>
       <div id="bsPick" class="picker" hidden>
         <div class="pbox">
-          <h3>BS date picker</h3>
+          <h3 data-en="BS date picker" data-ne="बि.सं. मिति छान्ने">BS date picker</h3>
           <div class="prow">
-            <select id="pkY" aria-label="Picker year"></select>
-            <select id="pkM" aria-label="Picker month"></select>
-            <select id="pkD" aria-label="Picker day"></select>
+            <select id="pkY" aria-label="Picker year" data-arien="Picker year" data-arine="छान्ने वर्ष"></select>
+            <select id="pkM" aria-label="Picker month" data-arien="Picker month" data-arine="छान्ने महिना"></select>
+            <select id="pkD" aria-label="Picker day" data-arien="Picker day" data-arine="छान्ने दिन"></select>
           </div>
-          <div class="row" style="margin-top:8px"><button id="pkGo" class="p grow">Go</button><button id="pkToday">Today</button></div>
+          <div class="row" style="margin-top:8px"><button id="pkGo" class="p grow" data-en="Go" data-ne="जानुहोस्">Go</button><button id="pkToday" data-en="Today" data-ne="आज">Today</button></div>
         </div>
         <div class="pbox">
-          <h3>AD date picker</h3>
-          <input type="date" id="pkAD" aria-label="AD date picker">
+          <h3 data-en="AD date picker" data-ne="ई.सं. मिति छान्ने">AD date picker</h3>
+          <input type="date" id="pkAD" aria-label="AD date picker" data-arien="AD date picker" data-arine="ई.सं. मिति छान्ने">
           <div class="hint" id="pkADHint"></div>
         </div>
       </div>
@@ -202,133 +278,234 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
       <div class="sub" id="su"></div>
       <div class="sub monthsum" id="sm"></div>
       <div class="weekdays" id="wh"></div>
-      <div class="calendar" id="gr" role="grid" aria-label="Calendar days"></div>
+      <div class="calendar" id="gr" role="grid" aria-label="Calendar days" data-arien="Calendar days" data-arine="क्यालेन्डर दिन"></div>
       <div class="legend">
-        <span><i style="background:var(--tdy);border:1px solid #e4bb4f"></i>Today</span>
-        <span><i style="background:var(--ac2)"></i>Selected</span>
-        <span><i style="background:var(--rd)"></i>Holiday / weekend</span>
-        <span><i style="background:#2e9e5b"></i>Income</span>
-        <span><i style="background:#e0a020"></i>Task</span>
-        <span><i style="background:#3a7bd5"></i>Note</span>
-        <span><i style="background:#9b59b6"></i>Shop</span>
-        <span><i style="background:#e75480"></i>Birthday</span>
+        <span><i style="background:var(--tdy);border:1px solid #e4bb4f"></i><b data-en="Today" data-ne="आज">Today</b></span>
+        <span><i style="background:var(--ac2)"></i><b data-en="Selected" data-ne="छानिएको">Selected</b></span>
+        <span><i style="background:var(--rd)"></i><b data-en="Holiday / weekend" data-ne="बिदा / साप्ताहिक बिदा">Holiday / weekend</b></span>
+        <span><i style="background:#2e9e5b"></i><b data-en="Income" data-ne="आय">Income</b></span>
+        <span><i style="background:#e0a020"></i><b data-en="Task" data-ne="काम">Task</b></span>
+        <span><i style="background:#3a7bd5"></i><b data-en="Note" data-ne="नोट">Note</b></span>
+        <span><i style="background:#9b59b6"></i><b data-en="Shop" data-ne="किनमेल">Shop</b></span>
+        <span><i style="background:#e75480"></i><b data-en="Birthday" data-ne="जन्मदिन">Birthday</b></span>
       </div>
     </div>
     <div class="card" id="quickCard">
-      <div class="seg" style="max-width:280px;margin:0 auto 10px">
-        <button id="goConv" type="button">BS ↔ AD</button>
-        <button id="goAge" type="button">Age calculator</button>
+      <div class="row" style="justify-content:center;margin-bottom:6px">
+        <button id="goConv" type="button" data-en="🔄 BS ↔ AD" data-ne="🔄 बि.सं. ↔ ई.सं.">🔄 BS ↔ AD</button>
+        <button id="goAge" type="button" data-en="🎂 Age" data-ne="🎂 उमेर">🎂 Age</button>
+        <button id="printMonth" type="button" data-en="🖨 Print" data-ne="🖨 प्रिन्ट">🖨 Print</button>
+        <button id="goReports" type="button" data-en="📊 Reports" data-ne="📊 प्रतिवेदन">📊 Reports</button>
       </div>
-      <div class="hint" style="text-align:center;margin-top:0">Tap any date to add a transaction, task, note, birthday or shopping item.</div>
+      <div class="hint" style="text-align:center;margin-top:0" data-en="Tap any date to add a transaction, task, note, birthday or shopping item. Use the AD date picker to jump quickly. Data stays on this device." data-ne="कुनै मितिमा ट्याप गरेर कारोबार, काम, नोट, जन्मदिन वा किनमेल थप्नुहोस्। छिटो जान ई.सं. मिति छान्ने प्रयोग गर्नुहोस्। डेटा यही यन्त्रमा रहन्छ।">Tap any date to add a transaction, task, note, birthday or shopping item. Use the AD date picker to jump quickly. Data stays on this device.</div>
     </div>
     <div class="card" id="info" aria-live="polite"></div>
     <div class="card">
-      <h2>Upcoming · next 45 days</h2>
+      <h2 data-en="Upcoming · next 45 days" data-ne="आगामी · अर्को ४५ दिन">Upcoming · next 45 days</h2>
       <ul id="upn"></ul>
     </div>
     <div class="card">
-      <h2>Pending reminder tasks</h2>
+      <h2 data-en="Pending reminder tasks" data-ne="बाँकी सम्झना कामहरू">Pending reminder tasks</h2>
       <ul id="upl"></ul>
     </div>
   </section>
 
+
+  <!-- Workdays / Payroll -->
+  <section class="view" id="v-workdays" hidden>
+    <div class="card">
+      <h2 data-en="Nepal Working-Day &amp; Payroll Calculator" data-ne="नेपाल कार्य दिन र तलब क्याल्कुलेटर">Nepal Working-Day &amp; Payroll Calculator</h2>
+      <p class="hint" style="margin-top:0" data-en="Count working days between two dates using Nepal’s weekends and holidays. Useful for leave, payroll, salary days and deadlines." data-ne="नेपालका साप्ताहिक बिदा र चाडपर्व प्रयोग गरी दुई मितिबीच कार्य दिन गन्नुहोस्। बिदा, तलब, तलब दिन र म्यादका लागि उपयोगी।">Count working days between two dates using Nepal’s weekends and holidays. Useful for leave, payroll, salary days and deadlines.</p>
+      <div class="seg" style="max-width:260px"><button id="wdBS" class="on" type="button" data-en="BS dates" data-ne="बि.सं. मिति">BS dates</button><button id="wdAD" type="button" data-en="AD dates" data-ne="ई.सं. मिति">AD dates</button></div>
+      <div id="workBSBox">
+        <div class="row"><div class="field"><label for="wFromY" data-en="From BS" data-ne="सुरु बि.सं.">From BS</label><select id="wFromY"></select></div><div class="field"><label for="wFromM" data-en="Month" data-ne="महिना">Month</label><select id="wFromM"></select></div><div class="field"><label for="wFromD" data-en="Day" data-ne="दिन">Day</label><select id="wFromD"></select></div></div>
+        <div class="row"><div class="field"><label for="wToY" data-en="To BS" data-ne="अन्त्य बि.सं.">To BS</label><select id="wToY"></select></div><div class="field"><label for="wToM" data-en="Month" data-ne="महिना">Month</label><select id="wToM"></select></div><div class="field"><label for="wToD" data-en="Day" data-ne="दिन">Day</label><select id="wToD"></select></div></div>
+      </div>
+      <div id="workADBox" hidden>
+        <div class="field"><label for="wFromAD" data-en="From AD date" data-ne="सुरु ई.सं. मिति">From AD date</label><input type="date" id="wFromAD" min="1943-04-14" max="2143-04-15"></div>
+        <div class="field" style="margin-top:8px"><label for="wToAD" data-en="To AD date" data-ne="अन्त्य ई.सं. मिति">To AD date</label><input type="date" id="wToAD" min="1943-04-14" max="2143-04-15"></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div class="field" style="max-width:190px"><label for="wLeave" data-en="Leave days (deduct)" data-ne="बिदा दिन (घटाउने)">Leave days (deduct)</label><input id="wLeave" type="number" min="0" step="1" value="0"></div>
+        <div class="field" style="max-width:220px"><label for="wExt" data-en="Extend deadline by working days" data-ne="कार्य दिनले म्याद बढाउने">Extend deadline by working days</label><input id="wExt" type="number" min="1" step="1" value="5"></div>
+      </div>
+      <div class="row"><button id="wCalc" class="p grow" data-en="Calculate working days" data-ne="कार्य दिन गणना गर्नुहोस्">Calculate working days</button><button id="wToday" data-en="Today" data-ne="आज">Today</button></div>
+      <div class="bigresult" id="wOut" aria-live="polite"><div class="main" data-en="Choose a date range" data-ne="मिति दायरा छान्नुहोस्">Choose a date range</div></div>
+      <div class="grid3" id="wStats" style="margin-top:10px"></div>
+      <div id="wExtra" class="hint"></div>
+      <div class="row" style="margin-top:10px"><button id="wNext" data-en="Next working day after “From”" data-ne="“सुरु” पछिको पहिलो कार्य दिन">Next working day after “From”</button><button id="wCopy" data-en="Copy result" data-ne="नतिजा कपी गर्नुहोस्">Copy result</button></div>
+      <div class="hint" data-en="Weekend rule: Saturday only before 6 April 2026; Saturday and Sunday from 6 April 2026 onward. Holidays include saved holidays and synced public-holiday flags for the years in range; your edited holiday list is respected. Always confirm official holidays before payroll or legal deadlines." data-ne="साप्ताहिक बिदा नियम: ६ अप्रिल २०२६ अघि शनिबार मात्र; ६ अप्रिल २०२६ देखि शनिबार र आइतबार। बिदामा सुरक्षित बिदा र दायराका वर्षहरूको सिंक गरिएको सार्वजनिक बिदा समावेश हुन्छ; तपाईंको सम्पादित सूची मानिन्छ। तलब वा कानुनी म्यादअघि आधिकारिक बिदा पक्का गर्नुहोस्।">Weekend rule: Saturday only before 6 April 2026; Saturday and Sunday from 6 April 2026 onward. Holidays include saved holidays and synced public-holiday flags for the years in range; your edited holiday list is respected. Always confirm official holidays before payroll or legal deadlines.</div>
+    </div>
+  </section>
+
+  <!-- Reports -->
+  <section class="view" id="v-reports" hidden>
+    <div class="card">
+      <div class="cardhead"><h2 data-en="Reports &amp; Insights" data-ne="प्रतिवेदन र अन्तर्दृष्टि">Reports &amp; Insights</h2><button id="reportPrint" class="no-print" data-en="🖨 Print / PDF" data-ne="🖨 प्रिन्ट / PDF">🖨 Print / PDF</button></div>
+      <div class="seg" style="max-width:320px;margin-bottom:10px"><button id="rpMonth" class="on" type="button" data-en="This month" data-ne="यो महिना">This month</button><button id="rpYear" type="button" data-en="This year" data-ne="यो वर्ष">This year</button></div>
+      <div id="reportOut"></div>
+    </div>
+  </section>
+
+  <!-- Full Panchanga / selected day details -->
+  <section class="view" id="v-panchanga" hidden>
+    <div class="card">
+      <h2 data-en="🕉 Panchanga &amp; Day Details" data-ne="🕉 पञ्चाङ्ग र दिन विवरण">🕉 Panchanga &amp; Day Details</h2>
+      <div class="row"><div class="field"><label for="panY" data-en="BS Year" data-ne="बि.सं. वर्ष">BS Year</label><select id="panY"></select></div><div class="field"><label for="panM" data-en="Month" data-ne="महिना">Month</label><select id="panM"></select></div><div class="field"><label for="panD" data-en="Day" data-ne="दिन">Day</label><select id="panD"></select></div></div>
+      <div class="row"><button id="panGo" class="p grow" data-en="Show details" data-ne="विवरण देखाउनुहोस्">Show details</button><button id="panPrev" aria-label="Previous day" data-arien="Previous day" data-arine="अघिल्लो दिन" data-en="‹ Day" data-ne="‹ अघिल्लो दिन">‹ Day</button><button id="panNext" aria-label="Next day" data-arien="Next day" data-arine="पछिल्लो दिन" data-en="Day ›" data-ne="पछिल्लो दिन ›">Day ›</button><button id="panAD" data-en="Today" data-ne="आज">Today</button></div>
+      <div class="bigresult" id="panOut"><div class="main" data-en="Choose a date" data-ne="मिति छान्नुहोस्">Choose a date</div></div>
+      <div id="panDetails" class="panchanga-grid"></div>
+      <div class="pan-astro" id="panAstro"></div>
+      <div class="hint" data-en="Tithi, festival and public-holiday details come from synced panchanga data when available (Sync tab). Sunrise, sunset and nakshatra are approximate astronomical calculations for Kathmandu (27.72°N, 85.32°E, UTC+5:45) for guidance only — consult an official patro/panjika for religious and auspicious-time decisions." data-ne="तिथि, चाड र सार्वजनिक बिदाको विवरण उपलब्ध भए सिंक गरिएको पञ्चाङ्ग डेटाबाट आउँछ (सिंक ट्याब)। सूर्योदय, सूर्यास्त र नक्षत्र काठमाडौं (२७.७२°उ, ८५.३२°पू, युटिसी+५:४५) का अनुमानित खगोलीय गणना हुन् — धार्मिक र शुभ समयका निर्णयका लागि आधिकारिक पात्रो/पञ्जिका हेर्नुहोस्।">Tithi, festival and public-holiday details come from synced panchanga data when available (Sync tab). Sunrise, sunset and nakshatra are approximate astronomical calculations for Kathmandu (27.72°N, 85.32°E, UTC+5:45) for guidance only — consult an official patro/panjika for religious and auspicious-time decisions.</div>
+    </div>
+    <div class="card">
+      <h2 data-en="Holidays &amp; festivals on this day" data-ne="यो दिनका बिदा र चाडपर्व">Holidays &amp; festivals on this day</h2>
+      <div id="panHol"></div>
+    </div>
+  </section>
+
+
+  <!-- Budgets -->
+  <section class="view" id="v-budgets" hidden>
+    <div class="card">
+      <h2 data-en="Categories &amp; Monthly Budgets" data-ne="श्रेणी र मासिक बजेट">Categories &amp; Monthly Budgets</h2>
+      <p class="hint" style="margin-top:0" data-en="Set a monthly budget per expense category. Transactions use these categories; the selected BS month is compared against the budget with remaining or overspent alerts." data-ne="हरेक खर्च श्रेणीको मासिक बजेट तोक्नुहोस्। कारोबारले यही श्रेणी प्रयोग गर्छ; छानिएको बि.सं. महिनाको खर्च बजेटसँग तुलना गरी बाँकी वा बढीको चेतावनी देखाइन्छ।">Set a monthly budget per expense category. Transactions use these categories; the selected BS month is compared against the budget with remaining or overspent alerts.</p>
+      <div class="row">
+        <div class="field" style="max-width:190px"><label for="budMonth" data-en="Month" data-ne="महिना">Month</label><select id="budMonth"></select></div>
+        <div class="field" style="max-width:150px"><label for="budYear" data-en="BS year" data-ne="बि.सं. वर्ष">BS year</label><select id="budYear"></select></div>
+      </div>
+      <div class="row">
+        <div class="field" style="max-width:190px"><label for="budCat" data-en="Category" data-ne="श्रेणी">Category</label><select id="budCat"></select></div>
+        <div class="field" style="max-width:170px"><label for="budAmt" data-en="Monthly budget (Rs)" data-ne="मासिक बजेट (रु.)">Monthly budget (Rs)</label><input id="budAmt" type="number" step="any" min="0" placeholder="Amount" data-phen="Amount" data-phne="रकम"></div>
+        <button id="budSave" class="p" data-en="Save budget" data-ne="बजेट सुरक्षित गर्नुहोस्">Save budget</button>
+      </div>
+      <div id="budList" style="margin-top:10px"></div>
+      <div class="hint" id="budHint"></div>
+    </div>
+    <div class="card">
+      <h2>Category usage · <span id="budUsageTitle"></span></h2>
+      <div id="budUsage"></div>
+    </div>
+  </section>
   <!-- Converter -->
   <section class="view" id="v-converter" hidden>
     <div class="card">
-      <h2>BS ↔ AD Date Converter</h2>
-      <p class="hint" style="margin-top:0">Supported range: BS 2000–2199 (AD 14 Apr 1943 – 15 Apr 2143).</p>
-      <div class="seg" role="tablist" aria-label="Conversion direction">
-        <button id="cBS" class="on" type="button">BS → AD</button>
-        <button id="cAD" type="button">AD → BS</button>
+      <h2 data-en="BS ↔ AD Date Converter" data-ne="बि.सं. ↔ ई.सं. मिति परिवर्तक">BS ↔ AD Date Converter</h2>
+      <p class="hint" style="margin-top:0" data-en="Supported range: BS 2000–2199 (AD 14 Apr 1943 – 15 Apr 2143)." data-ne="समर्थित दायरा: बि.सं. २०००–२१९९ (ई.सं. १४ अप्रिल १९४३ – १५ अप्रिल २१४३)।">Supported range: BS 2000–2199 (AD 14 Apr 1943 – 15 Apr 2143).</p>
+      <div class="seg" role="tablist" aria-label="Conversion direction" data-arien="Conversion direction" data-arine="बदल्ने दिशा">
+        <button id="cBS" class="on" type="button" data-en="BS → AD" data-ne="बि.सं. → ई.सं.">BS → AD</button>
+        <button id="cAD" type="button" data-en="AD → BS" data-ne="ई.सं. → बि.सं.">AD → BS</button>
       </div>
       <div id="convBS">
         <div class="date-row">
-          <div class="field"><label for="cvBY">BS Year</label><select id="cvBY"></select></div>
-          <div class="field"><label for="cvBM">BS Month</label><select id="cvBM"></select></div>
-          <div class="field"><label for="cvBD">BS Day</label><select id="cvBD"></select></div>
+          <div class="field"><label for="cvBY" data-en="BS Year" data-ne="बि.सं. वर्ष">BS Year</label><select id="cvBY"></select></div>
+          <div class="field"><label for="cvBM" data-en="BS Month" data-ne="बि.सं. महिना">BS Month</label><select id="cvBM"></select></div>
+          <div class="field"><label for="cvBD" data-en="BS Day" data-ne="बि.सं. दिन">BS Day</label><select id="cvBD"></select></div>
         </div>
-        <div class="row" style="margin-top:10px"><button id="cvBGo" class="p grow">Convert to AD</button><button id="cvBT">Today</button></div>
+        <div class="row" style="margin-top:10px"><button id="cvBGo" class="p grow" data-en="Convert to AD" data-ne="ई.सं. मा बदल्नुहोस्">Convert to AD</button><button id="cvBT" data-en="Today" data-ne="आज">Today</button></div>
       </div>
       <div id="convAD" hidden>
-        <div class="field"><label for="cvAD">AD Date (English calendar)</label><input type="date" id="cvAD" min="1943-04-14" max="2143-04-15"></div>
-        <div class="row" style="margin-top:10px"><button id="cvAGo" class="p grow">Convert to BS</button><button id="cvAT">Today</button></div>
+        <div class="field"><label for="cvAD" data-en="AD Date (English calendar)" data-ne="ई.सं. मिति (अंग्रेजी क्यालेन्डर)">AD Date (English calendar)</label><input type="date" id="cvAD" min="1943-04-14" max="2143-04-15"></div>
+        <div class="row" style="margin-top:10px"><button id="cvAGo" class="p grow" data-en="Convert to BS" data-ne="बि.सं. मा बदल्नुहोस्">Convert to BS</button><button id="cvAT" data-en="Today" data-ne="आज">Today</button></div>
       </div>
-      <div class="bigresult" id="convOut" aria-live="polite"><div class="main">Choose a date to convert</div></div>
-      <div class="row" style="margin-top:10px;justify-content:center"><button id="convToCal">Open in Calendar</button><button id="convToAge">Use in Age Calculator</button></div>
+      <div class="bigresult" id="convOut" aria-live="polite"><div class="main" data-en="Choose a date to convert" data-ne="बदल्न मिति छान्नुहोस्">Choose a date to convert</div></div>
+      <div class="row" style="margin-top:10px;justify-content:center"><button id="convToCal" data-en="Open in Calendar" data-ne="क्यालेन्डरमा खोल्नुहोस्">Open in Calendar</button><button id="convToAge" data-en="Use in Age Calculator" data-ne="उमेर क्याल्कुलेटरमा प्रयोग गर्नुहोस्">Use in Age Calculator</button></div>
     </div>
 
     <div class="card">
-      <h2>Age Calculator</h2>
-      <p class="hint" style="margin-top:0">Date of birth and “as of” date can be entered in BS or AD.</p>
+      <h2 data-en="Age Calculator" data-ne="उमेर क्याल्कुलेटर">Age Calculator</h2>
+      <p class="hint" style="margin-top:0" data-en="Date of birth and “as of” date can be entered in BS or AD." data-ne="जन्म मिति र “कुन मितिसम्म” बि.सं. वा ई.सं. मा लेख्न सकिन्छ।">Date of birth and “as of” date can be entered in BS or AD.</p>
       <div class="field" style="margin-bottom:10px">
-        <label>Birth date input</label>
-        <div class="seg" style="margin:0;max-width:240px"><button id="dobBSb" class="on" type="button">BS</button><button id="dobADb" type="button">AD</button></div>
+        <label data-en="Birth date input" data-ne="जन्म मिति इनपुट">Birth date input</label>
+        <div class="seg" style="margin:0;max-width:240px"><button id="dobBSb" class="on" type="button" data-en="BS" data-ne="बि.सं.">BS</button><button id="dobADb" type="button" data-en="AD" data-ne="ई.सं.">AD</button></div>
       </div>
       <div id="dobBSBox">
         <div class="date-row">
-          <div class="field"><label for="dobBY">Birth BS Year</label><select id="dobBY"></select></div>
-          <div class="field"><label for="dobBM">Birth BS Month</label><select id="dobBM"></select></div>
-          <div class="field"><label for="dobBD">Birth BS Day</label><select id="dobBD"></select></div>
+          <div class="field"><label for="dobBY" data-en="Birth BS Year" data-ne="जन्म बि.सं. वर्ष">Birth BS Year</label><select id="dobBY"></select></div>
+          <div class="field"><label for="dobBM" data-en="Birth BS Month" data-ne="जन्म बि.सं. महिना">Birth BS Month</label><select id="dobBM"></select></div>
+          <div class="field"><label for="dobBD" data-en="Birth BS Day" data-ne="जन्म बि.सं. दिन">Birth BS Day</label><select id="dobBD"></select></div>
         </div>
       </div>
       <div id="dobADBox" hidden>
-        <div class="field"><label for="dobAD">Birth AD Date</label><input type="date" id="dobAD" min="1943-04-14" max="2143-04-15"></div>
+        <div class="field"><label for="dobAD" data-en="Birth AD Date" data-ne="जन्म ई.सं. मिति">Birth AD Date</label><input type="date" id="dobAD" min="1943-04-14" max="2143-04-15"></div>
       </div>
       <div class="field" style="margin-top:10px">
-        <label>As of date input</label>
-        <div class="seg" style="margin:0;max-width:240px"><button id="asBSb" class="on" type="button">BS</button><button id="asADb" type="button">AD</button></div>
+        <label data-en="As of date input" data-ne="कुन मितिसम्म इनपुट">As of date input</label>
+        <div class="seg" style="margin:0;max-width:240px"><button id="asBSb" class="on" type="button" data-en="BS" data-ne="बि.सं.">BS</button><button id="asADb" type="button" data-en="AD" data-ne="ई.सं.">AD</button></div>
       </div>
       <div id="asBSBox">
         <div class="date-row">
-          <div class="field"><label for="asBY">As-of BS Year</label><select id="asBY"></select></div>
-          <div class="field"><label for="asBM">As-of BS Month</label><select id="asBM"></select></div>
-          <div class="field"><label for="asBD">As-of BS Day</label><select id="asBD"></select></div>
+          <div class="field"><label for="asBY" data-en="As-of BS Year" data-ne="कुन मितिसम्म बि.सं. वर्ष">As-of BS Year</label><select id="asBY"></select></div>
+          <div class="field"><label for="asBM" data-en="As-of BS Month" data-ne="कुन मितिसम्म बि.सं. महिना">As-of BS Month</label><select id="asBM"></select></div>
+          <div class="field"><label for="asBD" data-en="As-of BS Day" data-ne="कुन मितिसम्म बि.सं. दिन">As-of BS Day</label><select id="asBD"></select></div>
         </div>
       </div>
       <div id="asADBox" hidden>
-        <div class="field"><label for="asAD">As-of AD Date</label><input type="date" id="asAD" min="1943-04-14" max="2143-04-15"></div>
+        <div class="field"><label for="asAD" data-en="As-of AD Date" data-ne="कुन मितिसम्म ई.सं. मिति">As-of AD Date</label><input type="date" id="asAD" min="1943-04-14" max="2143-04-15"></div>
       </div>
-      <div class="row" style="margin-top:10px"><button id="ageCalc" class="p grow">Calculate age</button><button id="ageToday">Use today</button></div>
-      <div class="bigresult" id="ageOut" aria-live="polite"><div class="main">Enter birth date</div></div>
+      <div class="row" style="margin-top:10px"><button id="ageCalc" class="p grow" data-en="Calculate age" data-ne="उमेर गणना गर्नुहोस्">Calculate age</button><button id="ageToday" data-en="Use today" data-ne="आज प्रयोग गर्नुहोस्">Use today</button></div>
+      <div class="bigresult" id="ageOut" aria-live="polite"><div class="main" data-en="Enter birth date" data-ne="जन्म मिति लेख्नुहोस्">Enter birth date</div></div>
     </div>
 
     <div class="card">
-      <h2>Weekday lookup</h2>
-      <p class="hint" style="margin-top:0">Check the weekday of any BS or AD date.</p>
+      <h2 data-en="Weekday lookup" data-ne="बार पत्ता लगाउने">Weekday lookup</h2>
+      <p class="hint" style="margin-top:0" data-en="Check the weekday of any BS or AD date." data-ne="कुनै पनि बि.सं. वा ई.सं. मितिको बार हेर्नुहोस्।">Check the weekday of any BS or AD date.</p>
       <div class="date-row">
-        <div class="field"><label for="wdBY">BS Year</label><select id="wdBY"></select></div>
-        <div class="field"><label for="wdBM">BS Month</label><select id="wdBM"></select></div>
-        <div class="field"><label for="wdBD">BS Day</label><select id="wdBD"></select></div>
+        <div class="field"><label for="wdBY" data-en="BS Year" data-ne="बि.सं. वर्ष">BS Year</label><select id="wdBY"></select></div>
+        <div class="field"><label for="wdBM" data-en="BS Month" data-ne="बि.सं. महिना">BS Month</label><select id="wdBM"></select></div>
+        <div class="field"><label for="wdBD" data-en="BS Day" data-ne="बि.सं. दिन">BS Day</label><select id="wdBD"></select></div>
       </div>
-      <div class="row" style="margin-top:10px"><button id="wdGo" class="p">Show weekday</button></div>
-      <div class="bigresult" id="wdOut" aria-live="polite"><div class="main">Choose a date</div></div>
+      <div class="row" style="margin-top:10px"><button id="wdGo" class="p" data-en="Show weekday" data-ne="बार देखाउनुहोस्">Show weekday</button></div>
+      <div class="bigresult" id="wdOut" aria-live="polite"><div class="main" data-en="Choose a date" data-ne="मिति छान्नुहोस्">Choose a date</div></div>
     </div>
   </section>
 
   <!-- Planner controls live in Calendar card, but planner tab shows full list -->
   <section class="view" id="v-planner" hidden>
     <div class="card">
-      <h2>Planner</h2>
-      <p class="hint" style="margin-top:0">Select a date in the Calendar tab, then add transactions, tasks, notes, birthdays or shopping items in the selected-date card. This tab lists everything you have saved.</p>
+      <h2 data-en="Planner" data-ne="योजना">Planner</h2>
+      <p class="hint" style="margin-top:0" data-en="Select a date in the Calendar tab, then add transactions, tasks, notes, birthdays or shopping items in the selected-date card. This tab searches, filters and manages everything you have saved." data-ne="क्यालेन्डर ट्याबमा मिति छानेर छानिएको मितिको कार्डबाट कारोबार, काम, नोट, जन्मदिन वा किनमेल थप्नुहोस्। यो ट्याबले सुरक्षित सबै खोज्न, फिल्टर गर्न र व्यवस्थापन गर्न दिन्छ।">Select a date in the Calendar tab, then add transactions, tasks, notes, birthdays or shopping items in the selected-date card. This tab searches, filters and manages everything you have saved.</p>
       <div class="row">
-        <button id="plannerGo" class="p">Open selected date in Calendar</button>
-        <button id="plannerToday">Today</button>
+        <button id="plannerGo" class="p" data-en="Open selected date in Calendar" data-ne="छानिएको मिति क्यालेन्डरमा खोल्नुहोस्">Open selected date in Calendar</button>
+        <button id="plannerToday" data-en="Today" data-ne="आज">Today</button>
       </div>
       <div class="bigresult" id="planOut"></div>
     </div>
     <div class="card">
-      <h2>Search all entries</h2>
-      <div class="row"><input id="q" class="grow" type="search" placeholder="Search notes, tasks, amounts, birthdays…"></div>
-      <div class="date-row">
-        <div class="field"><label for="jdY">Jump BS year</label><select id="jdY"></select></div>
-        <div class="field"><label for="jdM">Month</label><select id="jdM"></select></div>
-        <div class="field"><label for="jdD">Day</label><select id="jdD"></select></div>
+      <h2 data-en="Search &amp; filter entries" data-ne="प्रविष्टि खोज र फिल्टर">Search &amp; filter entries</h2>
+      <div class="row"><input id="q" class="grow" type="search" placeholder="Search text, amount, category, tag…" data-phen="Search text, amount, category, tag…" data-phne="विवरण, रकम, श्रेणी, ट्याग खोज्नुहोस्…"></div>
+      <div class="filterrow">
+        <div class="field"><label for="fltType" data-en="Type" data-ne="प्रकार">Type</label><select id="fltType"><option value="" data-en="All types" data-ne="सबै प्रकार">All types</option><option value="txn" data-en="Transactions" data-ne="कारोबार">Transactions</option><option value="task" data-en="Tasks" data-ne="काम">Tasks</option><option value="note" data-en="Notes" data-ne="नोट">Notes</option><option value="bday" data-en="Birthdays" data-ne="जन्मदिन">Birthdays</option><option value="shop" data-en="Shopping" data-ne="किनमेल">Shopping</option></select></div>
+        <div class="field"><label for="fltStatus" data-en="Status" data-ne="स्थिति">Status</label><select id="fltStatus"><option value="" data-en="Any status" data-ne="कुनै पनि स्थिति">Any status</option><option value="pending" data-en="Pending" data-ne="बाँकी">Pending</option><option value="done" data-en="Done" data-ne="सम्पन्न">Done</option><option value="recurring" data-en="Recurring" data-ne="दोहोरिने">Recurring</option></select></div>
+        <div class="field"><label for="fltFrom" data-en="From BS date" data-ne="सुरु बि.सं. मिति">From BS date</label><input id="fltFrom" placeholder="2083-01-01" data-phen="2083-01-01" data-phne="२०८३-०१-०१"></div>
+        <div class="field"><label for="fltTo" data-en="To BS date" data-ne="अन्त्य बि.सं. मिति">To BS date</label><input id="fltTo" placeholder="2083-12-30" data-phen="2083-12-30" data-phne="२०८३-१२-३०"></div>
+        <div class="field"><label for="fltMin" data-en="Min amount" data-ne="न्यूनतम रकम">Min amount</label><input id="fltMin" type="number" step="any" placeholder="Min" data-phen="Min" data-phne="न्यून"></div>
+        <div class="field"><label for="fltMax" data-en="Max amount" data-ne="अधिकतम रकम">Max amount</label><input id="fltMax" type="number" step="any" placeholder="Max" data-phen="Max" data-phne="अधिक"></div>
+        <div class="field"><label for="fltCat" data-en="Category" data-ne="श्रेणी">Category</label><select id="fltCat"><option value="" data-en="All categories" data-ne="सबै श्रेणी">All categories</option></select></div>
+        <div class="field"><label for="fltTag" data-en="Tag" data-ne="ट्याग">Tag</label><select id="fltTag"><option value="" data-en="All tags" data-ne="सबै ट्याग">All tags</option></select></div>
       </div>
-      <div class="row" style="margin-top:8px"><button id="ja" class="p grow">Go to BS date</button></div>
+      <div class="row" style="margin-top:8px"><button id="applyFilter" class="p" data-en="Apply filters" data-ne="फिल्टर लागू गर्नुहोस्">Apply filters</button><button id="clearFilter" data-en="Clear" data-ne="खाली गर्नुहोस्">Clear</button></div>
       <div class="card" id="qs" hidden style="box-shadow:none;margin-top:0"><ul id="ql"></ul></div>
     </div>
     <div class="card">
-      <h2>All saved entries</h2>
+      <h2 data-en="Jump to BS date" data-ne="बि.सं. मितिमा जानुहोस्">Jump to BS date</h2>
+      <div class="date-row">
+        <div class="field"><label for="jdY" data-en="BS Year" data-ne="बि.सं. वर्ष">BS Year</label><select id="jdY"></select></div>
+        <div class="field"><label for="jdM" data-en="Month" data-ne="महिना">Month</label><select id="jdM"></select></div>
+        <div class="field"><label for="jdD" data-en="Day" data-ne="दिन">Day</label><select id="jdD"></select></div>
+      </div>
+      <div class="row" style="margin-top:8px"><button id="ja" class="p grow" data-en="Go to BS date" data-ne="बि.सं. मितिमा जानुहोस्">Go to BS date</button></div>
+    </div>
+    <div class="card">
+      <div class="cardhead"><h2 data-en="All saved entries" data-ne="सबै सुरक्षित प्रविष्टि">All saved entries</h2><span class="badge" id="filterCount"></span></div>
+      <div class="row"><label style="display:flex;gap:8px;align-items:center;min-height:36px"><input type="checkbox" id="selAll" class="selchk"> <span id="selAllTxt" data-en="Select all visible" data-ne="देखिने सबै छान्नुहोस्">Select all visible</span></label></div>
+      <div class="bulkbar no-print">
+        <button id="bulkDone" data-en="✔ Mark done" data-ne="✔ सम्पन्न भयो">✔ Mark done</button>
+        <button id="bulkRemove" class="x" data-en="🗑 Delete" data-ne="🗑 मेट्नुहोस्">🗑 Delete</button>
+        <button id="bulkDup" data-en="⧉ Duplicate" data-ne="⧉ नक्कल">⧉ Duplicate</button>
+        <button id="bulkMove" data-en="↪ Move to date" data-ne="↪ मिति सार्नुहोस्">↪ Move to date</button>
+      </div>
+      <div class="row no-print" style="margin-top:8px"><div class="field" style="max-width:220px"><label for="bulkTo" data-en="Move / duplicate target (AD date)" data-ne="सार्ने / नक्कल गर्ने लक्ष्य मिति (ई.सं.)">Move / duplicate target (AD date)</label><input type="date" id="bulkTo" min="1943-04-14" max="2143-04-15"></div></div>
       <div id="allItems"></div>
     </div>
   </section>
@@ -339,47 +516,70 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
       <h2 id="hh"></h2>
       <ul id="hl"></ul>
       <div class="row" style="margin-top:10px">
-        <div class="field" style="min-width:130px"><label for="hm">BS month</label><select id="hm"></select></div>
-        <div class="field" style="min-width:90px"><label for="hd">Day</label><input id="hd" type="number" min="1" max="32" placeholder="Day"></div>
-        <div class="field" style="min-width:150px"><label for="ha">Or AD date</label><input id="ha" type="date" min="1943-04-14" max="2143-04-15"></div>
+        <div class="field" style="min-width:130px"><label for="hm" data-en="BS month" data-ne="बि.सं. महिना">BS month</label><select id="hm"></select></div>
+        <div class="field" style="min-width:90px"><label for="hd" data-en="Day" data-ne="दिन">Day</label><input id="hd" type="number" min="1" max="32" placeholder="Day" data-phen="Day" data-phne="दिन"></div>
+        <div class="field" style="min-width:150px"><label for="ha" data-en="Or AD date" data-ne="वा ई.सं. मिति">Or AD date</label><input id="ha" type="date" min="1943-04-14" max="2143-04-15"></div>
       </div>
-      <div class="row"><input id="hn" class="grow" placeholder="Holiday name"><button id="hadd" class="p">Add</button></div>
-      <div class="row"><button id="hrs">Reset this year to defaults</button></div>
-      <div class="hint">Defaults cover fixed-date holidays only. Moon-based festivals change every year: use Sync to download them (shown with 🔄), or add them manually from the government notice. Your own holidays are never overwritten by sync. If you pick an AD date, it is converted to BS.</div>
+      <div class="row"><input id="hn" class="grow" placeholder="Holiday name" data-phen="Holiday name" data-phne="बिदाको नाम"><button id="hadd" class="p" data-en="Add" data-ne="थप्नुहोस्">Add</button></div>
+      <div class="row"><button id="hrs" data-en="Reset this year to defaults" data-ne="यो वर्ष पूर्वनिर्धारितमा फर्काउनुहोस्">Reset this year to defaults</button></div>
+      <div class="hint" data-en="Defaults cover fixed-date holidays only. Moon-based festivals change every year: use Sync to download them (shown with 🔄), or add them manually from the government notice. Your own holidays are never overwritten by sync. If you pick an AD date, it is converted to BS." data-ne="पूर्वनिर्धारित बिदाले स्थिर मितिका बिदा मात्र समेट्छ। चन्द्रमामा आधारित चाड हरेक वर्ष फेरिन्छन्: सिंकबाट डाउनलोड गर्नुहोस् (🔄 सहित देखिन्छ) वा सरकारी सूचनाबाट आफैं थप्नुहोस्। तपाईंका बिदा सिंकले कहिल्यै नबिगार्छ। ई.सं. मिति छाने बि.सं. मा बदलिन्छ।">Defaults cover fixed-date holidays only. Moon-based festivals change every year: use Sync to download them (shown with 🔄), or add them manually from the government notice. Your own holidays are never overwritten by sync. If you pick an AD date, it is converted to BS.</div>
     </div>
   </section>
 
   <!-- Sync -->
   <section class="view" id="v-sync" hidden>
     <div class="card">
-      <h2>🔄 Online Sync · Holidays &amp; Panchanga (तिथि)</h2>
+      <h2 data-en="🔄 Online Sync · Holidays &amp; Panchanga (तिथि)" data-ne="🔄 अनलाइन सिंक · बिदा र पञ्चाङ्ग (तिथि)">🔄 Online Sync · Holidays &amp; Panchanga (तिथि)</h2>
       <div class="row">
-        <div class="field" style="max-width:110px"><label for="sn_from">From BS</label><input id="sn_from" type="number" min="2000" max="2199"></div>
-        <div class="field" style="max-width:110px"><label for="sn_to">To BS</label><input id="sn_to" type="number" min="2000" max="2199"></div>
+        <div class="field" style="max-width:110px"><label for="sn_from" data-en="From BS" data-ne="सुरु बि.सं.">From BS</label><input id="sn_from" type="number" min="2000" max="2199"></div>
+        <div class="field" style="max-width:110px"><label for="sn_to" data-en="To BS" data-ne="अन्त्य बि.सं.">To BS</label><input id="sn_to" type="number" min="2000" max="2199"></div>
       </div>
-      <div class="row"><button id="sn_go" class="p grow">Sync now</button><button id="sn_clr" class="x">Clear synced data</button></div>
+      <div class="row"><button id="sn_go" class="p grow" data-en="Sync now" data-ne="अहिले सिंक गर्नुहोस्">Sync now</button><button id="sn_clr" class="x" data-en="Clear synced data" data-ne="सिंक डेटा मेट्नुहोस्">Clear synced data</button></div>
       <label class="hint" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="sn_auto"> Auto-sync current + next year when the app opens (at most once a week, online only)</label>
       <div class="sbar" id="sn_bar" hidden><div id="sn_fill"></div></div>
       <div class="hint" id="sn_stat"></div>
       <div class="slog" id="sn_log"></div>
-      <div class="hint">Tithi, festivals and holiday flags are saved in this browser’s IndexedDB so the calendar works offline afterwards. Source: S4NKALP/nepali-calendar-api on GitHub (MIT). It is not an official Government of Nepal publication: always confirm public holidays against the Nepal Gazette / Ministry of Home Affairs notice before using them for payroll, filings or deadlines.</div>
+      <div class="hint" data-en="Tithi, festivals and holiday flags are saved in this browser’s IndexedDB so the calendar works offline afterwards. Source: S4NKALP/nepali-calendar-api on GitHub (MIT). It is not an official Government of Nepal publication: always confirm public holidays against the Nepal Gazette / Ministry of Home Affairs notice before using them for payroll, filings or deadlines." data-ne="तिथि, चाड र बिदाका झन्डा यही ब्राउजरको IndexedDB मा सुरक्षित हुन्छन्, त्यसपछि क्यालेन्डर अफलाइन चल्छ। स्रोत: GitHub मा S4NKALP/nepali-calendar-api (MIT)। यो नेपाल सरकारको आधिकारिक प्रकाशन होइन: तलब, दर्ता वा म्यादका लागि नेपाल राजपत्र / गृह मन्त्रालयको सूचनासँग पक्का गर्नुहोस्।">Tithi, festivals and holiday flags are saved in this browser’s IndexedDB so the calendar works offline afterwards. Source: S4NKALP/nepali-calendar-api on GitHub (MIT). It is not an official Government of Nepal publication: always confirm public holidays against the Nepal Gazette / Ministry of Home Affairs notice before using them for payroll, filings or deadlines.</div>
     </div>
   </section>
 
   <!-- Backup -->
   <section class="view" id="v-backup" hidden>
     <div class="card">
-      <h2>Backup · Import / Export</h2>
-      <div class="row"><button id="xj" class="p">Export JSON</button><button id="xx">Export Excel</button></div>
+      <h2 data-en="Backup · Import / Export" data-ne="ब्याकअप · आयात / निर्यात">Backup · Import / Export</h2>
+      <div class="row"><button id="xj" class="p" data-en="Export JSON" data-ne="JSON निर्यात">Export JSON</button><button id="xx" data-en="Export Excel" data-ne="Excel निर्यात">Export Excel</button></div>
       <div class="row">
-        <label class="fl">Import JSON<input id="ij" type="file" accept=".json,application/json" hidden></label>
-        <label class="fl">Import Excel<input id="ix" type="file" accept=".xlsx,.xls" hidden></label>
-        <button id="xd" class="x">Delete all data</button>
+        <label class="fl"><span data-en="Import JSON" data-ne="JSON आयात">Import JSON</span><input id="ij" type="file" accept=".json,application/json" hidden></label>
+        <label class="fl"><span data-en="Import Excel" data-ne="Excel आयात">Import Excel</span><input id="ix" type="file" accept=".xlsx,.xls" hidden></label>
+        <button id="xd" class="x" data-en="Delete all data" data-ne="सबै डेटा मेट्नुहोस्">Delete all data</button>
       </div>
-      <div class="hint">Imports are merged with existing data (duplicates skipped). In Excel files keep BS dates as text like 2083-02-15, and keep the sheet and column names from an export. Excel import/export needs the local xlsx library; JSON works fully offline.</div>
+      <div class="hint" data-en="Imports are merged with existing data (duplicates skipped). In Excel files keep BS dates as text like 2083-02-15, and keep the sheet and column names from an export. Excel import/export needs the local xlsx library; JSON works fully offline." data-ne="आयात गरिएको डेटा अहिलेकोसँग मिलाइन्छ (दोहोरिएको छोडिन्छ)। Excel फाइलमा बि.सं. मिति 2083-02-15 जस्तै पाठ राख्नुहोस् र निर्यातकै शीट र स्तम्भ नाम राख्नुहोस्। Excel आयात/निर्यातका लागि स्थानीय xlsx लाइब्रेरी चाहिन्छ; JSON पूर्ण अफलाइन चल्छ।">Imports are merged with existing data (duplicates skipped). In Excel files keep BS dates as text like 2083-02-15, and keep the sheet and column names from an export. Excel import/export needs the local xlsx library; JSON works fully offline.</div>
     </div>
     <div class="card">
-      <h2>Data summary</h2>
+      <h2 data-en="📆 Calendar export (.ics) &amp; sharing" data-ne="📆 क्यालेन्डर निर्यात (.ics) र सेयर">📆 Calendar export (.ics) &amp; sharing</h2>
+      <p class="hint" style="margin-top:0" data-en="Export events, tasks, birthdays, holidays or other entries as an .ics file that Google Calendar, Outlook and Apple Calendar can import. Share the selected date as a text card or PNG image." data-ne="घटना, काम, जन्मदिन, बिदा वा अन्य प्रविष्टि Google Calendar, Outlook र Apple Calendar ले आयात गर्न सक्ने .ics फाइलमा निर्यात गर्नुहोस्। छानिएको दिनको विवरण पाठ कार्ड वा PNG तस्बिरका रूपमा सेयर गर्नुहोस्।">Export events, tasks, birthdays, holidays or other entries as an .ics file that Google Calendar, Outlook and Apple Calendar can import. Share the selected date as a text card or PNG image.</p>
+      <div class="quickopts" id="icsOpts">
+        <label class="fl"><input type="checkbox" id="icsTask" checked> <span data-en="Tasks &amp; events" data-ne="काम र घटना">Tasks &amp; events</span></label>
+        <label class="fl"><input type="checkbox" id="icsBday" checked> <span data-en="Birthdays" data-ne="जन्मदिन">Birthdays</span></label>
+        <label class="fl"><input type="checkbox" id="icsHol" checked> <span data-en="Holidays" data-ne="बिदा">Holidays</span></label>
+        <label class="fl"><input type="checkbox" id="icsTxn"> <span data-en="Transactions" data-ne="कारोबार">Transactions</span></label>
+        <label class="fl"><input type="checkbox" id="icsNote"> <span data-en="Notes" data-ne="नोट">Notes</span></label>
+        <label class="fl"><input type="checkbox" id="icsShop"> <span data-en="Shopping" data-ne="किनमेल">Shopping</span></label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div class="field" style="max-width:200px"><label for="icsYear" data-en="Holiday BS year" data-ne="बिदा बि.सं. वर्ष">Holiday BS year</label><select id="icsYear"></select></div>
+        <button id="icsGo" class="p" data-en="Download .ics" data-ne="ICS डाउनलोड">Download .ics</button>
+      </div>
+      <div class="cardhead" style="margin-top:14px"><h2 data-en="Share a date" data-ne="मिति सेयर गर्नुहोस्">Share a date</h2><span class="badge" id="shareDateHint"></span></div>
+      <div class="sharecard">
+        <button id="shareTxt" data-en="📋 Share as text" data-ne="📋 पाठका रूपमा सेयर">📋 Share as text</button>
+        <button id="sharePng" data-en="🖼 Share as PNG image" data-ne="🖼 PNG तस्बिरका रूपमा सेयर">🖼 Share as PNG image</button>
+        <button id="shareCopy" data-en="⧉ Copy text" data-ne="⧉ पाठ कपी">⧉ Copy text</button>
+      </div>
+      <div class="hint" data-en="Sharing uses the phone’s share sheet when available; otherwise the text/image is downloaded or copied. Change the date in the Calendar tab." data-ne="फोनको सेयर शिट उपलब्ध भए त्यही प्रयोग हुन्छ; नभए पाठ/तस्बिर डाउनलोड वा कपी हुन्छ। मिति क्यालेन्डर ट्याबबाट बदल्नुहोस्।">Sharing uses the phone’s share sheet when available; otherwise the text/image is downloaded or copied. Change the date in the Calendar tab.</div>
+    </div>
+    <div class="card">
+      <h2 data-en="Data summary" data-ne="डेटा सारांश">Data summary</h2>
       <div id="dataSummary" class="hint"></div>
     </div>
   </section>
@@ -387,28 +587,40 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
   <!-- Settings -->
   <section class="view" id="v-settings" hidden>
     <div class="card" id="sp">
-      <h2>Month lengths</h2>
-      <div class="row"><select id="sy" class="grow"></select><button id="ssv" class="p">Save year</button></div>
+      <h2 data-en="Month lengths" data-ne="महिनाको दिन संख्या">Month lengths</h2>
+      <div class="row"><select id="sy" class="grow"></select><button id="ssv" class="p" data-en="Save year" data-ne="वर्ष सुरक्षित गर्नुहोस्">Save year</button></div>
       <div class="row" id="sq"></div>
       <div class="g" id="sg" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px"></div>
       <div class="sub" id="st" style="margin-top:8px"></div>
-      <div class="row"><button id="srs">Reset to built-in / synced</button></div>
-      <div class="hint">Set the number of days (28–32) of each BS month. Synced month lengths are used automatically; a year you save here overrides them. Dates of later years shift if a year’s total changes, so totals must be 365 or 366.</div>
+      <div class="row"><button id="srs" data-en="Reset to built-in / synced" data-ne="बिल्ट-इन / सिंकमा फर्काउनुहोस्">Reset to built-in / synced</button></div>
+      <div class="hint" data-en="Set the number of days (28–32) of each BS month. Synced month lengths are used automatically; a year you save here overrides them. Dates of later years shift if a year’s total changes, so totals must be 365 or 366." data-ne="हरेक बि.सं. महिनाको दिन संख्या (२८–३२) तोक्नुहोस्। सिंक गरिएको महिना लम्बाइ स्वतः प्रयोग हुन्छ; यहाँ सुरक्षित गरेको वर्षले त्यसलाई ओभरराइड गर्छ। वर्षको कुल फेरिए पछिल्ला वर्षका मिति सर्छन्, त्यसैले कुल ३६५ वा ३६६ हुनुपर्छ।">Set the number of days (28–32) of each BS month. Synced month lengths are used automatically; a year you save here overrides them. Dates of later years shift if a year’s total changes, so totals must be 365 or 366.</div>
     </div>
     <div class="card">
-      <h2>Today</h2>
+      <h2 data-en="Today" data-ne="आज">Today</h2>
       <div id="sd" class="hint" style="margin-top:0"></div>
     </div>
+    <div class="card" id="notifCard">
+      <h2 data-en="🔔 Notifications &amp; reminders" data-ne="🔔 सूचना र सम्झना">🔔 Notifications &amp; reminders</h2>
+      <div id="notifStat" class="hint" style="margin-top:0"></div>
+      <div class="row" style="margin-top:8px"><button id="notifAsk" class="p" data-en="Enable notifications" data-ne="सूचना सक्रिय गर्नुहोस्">Enable notifications</button><button id="notifTest" data-en="Send test" data-ne="परीक्षण पठाउनुहोस्">Send test</button></div>
+      <div class="cardhead" style="margin-top:10px"><h3 style="margin:0" data-en="Notification history" data-ne="सूचना इतिहास">Notification history</h3><button id="notifClear" class="x no-print" data-en="Clear" data-ne="खाली गर्नुहोस्">Clear</button></div>
+      <div id="notifList"></div>
+    </div>
     <div class="card">
-      <h2>About &amp; supported range</h2>
-      <p class="hint" style="margin-top:0">Built-in calendar data: BS 2000–2199 (AD 14 April 1943 – 15 April 2143). Supported years can be extended by editing the month-length table. Weekend highlighting follows Nepal’s official weekend: Saturday only before 6 April 2026, Saturday and Sunday from 6 April 2026 onward. Always verify official holidays and personal date decisions.</p>
-      <p class="hint">Developed by Santosh Phuyal.</p>
+      <h2 data-en="Display" data-ne="देखाउने">Display</h2>
+      <label class="hint" style="display:flex;gap:8px;align-items:center;margin-top:0"><input type="checkbox" id="setTodayBar" checked> Show today’s date bar at the top</label>
+    </div>
+    <div class="card">
+      <h2 data-en="About &amp; supported range" data-ne="बारे र समर्थित दायरा">About &amp; supported range</h2>
+      <p class="hint" style="margin-top:0" data-en="Built-in calendar data: BS 2000–2199 (AD 14 April 1943 – 15 April 2143). Supported years can be extended by editing the month-length table. Weekend highlighting follows Nepal’s official weekend: Saturday only before 6 April 2026, Saturday and Sunday from 6 April 2026 onward. Always verify official holidays and personal date decisions." data-ne="बिल्ट-इन क्यालेन्डर डेटा: बि.सं. २०००–२१९९ (ई.सं. १४ अप्रिल १९४३ – १५ अप्रिल २१४३)। महिना लम्बाइ तालिका सम्पादन गरेर वर्ष बढाउन सकिन्छ। साप्ताहिक बिदा नेपालको आधिकारिक बिदाअनुसार: ६ अप्रिल २०२६ अघि शनिबार मात्र, ६ अप्रिल २०२६ देखि शनिबार र आइतबार। आधिकारिक बिदा र व्यक्तिगत मिति निर्णय सधैं पक्का गर्नुहोस्।">Built-in calendar data: BS 2000–2199 (AD 14 April 1943 – 15 April 2143). Supported years can be extended by editing the month-length table. Weekend highlighting follows Nepal’s official weekend: Saturday only before 6 April 2026, Saturday and Sunday from 6 April 2026 onward. Always verify official holidays and personal date decisions.</p>
+      <p class="hint" data-en="Developed by Santosh Phuyal." data-ne="विकास: सन्तोष फुयाल।">Developed by Santosh Phuyal.</p>
     </div>
   </section>
 
-  <div class="hint" style="text-align:center;margin-top:16px">
+  <div class="hint" style="text-align:center;margin-top:16px" data-en="BS 2000–2199 · AD 1943–2143 · local-first · your data stays in this browser." data-ne="बि.सं. २०००–२१९९ · ई.सं. १९४३–२१४३ · लोकल-फर्स्ट · तपाईंको डेटा यही ब्राउजरमा रहन्छ।">
     BS 2000–2199 · AD 1943–2143 · local-first · your data stays in this browser.
   </div>
+  <div id="printArea" aria-hidden="true"></div>
 </main>
 <div class="toastwrap" id="toasts" aria-live="polite"></div>
 
@@ -448,7 +660,7 @@ const $=id=>document.getElementById(id);
 
 /* ---------- safe storage + toast/helpers ---------- */
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
-const KVK=new Set(["npc_hol","npc_len","npc_srclen","npc_sync","npc_auto"]);
+const KVK=new Set(["npc_hol","npc_len","npc_srclen","npc_sync","npc_auto","npc_occ","npc_bud","npc_notif","npc_snooze","npc_fired","npc_last","npc_tb"]);
 function toast(msg,type,ms){const w=$("toasts");if(!w)return;const t=document.createElement("div");t.className="toast"+(type==="err"?" err":"");t.textContent=msg;w.appendChild(t);setTimeout(()=>{t.style.opacity="0";t.style.transition="opacity .3s";setTimeout(()=>t.remove(),320)},ms||2800)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 const pad=n=>String(n).padStart(2,"0"),dk=(y,m,d)=>y*10000+m*100+d;
@@ -458,6 +670,8 @@ const dayNum=ts=>Math.round(ts/DAY);
 /* ---------- persistent preferences ---------- */
 let np=ld("npc_np",false),dg=ld("npc_dg",false),theme=ld("npc_theme","auto"),tab="calendar";
 let OV={},H={},IT=[],DB=null,SL={},SYNC={},AUTO=ld("npc_auto",false),PM={};
+let OCC=ld("npc_occ",{}),BUD=ld("npc_bud",{}),NOTIF=ld("npc_notif",[]),SNOOZE=ld("npc_snooze",{}),FIRED=new Set(ld("npc_fired",[])),LAST=ld("npc_last",0),SHOWBAR=ld("npc_tb",true);
+let EDIT=null,VIS=[],CHK=new Set(),BANNER_OFF=false,RECI=[],WDINIT=false,PANINIT=false,BUDINIT=false,RPYEAR=false;
 function applyTheme(){
   const root=document.documentElement;
   if(theme==="dark")root.setAttribute("data-theme","dark");
@@ -547,10 +761,56 @@ const ah=y=>{const u=gh(y).map(h=>({...h})),have=new Set(u.map(h=>h.m*100+h.d));
 function hmap(y){const o={};ah(y).forEach(h=>{(o[h.m*100+h.d]=o[h.m*100+h.d]||[]).push(h.n)});return o}
 function cleanHList(a){return Array.isArray(a)?a.filter(h=>h&&Number.isInteger(h.m)&&h.m>=1&&h.m<=12&&Number.isInteger(h.d)&&h.d>=1&&h.d<=32&&typeof h.n==="string"&&h.n.trim()).map(h=>({m:h.m,d:h.d,n:h.n.slice(0,200)})):null}
 const IC={txn:"#2e9e5b",task:"#e0a020",note:"#3a7bd5",shop:"#9b59b6",bday:"#e75480"};
+const CATS=["Food","Rent","Transport","Health","Education","Utilities","Shopping","Entertainment","Personal","Salary","Business","Remittance","Interest","Other"];
+const CATNE={Food:"खाना",Rent:"घरभाडा",Transport:"यातायात",Health:"स्वास्थ्य",Education:"शिक्षा",Utilities:"बिल/सेवा",Shopping:"किनमेल",Entertainment:"मनोरञ्जन",Personal:"व्यक्तिगत",Salary:"तलब",Business:"व्यापार",Remittance:"रेमिट्यान्स",Interest:"ब्याज",Other:"अन्य"};
+const CAT_EXP=["Food","Rent","Transport","Health","Education","Utilities","Shopping","Entertainment","Personal","Other"];
+const CAT_INC=["Salary","Business","Remittance","Interest","Other"];
+const REC_SET=new Set(["daily","weekly","monthly","yearly"]);
+const REC_NE={daily:"दैनिक",weekly:"साप्ताहिक",monthly:"मासिक",yearly:"वार्षिक"};
+const TYPE_NE={txn:"कारोबार",task:"काम",note:"नोट",shop:"किनमेल",bday:"जन्मदिन"};
+const t=(en,ne)=>np?ne:en;
+const cleanCat=v=>{const x=String(v||"").trim();const f=CATS.find(c=>c.toLowerCase()===x.toLowerCase());return f||x.slice(0,24)};
+const catName=c=>np?(CATNE[c]||c||"अन्य"):(c||"Uncategorized");
+const recLabel=r=>!r?"":(np?REC_NE[r]:r);
+const itemRec=i=>i.type==="bday"?"yearly":(REC_SET.has(i.rec)?i.rec:"");
+const bsTs=k=>bs2ad(Math.floor(k/10000),Math.floor(k/100)%100,k%100);
+const kparts=k=>[Math.floor(k/10000),Math.floor(k/100)%100,k%100];
+function nextOcc(i,k){const r=itemRec(i);
+  if(r==="daily")return shiftBs(k,1);
+  if(r==="weekly")return shiftBs(k,7);
+  if(r==="monthly"){const d0=i.date%100;let y=Math.floor(k/10000),m=Math.floor(k/100)%100+1;if(m>12){m=1;y++}if(y>Y1)return null;const Ls=lens(y);if(!Ls)return null;return dk(y,m,Math.min(d0,Ls[m-1]))}
+  if(r==="yearly"){const y=Math.floor(k/10000)+1;return y>Y1?null:bdayIn(i,y)}
+  return null}
+function occAt(i,k){
+  const r=itemRec(i);if(!r)return k===i.date;
+  if(k<i.date||i.skip&&i.skip.indexOf(k)>=0)return false;
+  if(i.recUntil&&k>i.recUntil)return false;
+  if(r==="yearly"){const y=Math.floor(k/10000);return y>=Math.floor(i.date/10000)&&bdayIn(i,y)===k}
+  if(r==="daily"){const a=bsTs(i.date),b=bsTs(k);return a!==null&&b!==null&&(b-a)%DAY===0}
+  if(r==="weekly"){const a=bsTs(i.date),b=bsTs(k);if(a===null||b===null)return false;const d=Math.round((b-a)/DAY);return d>=0&&d%7===0}
+  if(r==="monthly"){const y0=Math.floor(i.date/10000),m0=Math.floor(i.date/100)%100,d0=i.date%100;const y=Math.floor(k/10000),m=Math.floor(k/100)%100;if(y*12+m<y0*12+m0)return false;const Ls=lens(y);return !!Ls&&k===dk(y,m,Math.min(d0,Ls[m-1]))}
+  return false}
+function occList(i,fromK,toK){
+  const r=itemRec(i);if(!r)return (i.date>=fromK&&i.date<=toK)?[i.date]:[];
+  const out=[];const end=Math.min(toK,i.recUntil||toK);if(end<i.date||fromK>toK)return out;
+  let k=i.date,guard=0;
+  if(r==="daily"||r==="weekly"){const step=r==="daily"?1:7;if(fromK>k){const a=bsTs(k),b=bsTs(fromK);if(a!==null&&b!==null){const n=Math.ceil((b-a)/(DAY*step));k=shiftBs(k,n*step);while(k<fromK&&guard++<5)k=shiftBs(k,step)}}}
+  guard=0;
+  while(k&&k<=end&&guard++<3000){if(k>=fromK&&k<=toK&&!(i.skip&&i.skip.indexOf(k)>=0))out.push(k);const nk=nextOcc(i,k);if(!nk||nk<=k)break;k=nk}
+  return out}
+function reidx(){BD={};RECI=[];IT.forEach(i=>{(BD[i.date]=BD[i.date]||[]).push(i);if(itemRec(i))RECI.push(i)})}
+function itemsOn(k){
+  const out=[],seen=new Set();
+  (BD[k]||[]).forEach(i=>{let go=true;if(itemRec(i)){if(i.skip&&i.skip.indexOf(k)>=0)go=false;else if(!occAt(i,k))go=false}if(go){out.push({i,occ:k});seen.add(i.id)}});
+  RECI.forEach(i=>{if(seen.has(i.id))return;if(occAt(i,k))out.push({i,occ:k})});
+  return out}
+function oState(i,k){const v=OCC[i.id+"@"+k];if(v)return v;return (k===i.date&&i.done)?"d":""}
+function oSet(i,k,v){const kk=i.id+"@"+k;if(v)OCC[kk]=v;else delete OCC[kk];if(k===i.date&&(i.type==="task"||i.type==="shop")){i.done=v==="d";putIt(i).catch(()=>{})}sv("npc_occ",OCC)}
+function budgetAlerts(exp){const out=[];Object.keys(BUD).forEach(c=>{const lim=+BUD[c];if(!(lim>0))return;const sp=exp[c]||0;if(sp>lim)out.push(t("⚠ "+catName(c)+" over by ","⚠ "+catName(c)+" बजेटभन्दा ")+rs(sp-lim)+t(" over"," बढी"));else if(sp>=lim*.9&&sp>0)out.push(catName(c)+" "+Math.round(sp/lim*100)+"% "+t("used","प्रयोग"))});return out}
+function catSpend(y,m){const Ls=lens(y);const exp={},inc={};if(!Ls)return {exp,inc};for(let d=1;d<=Ls[m-1];d++)itemsOn(dk(y,m,d)).forEach(({i,occ})=>{if(i.type!=="txn"||oState(i,occ)==="s")return;const c=cleanCat(i.cat)||"Other";const tgt=i.kind==="income"?inc:exp;tgt[c]=(tgt[c]||0)+i.amount});return {exp,inc}}
 
 /* ---------- storage (IndexedDB) + app state ---------- */
 let today=calcToday(),Y=today[0],M=today[1],SEL=[...today],BD={},LT="income",SP=false,SY=today[0];
-function reidx(){BD={};IT.forEach(i=>{(BD[i.date]=BD[i.date]||[]).push(i)})}
 function openDb(){
   return new Promise((ok,no)=>{
     let q;try{q=indexedDB.open("npcal",2)}catch(e){no(e);return}
@@ -581,14 +841,14 @@ const delIt=id=>writeTx("items",st=>st.delete(id));
 const putKv=(k,v)=>writeTx("kv",st=>st.put({k,v}));
 async function addItem(o){
   if(DB){const id=await new Promise((ok,no)=>{try{const t=DB.transaction("items","readwrite");const r=t.objectStore("items").add(o);t.oncomplete=()=>ok(r.result);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)}catch(e){no(e)}});o.id=id}
-  else{o.id=Date.now()+Math.random();toast("Storage unavailable — this entry is not saved past this session.","err",5000)}
+  else{o.id=Date.now()+Math.random();toast(t("Storage unavailable — this entry is not saved past this session.","भण्डारण उपलब्ध छैन — यो प्रविष्टि यो सत्रभन्दा बाहिर सुरक्षित हुँदैन।"),"err",5000)}
   IT.push(o);return o;
 }
 async function init(){
   try{
     DB=await openDb();
     const kv=await rq(txStore("kv").getAll());
-    kv.forEach(e=>{if(e.k==="npc_hol")H=e.v;if(e.k==="npc_len")OV=e.v;if(e.k==="npc_srclen")SL=e.v;if(e.k==="npc_sync")SYNC=e.v;if(e.k==="npc_auto")AUTO=!!e.v});
+    kv.forEach(e=>{if(e.k==="npc_hol")H=e.v;if(e.k==="npc_len")OV=e.v;if(e.k==="npc_srclen")SL=e.v;if(e.k==="npc_sync")SYNC=e.v;if(e.k==="npc_auto")AUTO=!!e.v;if(e.k==="npc_occ")OCC=e.v||{};if(e.k==="npc_bud")BUD=e.v||{};if(e.k==="npc_notif")NOTIF=Array.isArray(e.v)?e.v:[];if(e.k==="npc_snooze")SNOOZE=e.v||{};if(e.k==="npc_fired")FIRED=new Set(Array.isArray(e.v)?e.v:[]);if(e.k==="npc_tb")SHOWBAR=e.v!==false;if(e.k==="npc_last")LAST=+e.v||0});
     const hist=await rq(txStore("items").getAll());
     IT=hist.map(normalizeItem).filter(Boolean);
     (await rq(txStore("panchang").getAll())).forEach(r=>PM[r.date]=r);
@@ -599,20 +859,28 @@ async function init(){
     if(Object.keys(OV).length)await putKv("npc_len",OV).catch(()=>{});
   }catch(e){
     DB=null;
-    toast("IndexedDB unavailable: data will not persist after this session.","err",7000);
+    toast(t("IndexedDB unavailable: data will not persist after this session.","IndexedDB उपलब्ध छैन: यो सत्रपछि डेटा रहँदैन।"),"err",7000);
   }
 }
 function normalizeItem(i){
   if(!i||!Number.isInteger(i.date)||parseBs(bsStr(i.date))===null||!IC[i.type])return null;
   const o={id:i.id,date:i.date,type:i.type,text:String(i.text==null?"":i.text)};
-  if(i.type==="txn"){o.kind=i.kind==="income"?"income":"expense";o.amount=+i.amount;if(!(o.amount>0))return null}
+  if(i.type==="txn"){o.kind=i.kind==="income"?"income":"expense";o.amount=+i.amount;if(!(o.amount>0))return null;const c=cleanCat(i.cat);if(c)o.cat=c}
   if(i.type==="task"){o.time=String(i.time||"");o.tag=String(i.tag||"").slice(0,20);const r=+i.remind;if(r>0)o.remind=Math.min(60,r);o.done=!!i.done}
   if(i.type==="shop")o.done=!!i.done;
+  if(i.type!=="bday"&&typeof i.rec==="string"&&REC_SET.has(i.rec)){o.rec=i.rec;const u=+i.recUntil;if(Number.isInteger(u)&&parseBs(bsStr(u))!==null&&u>=o.date)o.recUntil=u}
+  if(Array.isArray(i.skip)){const sk=i.skip.filter(k=>Number.isInteger(k)&&parseBs(bsStr(k))!==null).slice(0,120);if(sk.length)o.skip=sk}
   return o;
 }
-function dots(y,m,d){const k=dk(y,m,d),its=BD[k]||[],t=new Set(its.map(i=>i.type)),b=its.some(i=>i.type==="bday");
-  return (t.size||b)?`<span class="dots">${b?'<span class="bd">🎂</span>':""}${[...t].map(x=>`<s style="background:${IC[x]}"></s>`).join("")}</span>`:""}
-function monthSum(){let a=0,b=0;const Ls=lens(Y);if(!Ls)return;for(let d=1;d<=Ls[M-1];d++)(BD[dk(Y,M,d)]||[]).forEach(i=>{if(i.type==="txn")i.kind==="income"?a+=i.amount:b+=i.amount});$("sm").textContent=(a||b)?`Income ${rs(a)} · Expense ${rs(b)} · Balance ${rs(a-b)}`:""}
+function dots(y,m,d){const k=dk(y,m,d),its=itemsOn(k).map(x=>x.i),ts=new Set(its.map(i=>i.type)),b=its.some(i=>i.type==="bday");
+  return (ts.size||b)?`<span class="dots">${b?'<span class="bd">🎂</span>':""}${[...ts].map(x=>`<s style="background:${IC[x]}"></s>`).join("")}</span>`:""}
+function monthSum(){
+  const Ls=lens(Y),el=$("sm");if(!Ls||!el)return;
+  const {exp,inc}=catSpend(Y,M);let a=0,b=0;Object.values(inc).forEach(v=>a+=v);Object.values(exp).forEach(v=>b+=v);
+  if(!a&&!b){el.textContent="";return}
+  const al=budgetAlerts(exp);
+  el.innerHTML=`${t("Income","आय")} ${rs(a)} · ${t("Expense","खर्च")} ${rs(b)} · ${t("Balance","बाँकी")} ${rs(a-b)}`+(al.length?`<div class="over-txt">${al.map(esc).join(" · ")}</div>`:"");
+}
 
 /* ---------- calendar rendering ---------- */
 function render(){
@@ -633,55 +901,130 @@ function render(){
     const wk=isWeekend(dow,st+(d-1)*DAY);
     const cl=["day",dow===6?"sat":dow===0?"sun":"",wk?"weekend":"",hn?"hol":"",(Y===today[0]&&M===today[1]&&d===today[2])?"today":"",(SEL[0]===Y&&SEL[1]===M&&SEL[2]===d)?"sel":""].filter(Boolean).join(" ");
     const tip=esc((pm&&pm.t?pm.t:"")+(pm&&pm.f?" · "+pm.f:"")+(hn?" · "+hn.join(", "):""));
-    h+=`<div class="${cl}" data-d="${d}" role="gridcell" tabindex="0" aria-label="${esc(bsPretty(dk(Y,M,d))+" · "+(hn?hn[0]:"")+(wk?" · weekend":""))}" title="${tip}"><b>${n(d)}</b><small>${adDay===1?AM[dt.getUTCMonth()]+" 1":adDay}</small>${pm&&pm.t?`<span class="tt">${esc(pm.t)}</span>`:""}${dots(Y,M,d)}${hn?`<i>${esc(hn[0].split(",")[0])}</i>`:wk?`<i>${np?"बिदा":"Holiday"}</i>`:""}</div>`;
+    h+=`<div class="${cl}" data-d="${d}" role="gridcell" tabindex="0" aria-label="${esc(bsPretty(dk(Y,M,d))+" · "+(hn?hn[0]:"")+(wk?" · "+t("weekend","साप्ताहिक बिदा"):""))}" title="${tip}"><b>${n(d)}</b><small>${adDay===1?AM[dt.getUTCMonth()]+" 1":adDay}</small>${pm&&pm.t?`<span class="tt">${esc(pm.t)}</span>`:""}${dots(Y,M,d)}${hn?`<i>${esc(hn[0].split(",")[0])}</i>`:wk?`<i>${t("Holiday","बिदा")}</i>`:""}</div>`;
   }
   $("gr").innerHTML=h;
   $("ms").value=M;$("ys").value=Y;
-  info();hol();up();upn();
+  syncTodayBar();
+  info();hol();up();upn();renderDue();updateNotifBanner();
 }
 function info(){
-  const [y,m,d]=SEL,k=dk(y,m,d),pm=PM[k],t=bs2ad(y,m,d),hn=hmap(y)[m*100+d]||[],dow=weekdayOf(t),its=BD[k]||[];
-  const inc=its.filter(i=>i.kind==="income").reduce((a,i)=>a+(+i.amount||0),0),ex=its.filter(i=>i.kind==="expense").reduce((a,i)=>a+(+i.amount||0),0);
-  const row=i=>{const x=`<button class="x" data-del="${i.id}" aria-label="Delete entry" title="Delete">✕</button>`;
-    if(i.type==="txn")return `<li><span style="color:${i.kind==="income"?"var(--ok)":"var(--rd)"}">${i.kind==="income"?"+":"−"} ${rs(i.amount)}${i.text?" · "+esc(i.text):""}</span>${x}</li>`;
-    if(i.type==="note")return `<li><span>${esc(i.text)}</span>${x}</li>`;
-    if(i.type==="bday")return `<li><span>🎂 ${esc(i.text)} <em>every year</em></span>${x}</li>`;
-    return `<li><label style="flex:1;display:flex;gap:8px;align-items:center;min-height:var(--tap)"><input type="checkbox" data-tg="${i.id}" ${i.done?"checked":""} aria-label="Mark done"> ${i.time?n(i.time)+" ":""}${i.tag?`<span class="chip">${esc(i.tag)}</span>`:""}${esc(i.text)}${i.remind?` <em>⏰ ${i.remind}d before</em>`:""}</label>${x}</li>`;
-  };
-  const sec=(ty,tt)=>{const a=its.filter(i=>i.type===ty);return a.length?`<h3>${tt}</h3><ul>${a.map(row).join("")}</ul>`:""};
-  const wk=isWeekend(dow,t);
-  $("info").innerHTML=`<h2>${n(d)} ${MN[m-1][L()]} ${n(y)} BS</h2><div>${WDEN[dow]}${np?" · "+WDNE[dow]:""}, ${new Date(t).getUTCDate()} ${AM[new Date(t).getUTCMonth()]} ${new Date(t).getUTCFullYear()} AD</div>`+
-    (pm&&pm.t?`<div>तिथि: <b>${esc(pm.t)}</b></div>`:"")+
+  const [y,m,d]=SEL,k=dk(y,m,d),pm=PM[k],ts=bs2ad(y,m,d),hn=hmap(y)[m*100+d]||[],dow=weekdayOf(ts),its=itemsOn(k);
+  const inc=its.filter(x=>x.i.kind==="income"&&oState(x.i,x.occ)!=="s").reduce((a,x)=>a+(+x.i.amount||0),0),ex=its.filter(x=>x.i.kind==="expense"&&oState(x.i,x.occ)!=="s").reduce((a,x)=>a+(+x.i.amount||0),0);
+  const sec=(ty,tt)=>{const a=its.filter(x=>x.i.type===ty);return a.length?`<h3>${tt}</h3><ul>${a.map(x=>itemRow(x.i,x.occ,true)).join("")}</ul>`:""};
+  const wk=isWeekend(dow,ts);
+  const el=$("info");if(!el)return;
+  el.innerHTML=`<h2>${n(d)} ${MN[m-1][L()]} ${n(y)} ${t("BS","बि.सं.")}</h2><div>${np?WDNE[dow]+" · ":""}${WDEN[dow]}, ${new Date(ts).getUTCDate()} ${AM[new Date(ts).getUTCMonth()]} ${new Date(ts).getUTCFullYear()} AD</div>`+
+    (pm&&pm.t?`<div>${t("Tithi","तिथि")}: <b>${esc(pm.t)}</b></div>`:"")+
     (hn.length?`<div style="color:var(--rd);font-weight:700">${hn.map(esc).join(" · ")}</div>`:"")+
     (pm&&pm.f&&!hn.includes(pm.f)?`<div style="color:var(--mu)">${esc(pm.f)}</div>`:"")+
-    (wk?`<div style="color:var(--rd)">Weekend holiday (${dow===6?"Saturday":"Sunday"})</div>`:"")+
-    (inc||ex?`<div class="sum">Income ${rs(inc)} · Expense ${rs(ex)} · Balance ${rs(inc-ex)}</div>`:"")+
-    sec("txn","Income / Expense")+sec("task","Reminder tasks")+sec("note","Notes")+sec("bday","Birthdays & Anniversaries")+sec("shop","Shopping list")+
-    `<div class="row" style="margin-top:12px"><select id="ty" aria-label="Entry type"><option value="income">Income</option><option value="expense">Expense</option><option value="task">Reminder task / event</option><option value="note">Note</option><option value="bday">Birthday / Anniversary</option><option value="shop">Shopping item</option></select><input id="at" type="number" step="any" min="0" placeholder="Amount" aria-label="Amount"><input id="tm" type="time" aria-label="Time"></div><div class="row"><select id="tg" hidden aria-label="Tag"><option value="">Tag…</option><option>Conference</option><option>Workshop</option><option>Meeting</option><option>Event</option><option>Personal</option></select><select id="rm" hidden aria-label="Reminder"><option value="">Remind: day of</option><option value="1">1 day before</option><option value="3">3 days before</option><option value="7">1 week before</option><option value="14">2 weeks before</option></select></div><div class="row"><input id="tx" class="grow" placeholder="Description" aria-label="Description"><button id="ad" class="p">Add</button></div>`;
-  $("ty").value=LT;tyUi();
+    (wk?`<div style="color:var(--rd)">${t("Weekend holiday","साप्ताहिक बिदा")} (${dow===6?t("Saturday","शनिबार"):t("Sunday","आइतबार")})</div>`:"")+
+    (inc||ex?`<div class="sum">${t("Income","आय")} ${rs(inc)} · ${t("Expense","खर्च")} ${rs(ex)} · ${t("Balance","बाँकी")} ${rs(inc-ex)}</div>`:"")+
+    `<div class="row no-print" style="margin-top:8px"><button id="infoPan" type="button">🕉 ${t("Full panchanga","पूरा पञ्चाङ्ग")}</button><button id="infoPrint" type="button">🖨 ${t("Print month","महिना प्रिन्ट")}</button><button id="infoShare" type="button">📤 ${t("Share day","दिन सेयर")}</button></div>`+
+    sec("txn",t("Income / Expense","आय / खर्च"))+sec("task",t("Reminder tasks & events","सम्झना काम र घटना"))+sec("note",t("Notes","नोट"))+sec("bday",t("Birthdays & Anniversaries","जन्मदिन र वार्षिकोत्सव"))+sec("shop",t("Shopping list","किनमेल सूची"))+
+    editForm();
+  const tyEl=$("ty");if(tyEl){tyEl.value=EDIT&&EDIT.type==="txn"?(EDIT.kind==="income"?"income":"expense"):(EDIT?EDIT.type:LT);tyUi()}
+  if(EDIT)fillEdit();
 }
-function tyUi(){const v=$("ty").value;$("at").style.display=(v==="income"||v==="expense")?"":"none";$("tm").style.display=v==="task"?"":"none";$("tg").hidden=$("rm").hidden=v!=="task"}
+function editForm(){
+  const e=EDIT,tt=$("tx")&&document.activeElement&&document.activeElement.id==="tx"?$("tx").value:null;
+  const opts=(a,v,ne)=>a.map(x=>`<option value="${esc(x)}"${x===v?" selected":""}>${esc(np?(ne&&ne[x]||x):x)}</option>`).join("");
+  return `<div class="row" style="margin-top:12px"><select id="ty" aria-label="${t("Entry type","प्रविष्टि प्रकार")}"><option value="income">${t("Income","आय")}</option><option value="expense">${t("Expense","खर्च")}</option><option value="task">${t("Reminder task / event","सम्झना काम / घटना")}</option><option value="note">${t("Note","नोट")}</option><option value="bday">${t("Birthday / Anniversary","जन्मदिन / वार्षिकोत्सव")}</option><option value="shop">${t("Shopping item","किनमेल सामान")}</option></select><input id="at" type="number" step="any" min="0" placeholder="${t("Amount","रकम")}" aria-label="${t("Amount","रकम")}"><input id="tm" type="time" aria-label="${t("Time","समय")}"></div>`+
+  `<div class="row"><select id="cat" hidden aria-label="${t("Category","श्रेणी")}"><option value="">${t("Category…","श्रेणी…")}</option>${opts(CATS,"",CATNE)}</select><select id="tg" hidden aria-label="${t("Tag","ट्याग")}"><option value="">${t("Tag…","ट्याग…")}</option><option>Conference</option><option>Workshop</option><option>Meeting</option><option>Event</option><option>Personal</option></select><select id="rm" hidden aria-label="${t("Reminder","सम्झना")}"><option value="">${t("Remind: day of","सम्झना: दिनमै")}</option><option value="1">${t("1 day before","१ दिन अघि")}</option><option value="3">${t("3 days before","३ दिन अघि")}</option><option value="7">${t("1 week before","१ हप्ता अघि")}</option><option value="14">${t("2 weeks before","२ हप्ता अघि")}</option></select></div>`+
+  `<div class="row"><select id="rc" aria-label="${t("Repeat","दोहोर्याउने")}"><option value="">${t("No repeat","दोहोरिने छैन")}</option><option value="daily">${t("Daily","दैनिक")}</option><option value="weekly">${t("Weekly","साप्ताहिक")}</option><option value="monthly">${t("Monthly","मासिक")}</option><option value="yearly">${t("Yearly","वार्षिक")}</option></select><input id="rcU" class="grow" placeholder="${t("Repeat until (BS 2084-12-30, optional)","कहिलेसम्म (बि.सं. २०८४-१२-३०, वैकल्पिक)")}" aria-label="${t("Repeat until","कहिलेसम्म")}"></div>`+
+  `<div class="row"><input id="tx" class="grow" placeholder="${t("Description","विवरण")}" aria-label="${t("Description","विवरण")}"><button id="ad" class="p">${EDIT?t("Save changes","परिवर्तन सुरक्षित"):t("Add","थप")}</button>${EDIT?'<button id="adCancel" type="button">'+t("Cancel","रद्द")+"</button>":""}</div>`;
+}
+function fillEdit(){
+  const e=EDIT;if(!e)return;
+  const set=(id,v)=>{const x=$(id);if(x&&v!=null)x.value=v};
+  set("tx",e.text);set("at",e.amount||"");set("tm",e.time||"");set("cat",e.cat||"");set("tg",e.tag||"");set("rm",e.remind||"");
+  set("rc",e.type==="bday"?"yearly":(e.rec||""));set("rcU",e.recUntil?bsStr(e.recUntil):"");
+  tyUi();
+}
+function tyUi(){
+  const tyEl=$("ty");if(!tyEl)return;
+  const v=tyEl.value;
+  if($("at"))$("at").style.display=(v==="income"||v==="expense")?"":"none";
+  if($("tm"))$("tm").style.display=v==="task"?"":"none";
+  if($("tg"))$("tg").hidden=v!=="task";
+  if($("rm"))$("rm").hidden=v!=="task";
+  if($("cat"))$("cat").hidden=!(v==="income"||v==="expense");
+  if($("rc"))$("rc").hidden=v==="bday";
+  if($("rcU"))$("rcU").hidden=v==="bday"||!$("rc").value;
+}
+function itemRow(i,occ,actions){
+  const st=oState(i,occ),rec=itemRec(i);
+  const chip=(s,style)=>`<span class="chip"${style||""}>${s}</span>`;
+  let main="";
+  if(i.type==="txn")main=`<span style="color:${i.kind==="income"?"var(--ok)":"var(--rd)"}${st==="s"?";text-decoration:line-through;opacity:.55":""}">${i.kind==="income"?"+":"−"} ${rs(i.amount)}${i.text?" · "+esc(i.text):""}</span>${i.cat?chip(catName(i.cat)):""}`;
+  else if(i.type==="note")main=`<span>${esc(i.text)}</span>`;
+  else if(i.type==="bday")main=`<span>🎂 ${esc(i.text)} <em>${t("every year","हरेक वर्ष")}</em></span>`;
+  if(i.type==="task"||i.type==="shop")main=`<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input type="checkbox" data-tg="${i.id}" data-occ="${occ}" ${st==="d"?"checked":""} aria-label="${t("Mark done","सम्पन्न भयो")}" class="selchk"><span class="${st==="d"?"dn":st==="s"?"dn":""}">${i.time?n(i.time)+" ":""}${esc(i.text)}</span>${i.tag?chip(esc(i.tag)):""}</span>`;
+  if(i.type==="task"&&i.remind)main+=`<em>⏰ ${n(i.remind)}d</em>`;
+  const chips=[];if(rec&&i.type!=="bday")chips.push(`<span class="rc">↻ ${recLabel(rec)}</span>`);
+  if(occ!==i.date&&rec)chips.push(`<span class="chip">${t("from","देखि")} ${n(bsStr(i.date))}</span>`);
+  if(st==="s")chips.push(`<span class="chip">${t("skipped","छोडिएको")}</span>`);
+  const b=[];
+  if(rec&&i.type!=="bday"&&st!=="s"&&occ!==undefined)b.push(`<button class="x" data-skip="${i.id}" data-occ="${occ}" title="${t("Skip this date","यो मिति छोड्नुहोस्")}" aria-label="${t("Skip this date","यो मिति छोड्नुहोस्")}">⊘</button>`);
+  if(actions){
+    b.push(`<button class="x" data-edit="${i.id}" title="${t("Edit","सम्पादन")}" aria-label="${t("Edit","सम्पादन")}">✏</button>`);
+    b.push(`<button class="x" data-del="${i.id}" aria-label="${t("Delete entry","प्रविष्टि मेट्नुहोस्")}" title="${t("Delete","मेट्नुहोस्")}">✕</button>`);
+  }
+  return `<li data-id="${i.id}" data-occ="${occ}"><span style="flex:1;min-width:0">${main} ${chips.join(" ")}</span><span class="itembtns">${b.join("")}</span></li>`;
+}
 $("info").onchange=e=>{
-  const t=e.target;
-  if(t.id==="ty"){LT=t.value;tyUi()}
-  else if(t.dataset.tg){const it=IT.find(i=>String(i.id)===t.dataset.tg);if(it){it.done=t.checked;putIt(it).catch(()=>{});render()}}
+  const x=e.target;
+  if(x.id==="ty"){LT=x.value;if(EDIT&&EDIT.type==="task"&&x.value!=="task")EDIT=null;tyUi()}
+  else if(x.id==="rc")tyUi();
+  else if(x.dataset.tg){const it=IT.find(i=>String(i.id)===x.dataset.tg);if(it){oSet(it,x.dataset.occ?+x.dataset.occ:it.date,x.checked?"d":"");render()}}
 };
 $("info").onclick=async e=>{
-  const t=e.target;
-  if(t.dataset.del){
-    const id=+t.dataset.del;IT=IT.filter(i=>i.id!==id);
-    try{await delIt(id)}catch(x){}
-    render();return;
+  const x=e.target;
+  if(x.id==="infoPan"){panShow(SEL);setTab("panchanga");return}
+  if(x.id==="infoPrint"){printMonth();return}
+  if(x.id==="infoShare"){shareText();return}
+  if(x.id==="adCancel"){EDIT=null;info();return}
+  if(x.dataset.skip){
+    const it=IT.find(i=>String(i.id)===x.dataset.skip),occ=+x.dataset.occ;if(!it)return;
+    it.skip=Array.isArray(it.skip)?it.skip:[];if(it.skip.indexOf(occ)<0)it.skip.push(occ);
+    delete OCC[it.id+"@"+occ];putIt(it).catch(()=>{});sv("npc_occ",OCC);render();return;
   }
-  if(t.id!=="ad")return;
-  const ty=$("ty").value,v=$("tx").value.trim(),a=parseFloat($("at").value),k=dk(...SEL);let o;
-  if(ty==="income"||ty==="expense"){if(!(a>0)){toast("Enter an amount","err");return}o={date:k,type:"txn",kind:ty,amount:a,text:v}}
+  if(x.dataset.edit){
+    const it=IT.find(i=>String(i.id)===x.dataset.edit);if(it){EDIT=it;info();if($("tx")&&$("tx").scrollIntoView)$("tx").scrollIntoView({behavior:"smooth",block:"center"})}return;
+  }
+  if(x.dataset.del){
+    const id=+x.dataset.del;IT=IT.filter(i=>i.id!==id);
+    Object.keys(OCC).forEach(k=>{if(k.startsWith(id+"@"))delete OCC[k]});
+    try{await delIt(id)}catch(z){}
+    if(EDIT&&String(EDIT.id)===String(id))EDIT=null;
+    sv("npc_occ",OCC);render();return;
+  }
+  if(x.id!=="ad")return;
+  const ty=$("ty").value,v=$("tx").value.trim(),a=parseFloat($("at").value),k=dk(...SEL);
+  const recOpt=$("rc");const recV=recOpt&&typeof recOpt.value==="string"?recOpt.value:"";const recU=$("rcU");const rcU=recU&&typeof recU.value==="string"?recU.value.trim():"";
+  let recUntil=null;
+  if(recV&&rcU){recUntil=parseBs(rcU);if(recUntil===null){toast(t("“Repeat until” must be a BS date like 2084-12-30","“कहिलेसम्म” बि.सं. मिति हुनुपर्छ जस्तै २०८४-१२-३०"),"err");return}if(recUntil<k){toast(t("Repeat-until date is before the entry date","दोहोरिने अन्तिम मिति पहिलेको मितिभन्दा अघि छ"),"err");return}}
+  let o;
+  if(ty==="income"||ty==="expense"){if(!(a>0)){toast(t("Enter an amount","रकम लेख्नुहोस्"),"err");return}o={date:k,type:"txn",kind:ty,amount:a,text:v};const c=$("cat")?$("cat").value:"";if(c)o.cat=c}
   else{
-    if(!v){toast("Enter a description","err");return}
+    if(!v){toast(t("Enter a description","विवरण लेख्नुहोस्"),"err");return}
     o={date:k,type:ty,text:v};
     if(ty==="task"){o.time=$("tm").value;o.done=false;o.tag=$("tg").value||"";const r=+$("rm").value;if(r>0)o.remind=r}
-    if((ty==="task"&&o.time)||ty==="bday"||o.remind)if(window.Notification&&Notification.permission==="default")Notification.requestPermission().catch(()=>{});
+    if(ty==="bday")o.rec="yearly";
     if(ty==="shop")o.done=false;
+    if((ty==="task"&&o.time)||ty==="bday"||o.remind)if(window.Notification&&Notification.permission==="default")Notification.requestPermission().catch(()=>{});
+  }
+  if(recV&&ty!=="bday"){o.rec=recV;if(recUntil)o.recUntil=recUntil}
+  if(EDIT){
+    const it=EDIT,oldType=it.type;delete it.rec;delete it.recUntil;if(it.type==="txn")delete it.cat;
+    Object.assign(it,{type:o.type,text:o.text});
+    if(o.type==="txn"){it.kind=o.kind;it.amount=o.amount;if(o.cat)it.cat=o.cat;delete it.time;delete it.tag;delete it.remind}
+    if(o.type==="task"){it.time=o.time;it.tag=o.tag;it.remind=o.remind;if(oldType!=="task")it.done=false;delete it.kind;delete it.amount;delete it.cat}
+    if(o.type==="bday"){it.rec="yearly";delete it.kind;delete it.amount;delete it.cat;delete it.time;delete it.tag;delete it.remind}
+    if(o.rec)it.rec=o.rec;if(o.recUntil)it.recUntil=o.recUntil;
+    const nrm=normalizeItem(it)||it;await putIt(nrm).catch(()=>{});
+    Object.keys(OCC).forEach(k=>{if(k.startsWith(it.id+"@"))delete OCC[k]});
+    sv("npc_occ",OCC);EDIT=null;render();toast(t("Entry updated","प्रविष्टि अद्यावधिक भयो"));return;
   }
   await addItem(o);render();
 };
@@ -729,13 +1072,19 @@ function setTab(v){
   if(v==="converter")initConverter();
   if(v==="calendar")syncDatePickerBoxes();
   if(v==="planner")renderPlanner();
+  if(v==="workdays")initWorkdays();
+  if(v==="panchanga")initPan();
+  if(v==="budgets")initBudgets();
+  if(v==="reports")renderReports();
   if(v==="sync")syncStatus();
-  if(v==="settings"){if(!lens(SY))SY=Y;fillSet()}
-  if(v==="backup")renderDataSummary();
+  if(v==="settings"){if(!lens(SY))SY=Y;fillSet();renderNotifHist()}
+  if(v==="backup"){renderDataSummary();if(!$("icsYear").options.length){let o="";for(let y=Y0;y<=Y1;y++)o+=`<option value="${y}">${n(y)}</option>`;$("icsYear").innerHTML=o;$("icsYear").value=Y}updateShareHint()}
   window.scrollTo({top:0,behavior:"instant"});
 }
 $("tabs").onclick=e=>{const b=e.target.closest(".tab");if(b)setTab(b.dataset.view)};
 $("gearBtn").onclick=()=>setTab("settings");
+$("printMonth").onclick=()=>printMonth();
+$("goReports").onclick=()=>setTab("reports");
 $("goConv").onclick=()=>setTab("converter");
 $("goAge").onclick=()=>{setTab("converter");setTimeout(()=>{const ao=$("ageOut");if(ao&&ao.scrollIntoView)ao.scrollIntoView({behavior:"smooth",block:"center"})},50)};
 
@@ -765,20 +1114,20 @@ function initConverter(){
   $("cvBT").onclick=()=>{setBsSelects("cvBY","cvBM","cvBD",...today)};
   $("cvAT").onclick=()=>{$("cvAD").value=adStr(dk(...today))};
   $("cvBGo").onclick=()=>{
-    const y=+$("cvBY").value,m=+$("cvBM").value,d=+$("cvBD").value,ts=bs2ad(y,m,d);if(ts===null){$("convOut").innerHTML='<div class="main err">Invalid BS date</div>';return}
+    const y=+$("cvBY").value,m=+$("cvBM").value,d=+$("cvBD").value,ts=bs2ad(y,m,d);if(ts===null){$("convOut").innerHTML=`<div class="main err">${t("Invalid BS date","अवैध बि.सं. मिति")}</div>`;return}
     const b=ad2bs(ts);$("convOut").innerHTML=`<div class="main">${n(d)} ${MN[m-1][L()]} ${n(y)} BS</div> <div class="sub2">= ${adPretty(ts)} AD · ${WDEN[weekdayOf(ts)]}${np?" · "+WDNE[weekdayOf(ts)]:""}</div>`;
     window._lastConv={bs:[y,m,d],ts};
     updateAdFromBs(y,m,d);
   };
   $("cvAGo").onclick=()=>{
-    const ts=parseAdInput($("cvAD").value);const b=ts===null?null:ad2bs(ts);if(!b){$("convOut").innerHTML='<div class="main err">Date outside supported range</div>';return}
+    const ts=parseAdInput($("cvAD").value);const b=ts===null?null:ad2bs(ts);if(!b){$("convOut").innerHTML=`<div class="main err">${t("Date outside supported range","मिति समर्थित दायराबाहिर छ")}</div>`;return}
     $("convOut").innerHTML=`<div class="main">${adPretty(ts)} AD</div> <div class="sub2">= ${n(b[2])} ${MN[b[1]-1][L()]} ${n(b[0])} BS · ${WDEN[weekdayOf(ts)]}</div>`;
     window._lastConv={bs:b,ts};
     setBsSelects("cvBY","cvBM","cvBD",...b);
   };
   $("cvAD").onchange=()=>{const ts=parseAdInput($("cvAD").value);const b=ts===null?null:ad2bs(ts);if(b)setBsSelects("cvBY","cvBM","cvBD",...b)};
-  $("convToCal").onclick=()=>{if(!window._lastConv){toast("Convert a date first");return}Y=window._lastConv.bs[0];M=window._lastConv.bs[1];SEL=[...window._lastConv.bs];setTab("calendar");render()};
-  $("convToAge").onclick=()=>{if(!window._lastConv){toast("Convert a date first");return}setBsSelects("asBY","asBM","asBD",...window._lastConv.bs);setTab("converter");const ao=document.getElementById("ageOut");if(ao&&ao.scrollIntoView)ao.scrollIntoView({behavior:"smooth",block:"center"})};
+  $("convToCal").onclick=()=>{if(!window._lastConv){toast(t("Convert a date first","पहिले मिति बदल्नुहोस्"));return}Y=window._lastConv.bs[0];M=window._lastConv.bs[1];SEL=[...window._lastConv.bs];setTab("calendar");render()};
+  $("convToAge").onclick=()=>{if(!window._lastConv){toast(t("Convert a date first","पहिले मिति बदल्नुहोस्"));return}setBsSelects("asBY","asBM","asBD",...window._lastConv.bs);setTab("converter");const ao=document.getElementById("ageOut");if(ao&&ao.scrollIntoView)ao.scrollIntoView({behavior:"smooth",block:"center"})};
   updateAdFromBs(today[0],today[1],today[2]);
   ["dobBY","dobBM","dobBD","asBY","asBM","asBD","dobAD","asAD"].forEach(id=>{const el=$(id);if(el)el.addEventListener("change",()=>{if($("ageOut").querySelector(".main")&&$("asBY").value)$("ageCalc").click()})});
 }
@@ -805,9 +1154,9 @@ function computeAge(tsDob,tsAs){
   return {years,months,days,totalDays,totalWeeks:Math.floor(totalDays/7),remDays:totalDays%7};
 }
 function ageOutput(r,dobTs,asTs,labelDob){
-  if(!r){$("ageOut").innerHTML='<div class="main err">Invalid date</div>';return}
-  if(r.future){$("ageOut").innerHTML='<div class="main err">Birth date is after the as-of date</div>';return}
-  $("ageOut").innerHTML=`<div class="main">${n(r.years)} ${np?"वर्ष":"years"}, ${n(r.months)} ${np?"महिना":"months"}, ${n(r.days)} ${np?"दिन":"days"}</div> <div class="sub2">${n(r.totalDays)} total days · ${n(r.totalWeeks)} weeks ${n(r.remDays)} days</div> <div class="sub2">${labelDob||""}${labelDob?" · ":""}As of ${asPretty}</div>`;
+  if(!r){$("ageOut").innerHTML=`<div class="main err">${t("Invalid date","अवैध मिति")}</div>`;return}
+  if(r.future){$("ageOut").innerHTML=`<div class="main err">${t("Birth date is after the as-of date","जन्म मिति “कुन मितिसम्म” भन्दा पछि छ")}</div>`;return}
+  $("ageOut").innerHTML=`<div class="main">${n(r.years)} ${t("years","वर्ष")}, ${n(r.months)} ${t("months","महिना")}, ${n(r.days)} ${t("days","दिन")}</div> <div class="sub2">${n(r.totalDays)} ${t("total days","कुल दिन")} · ${n(r.totalWeeks)} ${t("weeks","हप्ता")} ${n(r.remDays)} ${t("days","दिन")}</div> <div class="sub2">${labelDob||""}${labelDob?" · ":""}${t("As of","के मितिसम्म")} ${asPretty}</div>`;
 }
 let asPretty="";
 $("ageCalc").onclick=()=>{
@@ -816,112 +1165,797 @@ $("ageCalc").onclick=()=>{
   else dobTs=parseAdInput($("dobAD").value);
   if(asMode==="bs")asTs=bs2ad(+$("asBY").value,+$("asBM").value,+$("asBD").value);
   else asTs=parseAdInput($("asAD").value);
-  if(dobTs===null||asTs===null){$("ageOut").innerHTML='<div class="main err">Please choose valid birth and as-of dates</div>';return}
+  if(dobTs===null||asTs===null){$("ageOut").innerHTML=`<div class="main err">${t("Please choose valid birth and as-of dates","कृपया मान्य जन्म र “कुन मितिसम्म” मिति छान्नुहोस्")}</div>`;return}
   const db=ad2bs(dobTs),ab=ad2bs(asTs);
-  const dobLabel=db?`Born ${bsPretty(dk(...db))} (${adPretty(dobTs)} AD)`:`Born ${adPretty(dobTs)} AD`;
+  const dobLabel=db?`${t("Born","जन्म")} ${bsPretty(dk(...db))} (${adPretty(dobTs)} AD)`:`${t("Born","जन्म")} ${adPretty(dobTs)} AD`;
   asPretty=ab?`${bsPretty(dk(...ab))} (${adPretty(asTs)} AD)`:`${adPretty(asTs)} AD`;
   ageOutput(computeAge(dobTs,asTs),dobTs,asTs,dobLabel);
 };
 /* weekday lookup */
 $("wdGo").onclick=()=>{
-  const ts=bs2ad(+$("wdBY").value,+$("wdBM").value,+$("wdBD").value);if(ts===null){$("wdOut").innerHTML='<div class="main err">Invalid date</div>';return}
+  const ts=bs2ad(+$("wdBY").value,+$("wdBM").value,+$("wdBD").value);if(ts===null){$("wdOut").innerHTML=`<div class="main err">${t("Invalid date","अवैध मिति")}</div>`;return}
   const dow=weekdayOf(ts);
-  $("wdOut").innerHTML=`<div class="main">${WDEN[dow]}${np?" · "+WDNE[dow]:""}</div> <div class="sub2">${bsPretty(dk(+$("wdBY").value,+$("wdBM").value,+$("wdBD").value))} BS · ${adPretty(ts)} AD${isWeekend(dow,ts)?" · Weekend":""}</div>`;
+  $("wdOut").innerHTML=`<div class="main">${WDEN[dow]}${np?" · "+WDNE[dow]:""}</div> <div class="sub2">${bsPretty(dk(+$("wdBY").value,+$("wdBM").value,+$("wdBD").value))} BS · ${adPretty(ts)} AD${isWeekend(dow,ts)?" · "+t("Weekend","साप्ताहिक बिदा"):""}</div>`;
 };
+
+/* ---------- panchanga / day details ---------- */
+const PAN_LAT=27.7172,PAN_LON=85.324,PAN_TZ=5.75;
+function sunTimes(ts){
+  const n0=Math.floor(ts/DAY)-Date.UTC(2000,0,1)/DAY;
+  const d=new Date(ts);
+  const dayOfYear=Math.floor((Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(d.getUTCFullYear(),0,1))/DAY)+1;
+  const B=(360/365)*(dayOfYear-81)*Math.PI/180;
+  const eotMin=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);
+  const g=((357.529+0.98560028*n0)%360+360)%360;
+  const q=((280.459+0.98564736*n0)%360+360)%360;
+  const L=((q+1.915*Math.sin(g*Math.PI/180)+0.020*Math.sin(2*g*Math.PI/180))%360+360)%360;
+  const eps=(23.439-0.00000036*n0)*Math.PI/180,lam=L*Math.PI/180;
+  const decl=Math.asin(Math.sin(eps)*Math.sin(lam));
+  const cosH=(Math.sin(-0.833*Math.PI/180)-Math.sin(PAN_LAT*Math.PI/180)*Math.sin(decl))/(Math.cos(PAN_LAT*Math.PI/180)*Math.cos(decl));
+  const H=Math.acos(Math.max(-1,Math.min(1,cosH)))*180/Math.PI;
+  const noonUTC=12-eotMin/60-PAN_LON/15;
+  const fmt=hUTC=>{const h=(hUTC+PAN_TZ+24)%24;const hh=Math.floor(h),mm=Math.floor((h-hh)*60);return pad(hh)+":"+pad(mm)};
+  const out={rise:fmt(noonUTC-H/15),set:fmt(noonUTC+H/15),noon:fmt(noonUTC)};
+  if(!Number.isFinite(H)||cosH<-1||cosH>1){out.rise="—";out.set="—"}
+  return out;
+}
+function sunLonAt(t){
+  const J=t/DAY+2440587.5-2451545;
+  const q=((280.459+0.98564736*J)%360+360)%360;
+  const g=((357.529+0.98560028*J)%360+360)%360;
+  return ((q+1.915*Math.sin(g*Math.PI/180)+0.020*Math.sin(2*g*Math.PI/180))%360+360)%360;
+}
+function moonLon(ts){
+  const J=ts/DAY+2440587.5-2451545;
+  const Lp=(218.3164477+13.17639648*J)%360;
+  const M=(134.9633964+13.06499295*J)%360;
+  const F=(93.272095+13.22935024*J)%360;
+  const D=(297.8501921+12.19074912*J)%360;
+  const Ms=(357.5291092+0.98560028*J)%360;
+  let lon=Lp+6.289*Math.sin(M*Math.PI/180)+1.274*Math.sin((2*D-M)*Math.PI/180)+0.658*Math.sin(2*D*Math.PI/180)+0.214*Math.sin(2*M*Math.PI/180)-0.186*Math.sin(Ms*Math.PI/180)-0.114*Math.sin(2*F*Math.PI/180);
+  return ((lon%360)+360)%360;
+}
+const TITHI_NAMES=[["Pratipada","प्रतिपदा"],["Dwitiya","द्वितीया"],["Tritiya","तृतीया"],["Chaturthi","चतुर्थी"],["Panchami","पञ्चमी"],["Shashthi","षष्ठी"],["Saptami","सप्तमी"],["Ashtami","अष्टमी"],["Navami","नवमी"],["Dashami","दशमी"],["Ekadashi","एकादशी"],["Dwadashi","द्वादशी"],["Trayodashi","त्रयोदशी"],["Chaturdashi","चतुर्दशी"]];
+const TITHI15=[["Purnima","पूर्णिमा"],["Amavasya","औंसी (अमावस्या)"]];
+const NAK_NAMES=[["Ashwini","अश्विनी"],["Bharani","भरणी"],["Krittika","कृत्तिका"],["Rohini","रोहिणी"],["Mrigashira","मृगशिरा"],["Ardra","आर्द्रा"],["Punarvasu","पुनर्वसु"],["Pushya","पुष्य"],["Ashlesha","आश्लेषा"],["Magha","मघा"],["Purva Phalguni","पूर्व फाल्गुनी"],["Uttara Phalguni","उत्तर फाल्गुनी"],["Hasta","हस्त"],["Chitra","चित्रा"],["Swati","स्वाती"],["Vishakha","विशाखा"],["Anuradha","अनुराधा"],["Jyeshtha","ज्येष्ठा"],["Mula","मूल"],["Purva Ashadha","पूर्व आषाढ"],["Uttara Ashadha","उत्तर आषाढ"],["Shravana","श्रवण"],["Dhanishta","धनिष्ठा"],["Shatabhisha","शतभिषा"],["Purva Bhadrapada","पूर्व भाद्रपद"],["Uttara Bhadrapada","उत्तर भाद्रपद"],["Revati","रेवती"]];
+const YOGA_NAMES=[["Vishkambha","विष्कम्भ"],["Priti","प्रीति"],["Ayushman","आयुष्मान"],["Saubhagya","सौभाग्य"],["Shobhana","शोभन"],["Atiganda","अतिगण्ड"],["Sukarma","सुकर्म"],["Dhriti","धृति"],["Shula","शूल"],["Ganda","गण्ड"],["Vriddhi","वृद्धि"],["Dhruva","ध्रुव"],["Vyaghata","व्याघात"],["Harshana","हर्षण"],["Vajra","वज्र"],["Siddhi","सिद्धि"],["Vyatipata","व्यतीपात"],["Variyana","वरीयान"],["Parigha","परिघ"],["Shiva","शिव"],["Siddha","सिद्ध"],["Sadhya","साध्य"],["Shubha","शुभ"],["Shukla","शुक्ल"],["Brahma","ब्रह्म"],["Indra","इन्द्र"],["Vaidhriti","वैधृति"]];
+function astroDay(ts){
+  const d=new Date(ts);
+  const dayStart=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-PAN_TZ*3600000;
+  const sun=sunTimes(ts);
+  let riseLocal=dayStart+6*3600000;
+  if(sun.rise&&sun.rise!=="—"){const [hh,mm]=sun.rise.split(":").map(Number);riseLocal=dayStart+hh*3600000+mm*60000}
+  const sl=sunLonAt(riseLocal),ml=moonLon(riseLocal);
+  const diff=((ml-sl)%360+360)%360;
+  const idx=Math.min(29,Math.floor(diff/12)),j=idx%15;
+  const tithiName=idx===14?TITHI15[0]:idx===29?TITHI15[1]:TITHI_NAMES[j];
+  const nak=NAK_NAMES[Math.floor(((ml%360)+360)%360*27/360)%27];
+  const yoga=YOGA_NAMES[Math.floor((((ml+sl)%360)+360)%360/360*27)%27];
+  return {tithi:idx+1,tithiName,nak,yoga,paksha:idx<15?"Shukla":"Krishna"};
+}
+function panShow(selArr){
+  const [y,m,d]=selArr;
+  if(!$("panY")||!$("panM")||!$("panD"))return;
+  fillBsSelects("panY","panM","panD",y,m,d);
+  const k=dk(y,m,d),ts=bs2ad(y,m,d),pm=PM[k],hn=hmap(y)[m*100+d]||[],Ls=lens(y),len=Ls?Ls[m-1]:30;
+  const dow=weekdayOf(ts),wk=isWeekend(dow,ts),ast=astroDay(ts),sun=sunTimes(ts);
+  $("panOut").innerHTML=`<div class="main">${bsPretty(k)}</div> <div class="sub2">${adPretty(ts)} AD · ${np?WDNE[dow]+" / ":""}${WDEN[dow]}${wk?" · "+t("weekend","साप्ताहिक बिदा"):""}</div>`;
+  const pakshaT=ast.paksha==="Shukla"?t("Shukla (waxing)","शुक्ल (बढ्दो)"):t("Krishna (waning)","कृष्ण (घट्दो)");
+  $("panDetails").innerHTML=[
+    [t("Tithi (synced)","तिथि (सिंक)"),pm&&pm.t?pm.t:t("— not synced","— सिंक छैन")],
+    [t("Tithi (astronomical)","तिथि (खगोलीय)"),(np?ast.tithiName[1]:ast.tithiName[0])+" · "+pakshaT],
+    [t("Nakshatra","नक्षत्र"),np?ast.nak[1]:ast.nak[0]],
+    [t("Yoga","योग"),np?ast.yoga[1]:ast.yoga[0]],
+    [t("Festival / event","चाड / घटना"),(pm&&pm.f)||hn.filter(Boolean).join(", ")||t("None listed","कुनै उल्लेख छैन")],
+    [t("Public holiday","सार्वजनिक बिदा"),pm&&pm.h?t("Yes (synced)","हो (सिंक)"):(hn.length?t("Yes (from your list)","हो (तपाईंको सूचीबाट)"):t("No","होइन"))],
+    [t("Sunrise (Kathmandu)","सूर्योदय (काठमाडौं)"),sun.rise+" ("+t("approx.","अनुमानित")+")"],
+    [t("Sunset (Kathmandu)","सूर्यास्त (काठमाडौं)"),sun.set+" ("+t("approx.","अनुमानित")+")"],
+    [t("Solar noon","सौर्य मध्याह्न"),sun.noon],
+    [t("BS month length","महिनाको दिन"),n(len)+" "+t("days","दिन")],
+  ].map(([lb,v])=>`<div class="pan-item"><b>${esc(lb)}</b><span>${esc(v)}</span></div>`).join("");
+  $("panAstro").textContent=t("Astronomical tithi/nakshatra/yoga are computed for sunrise at Kathmandu and can differ from the official patro. Consult the official patro for religious decisions.","खगोलीय तिथि/नक्षत्र/योग काठमाडौंको सूर्योदयका आधारमा गणना गरिएको हो र आधिकारिक पात्रोसँग फरक हुन सक्छ। धार्मिक निर्णयका लागि आधिकारिक पात्रो हेर्नुहोस्।");
+  const rows=[];
+  hn.forEach(x=>rows.push(`<li><span>🔴 ${esc(x)}</span><em>${t("holiday","बिदा")}</em></li>`));
+  if(pm&&pm.f&&!hn.includes(pm.f))rows.push(`<li><span>🎉 ${esc(pm.f)}</span><em>${t("festival","चाड")}</em></li>`);
+  itemsOn(k).forEach(({i})=>{let tx2="";if(i.type==="txn")tx2=(i.kind==="income"?"+ ":"− ")+rs(i.amount)+(i.text?" · "+i.text:"");else tx2=i.text;rows.push(`<li><span>${esc(tx2)}</span><em>${np&&TYPE_NE[i.type]?TYPE_NE[i.type]:i.type}</em></li>`)});
+  const el=$("panHol");if(el)el.innerHTML=rows.length?`<ul>${rows.join("")}</ul>`:`<div class="hint">${t("Nothing recorded for this day.","यो दिनमा केही अभिलेख छैन।")}</div>`;
+}
+function panStep(delta){
+  const y=+$("panY").value,m=+$("panM").value,d=+$("panD").value;
+  panShow(kparts(shiftBs(dk(y,m,d),delta)));
+}
+function initPan(keep){
+  const st=$("panY");if(!st)return;
+  if(!st.options.length){
+    fillBsSelects("panY","panM","panD",SEL[0],SEL[1],SEL[2]);
+    st.onchange=$("panM").onchange=()=>fillDaySelect("panD",+$("panY").value,+$("panM").value,1);
+    $("panGo").onclick=()=>panShow([+$("panY").value,+$("panM").value,+$("panD").value]);
+    $("panAD").onclick=()=>{today=calcToday();panShow(today)};
+    $("panPrev").onclick=()=>panStep(-1);$("panNext").onclick=()=>panStep(1);
+  }
+  if(keep&&st.options.length)panShow([+st.value,+$("panM").value,+$("panD").value]);else panShow(SEL);
+}
+
+/* ---------- workdays / payroll ---------- */
+let WDMODE="bs";
+function workRange(){
+  if(WDMODE==="bs"){
+    const a=bs2ad(+$("wFromY").value,+$("wFromM").value,+$("wFromD").value),b=bs2ad(+$("wToY").value,+$("wToM").value,+$("wToD").value);
+    return {a,b};
+  }
+  return {a:parseAdInput($("wFromAD").value),b:parseAdInput($("wToAD").value)};
+}
+function holSetFor(a,b){
+  const s=new Set();
+  const lo=Math.min(a,b),hi=Math.max(a,b);
+  const b0=ad2bs(lo),b1=ad2bs(hi);if(!b0||!b1)return s;
+  for(let y=Math.max(Y0,b0[0]);y<=Math.min(Y1,b1[0]);y++)ah(y).forEach(h=>{const Ls=lens(y);if(!Ls)return;const ts=bs2ad(y,h.m,Math.min(h.d,Ls[h.m-1]));if(ts!==null&&ts>=lo&&ts<=hi)s.add(ts)});
+  return s;
+}
+function countWork(a,b){
+  const t0=Math.min(a,b),t1=Math.max(a,b),hs=holSetFor(t0,t1);
+  let wd=0,we=0,ho=0,span=0;
+  for(let ts=t0;ts<=t1;ts+=DAY){
+    span++;const dow=weekdayOf(ts),h=hs.has(ts);
+    if(h)ho++;
+    if(isWeekend(dow,ts))we++;
+    else if(!h)wd++;
+  }
+  return {wd,we,ho,span};
+}
+function addWorkDays(ts,count,dir){
+  let left=Math.abs(count||0),cur=ts,guard=0;
+  const hs=holSetFor(ts,ts+(dir<0?-1:1)*(count||0)*2*DAY+5*DAY);
+  while(left>0&&guard++<4000){cur+=dir*DAY;const d=new Date(cur);if(!isWeekend(d.getUTCDay(),cur)&&!hs.has(cur))left--}
+  return cur;
+}
+function nextWorkDay(ts){
+  const hs=holSetFor(ts,ts+30*DAY);let cur=ts;
+  for(let i=0;i<40;i++){cur+=DAY;const d=new Date(cur);if(!isWeekend(d.getUTCDay(),cur)&&!hs.has(cur))break}
+  return cur;
+}
+function workCalc(){
+  const {a,b}=workRange();
+  if(a===null||b===null){$("wOut").innerHTML=`<div class="main err">${t("Choose valid start and end dates","मान्य सुरु र अन्त्य मिति छान्नुहोस्")}</div>`;$("wStats").innerHTML="";return}
+  const r=countWork(a,b),leave=Math.max(0,parseInt($("wLeave").value)||0),ext=Math.max(1,parseInt($("wExt").value)||5);
+  const pay=Math.max(0,r.wd-leave);
+  const as_=$("wOut");
+  const fmt=(ts)=>{const bb=ad2bs(ts);return bb?bsPretty(dk(...bb))+" ("+adPretty(ts)+" AD)":adPretty(ts)+" AD"};
+  as_.innerHTML=`<div class="main">${n(r.wd)} ${t("working days","कार्य दिन")}</div> <div class="sub2">${fmt(a)} → ${fmt(b)} · ${n(r.span)} ${t("calendar days","क्यालेन्डर दिन")}</div>`+
+    `<div class="sub2">${t("After ","पछि ")}${n(leave)} ${t("leave day(s)","बिदा दिन")}: <b>${n(pay)} ${t("payroll days","तलब दिन")}</b></div>`;
+  $("wStats").innerHTML=[[r.wd,t("Working days","कार्य दिन"),"ok-txt"],[r.we,t("Weekend days","साप्ताहिक बिदा"),""],[r.ho,t("Public holidays","सार्वजनिक बिदा"),""],[r.span,t("Total days","कुल दिन"),""],[pay,t("Payroll days","तलब दिन"),"ok-txt"],[r.span?Math.round(pay/r.span*100):0,"% "+t("working","कार्य"),""]].map(([v,l,cls])=>`<div class="stat"><div class="v ${cls}">${n(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
+  const ext0=addWorkDays(b,ext,1),nx=nextWorkDay(a),prev=addWorkDays(a,ext,-1);
+  $("wExtra").innerHTML=`⏱ ${t("Deadline extended by ","म्याद बढाउँदा ")}${n(ext)} ${t("working days","कार्य दिन")} ${t("from the end date","अन्त्य मितिबाट")}: <b>${fmt(ext0)}</b><br>➡ ${t("Next working day after start","सुरु मितिपछिको पहिलो कार्य दिन")}: <b>${fmt(nx)}</b><br>⬅ ${t("Back","पछाडि")} ${n(ext)} ${t("working days from start","कार्य दिन")}: <b>${fmt(prev)}</b>`;
+  window._wdLast={wd:r.wd,we:r.we,ho:r.ho,span:r.span,pay,leave,ext,a,b};
+}
+function initWorkdays(){
+  if(WDINIT)return;WDINIT=true;
+  fillBsSelects("wFromY","wFromM","wFromD",today[0],today[1],today[2]);
+  const end=ad2bs((bs2ad(...today)||0)+6*DAY)||today;
+  fillBsSelects("wToY","wToM","wToD",end[0],end[1],end[2]);
+  $("wFromAD").value=adStr(dk(...today));$("wToAD").value=adStr(dk(...end));
+  ["wFromY","wFromM"].forEach(id=>$(id).onchange=()=>fillDaySelect("wFromD",+$("wFromY").value,+$("wFromM").value,1));
+  ["wToY","wToM"].forEach(id=>$(id).onchange=()=>fillDaySelect("wToD",+$("wToY").value,+$("wToM").value,1));
+  $("wdBS").onclick=()=>{WDMODE="bs";$("wdBS").classList.add("on");$("wdAD").classList.remove("on");$("workBSBox").hidden=false;$("workADBox").hidden=true};
+  $("wdAD").onclick=()=>{WDMODE="ad";$("wdAD").classList.add("on");$("wdBS").classList.remove("on");$("workBSBox").hidden=true;$("workADBox").hidden=false};
+  $("wCalc").onclick=workCalc;
+  $("wToday").onclick=()=>{today=calcToday();$("wFromY").value=today[0];$("wFromM").value=today[1];fillDaySelect("wFromD",today[0],today[1],today[2]);$("wFromAD").value=adStr(dk(...today));workCalc()};
+  $("wNext").onclick=()=>{const {a}=workRange();if(a===null){toast(t("Choose a valid start date","मान्य सुरु मिति छान्नुहोस्"),"err");return}const ts=nextWorkDay(a),bb=ad2bs(ts);$("wExtra").innerHTML=`➡ ${t("Next working day after start","सुरु मितिपछिको पहिलो कार्य दिन")}: <b>${bb?bsPretty(dk(...bb))+" ("+adPretty(ts)+" AD)":adPretty(ts)+" AD"}</b>`};
+  $("wCopy").onclick=()=>{const r=window._wdLast;if(!r){toast(t("Calculate first","पहिले गणना गर्नुहोस्"));return}copyText(`${r.wd} working days (${r.we} weekend, ${r.ho} holiday, ${r.span} total; payroll ${r.pay} after ${r.leave} leave) · ${bsStr(dk(...(ad2bs(r.a)||today)))} → ${bsStr(dk(...(ad2bs(r.b)||today)))} BS`,t("Result copied","नतिजा कपी भयो"))};
+  workCalc();
+}
+
+/* ---------- reports ---------- */
+function barChart(vals,labels){
+  const mx=Math.max(1,...vals);
+  return `<div class="minibars">${vals.map((v,i)=>`<div class="mb" title="${esc(labels[i])}: ${n(v)}"><em>${n(v)||""}</em><i style="height:${Math.max(2,Math.round(v/mx*90))}px"></i><em>${esc(labels[i])}</em></div>`).join("")}</div>`;
+}
+function renderReports(){
+  const el=$("reportOut");if(!el)return;
+  if(!RPYEAR){
+    const {exp,inc}=catSpend(Y,M);
+    const Ls=lens(Y),daily=new Array(Ls[M-1]+1).fill(0);
+    let a=0,b=0;Object.values(inc).forEach(v=>a+=v);Object.values(exp).forEach(v=>b+=v);
+    for(let d=1;d<=Ls[M-1];d++){let sum=0;itemsOn(dk(Y,M,d)).forEach(({i,occ})=>{if(i.type==="txn"&&i.kind==="expense"&&oState(i,occ)!=="s"){sum+=i.amount}});daily[d]=sum}
+    const cats=Object.entries(exp).sort((p,q)=>q[1]-p[1]);
+    const maxCat=cats.length?cats[0][1]:1;
+    const al=budgetAlerts(exp);
+    const rec=RECI.filter(i=>occList(i,dk(Y,M,1),dk(Y,M,Ls[M-1])).length>0);
+    el.innerHTML=`<div class="bigresult" style="margin-top:0;text-align:left"><div class="main">${esc(MN[M-1][L()])} ${n(Y)} ${t("BS","बि.सं.")}</div><div class="sub2">${t("Income","आय")} ${rs(a)} · ${t("Expense","खर्च")} ${rs(b)} · ${t("Balance","बाँकी")} ${rs(a-b)}</div>${al.length?`<div class="over-txt" style="margin-top:6px">${al.map(esc).join(" · ")}</div>`:""}</div>`+
+      `<div class="grid3" style="margin-top:10px">${[[a,t("Income","आय"),"ok-txt"],[b,t("Expense","खर्च"),"over-txt"],[a-b>=0?a-b:0,t("Balance","बाँकी"),""]].map(([v,l,c])=>`<div class="stat"><div class="v ${c}">${rs(v)}</div><div class="l">${l}</div></div>`).join("")}</div>`+
+      `<h3>${t("Daily expenses","दैनिक खर्च")}</h3>`+barChart(daily.slice(1),Array.from({length:daily.length-1},(_,i)=>String(i+1)))+
+      `<h3>${t("By category","श्रेणी अनुसार")}</h3>`+(cats.length?`<div>${cats.map(([c,v])=>`<div class="budget"><div style="flex:1"><div>${esc(catName(c))} <span class="chip">${n(Math.round(v/(b||1)*100))}%</span></div><div class="bar"><div style="width:${Math.round(v/maxCat*100)}%"></div></div></div><b>${rs(v)}</b></div>`).join("")}</div>`:`<div class="hint">${t("No expenses recorded this month.","यो महिना खर्च अभिलेख छैन।")}</div>`)+
+      `<h3>${t("Recurring entries active this month","यो महिना सक्रिय दोहोरिने प्रविष्टि")}: ${n(rec.length)}</h3>`+(rec.length?`<ul>${rec.slice(0,12).map(i=>`<li><span>${esc(i.text)}</span><em>${recLabel(itemRec(i))}</em></li>`).join("")}</ul>`:`<div class="hint">${t("None","कुनै छैन")}</div>`);
+  }else{
+    const Ls=lens(Y),mExp=new Array(12).fill(0),mInc=new Array(12).fill(0),catT={};
+    for(let m=1;m<=12;m++){const {exp,inc}=catSpend(Y,m);Object.values(exp).forEach(v=>mExp[m-1]+=v);Object.values(inc).forEach(v=>mInc[m-1]+=v);Object.entries(exp).forEach(([c,v])=>catT[c]=(catT[c]||0)+v)}
+    const a=sum(mInc),b=sum(mExp);
+    const cats=Object.entries(catT).sort((p,q)=>q[1]-p[1]);const maxCat=cats.length?cats[0][1]:1;
+    const totLim=sumBudgetMonth();
+    const overMonths=mExp.map((v,i)=>({v,i})).filter(({v})=>totLim>0&&v>totLim);
+    el.innerHTML=`<div class="bigresult" style="margin-top:0;text-align:left"><div class="main">${t("Year","वर्ष")} ${n(Y)} ${t("BS","बि.सं.")}</div><div class="sub2">${t("Income","आय")} ${rs(a)} · ${t("Expense","खर्च")} ${rs(b)} · ${t("Balance","बाँकी")} ${rs(a-b)}</div>${overMonths.length?`<div class="over-txt" style="margin-top:6px">${t("Over budget in","बजेटभन्दा बढी महिना: ")}${overMonths.map(({i})=>MN[i][L()]).join(", ")}</div>`:""}</div>`+
+      `<h3>${t("Monthly expenses","मासिक खर्च")}</h3>`+barChart(mExp,MN.map(x=>x[L()].slice(0,3)))+
+      `<h3>${t("Monthly income","मासिक आय")}</h3>`+barChart(mInc,MN.map(x=>x[L()].slice(0,3)))+
+      `<h3>${t("By category (year)","श्रेणी अनुसार (वर्ष)")}</h3>`+(cats.length?`<div>${cats.map(([c,v])=>`<div class="budget"><div style="flex:1"><div>${esc(catName(c))} <span class="chip">${n(Math.round(v/(b||1)*100))}%</span></div><div class="bar"><div style="width:${Math.round(v/maxCat*100)}%"></div></div></div><b>${rs(v)}</b></div>`).join("")}</div>`:`<div class="hint">${t("No expenses recorded this year.","यो वर्ष खर्च अभिलेख छैन।")}</div>`);
+  }
+}
+function sumBudgetMonth(){let s=0;Object.keys(BUD).forEach(c=>{const v=+BUD[c];if(v>0)s+=v});return s}
+$("reportPrint").onclick=()=>{
+  const c=$("reportOut");if(!c)return;
+  printHTML(`<h2 style="font-size:18px">${t("Report","प्रतिवेदन")} · ${esc(MN[M-1][0])} ${Y} BS</h2>`+c.innerHTML);
+};
+$("rpMonth").onclick=()=>{RPYEAR=false;$("rpMonth").classList.add("on");$("rpYear").classList.remove("on");renderReports()};
+$("rpYear").onclick=()=>{RPYEAR=true;$("rpYear").classList.add("on");$("rpMonth").classList.remove("on");renderReports()};
+
+/* ---------- categories & budgets ---------- */
+function initBudgets(){
+  if(!$("budYear"))return;
+  if(BUDINIT){$("budYear").value=Y;$("budMonth").value=M;$("budCat").innerHTML=CATS.map(c=>`<option value="${c}">${esc(catName(c))}</option>`).join("");renderBudgets();return}
+  BUDINIT=true;
+  const by=$("budYear"),bm=$("budMonth");
+  by.innerHTML="";for(let y=Y0;y<=Y1;y++)by.innerHTML+=`<option value="${y}">${n(y)}</option>`;
+  bm.innerHTML=MN.map((x,i)=>`<option value="${i+1}">${x[L()]}</option>`).join("");
+  $("budCat").innerHTML=CATS.map(c=>`<option value="${c}">${esc(catName(c))}</option>`).join("");
+  by.value=Y;bm.value=M;
+  by.onchange=bm.onchange=()=>renderBudgets();
+  $("budCat").onchange=()=>{const c=$("budCat").value;$("budAmt").value=BUD[c]||""};
+  $("budSave").onclick=async()=>{
+    const c=$("budCat").value,v=parseFloat($("budAmt").value);
+    if(!(v>=0)){toast(t("Enter a budget amount","बजेट रकम लेख्नुहोस्"),"err");return}
+    if(v===0)delete BUD[c];else BUD[c]=v;
+    await putKv("npc_bud",BUD).catch(()=>{});try{localStorage.setItem("npc_bud",JSON.stringify(BUD))}catch(e){}
+    renderBudgets();render();toast(v?t("Budget saved for ","बजेट सुरक्षित: ")+catName(c):t("Budget removed","बजेट हटाइयो"));
+  };
+  renderBudgets();
+}
+function renderBudgets(){
+  if(!$("budList"))return;
+  const y=+($("budYear")?$("budYear").value:Y),m=+($("budMonth")?$("budMonth").value:M);
+  const {exp,inc}=catSpend(y,m);
+  const cats=[...new Set([...Object.keys(BUD),...Object.keys(exp),...CAT_EXP])];
+  const rows=cats.map(c=>{
+    const lim=+BUD[c]||0,sp=exp[c]||0,pct=lim?Math.round(sp/lim*100):0,over=lim>0&&sp>lim;
+    return `<div class="budget"><div style="flex:1"><div>${esc(catName(c))} ${lim?`<span class="chip ${over?"over-txt":""}">${n(pct)}%</span>`:""}</div>${lim?`<div class="bar ${over?"over":""}"><div style="width:${Math.min(100,pct)}%"></div></div><div class="hint" style="margin-top:3px">${over?`<span class="over-txt">${t("Over budget by ","बजेटभन्दा बढी ")}${rs(sp-lim)}</span>`:`<span class="ok-txt">${t("Remaining ","बाँकी ")}${rs(lim-sp)}</span> · ${t("Budget","बजेट")} ${rs(lim)}`}</div>`:`<div class="hint" style="margin-top:3px">${t("No budget set","बजेट तोकिएको छैन")} · ${t("Spent","खर्च")} ${rs(sp)}</div>`}</div><div style="text-align:right"><b>${rs(sp)}</b>${lim?`<br><button class="x" data-bdel="${esc(c)}" title="${t("Remove budget","बजेट हटाउनुहोस्")}" aria-label="${t("Remove budget","बजेट हटाउनुहोस्")}">✕</button>`:""}</div></div>`;
+  }).join("");
+  $("budList").innerHTML=rows||`<div class="hint">${t("No categories yet.","अहिलेसम्म श्रेणी छैन।")}</div>`;
+  const totB=Object.values(BUD).reduce((a,v)=>a+(+v>0?+v:0),0);
+  const totS=Object.values(exp).reduce((a,v)=>a+v,0);
+  $("budHint").textContent=totB?`${t("Total budget","कुल बजेट")} ${rs(totB)} · ${t("Spent","खर्च")} ${rs(totS)} · ${totS>totB?t("over budget","बजेटभन्दा बढी"):t("remaining","बाँकी")+" "+rs(totB-totS)}`:"";
+  const el=$("budUsage"),ti=$("budUsageTitle");if(ti)ti.textContent=(MN[m-1][L()])+" "+n(y);
+  if(el){
+    const all=[...new Set([...Object.keys(exp),...Object.keys(inc)])];
+    el.innerHTML=all.length?all.map(c=>`<div class="budget"><div style="flex:1"><div>${esc(catName(c))}</div></div><div style="text-align:right">${inc[c]?`<span class="ok-txt">+${rs(inc[c])}</span> `:""}${exp[c]?`<span class="over-txt">−${rs(exp[c])}</span>`:""}</div></div>`).join(""):`<div class="hint">${t("No transactions this month.","यो महिना कारोबार छैन।")}</div>`;
+  }
+  const bc=$("budCat");if(bc&&BUD[bc.value])$("budAmt").value=BUD[bc.value];else if(bc)$("budAmt").value="";
+}
+$("budList").onclick=async e=>{
+  const c=e.target.dataset.bdel;if(c===undefined)return;
+  delete BUD[c];await putKv("npc_bud",BUD).catch(()=>{});try{localStorage.setItem("npc_bud",JSON.stringify(BUD))}catch(x){}renderBudgets();render();toast(t("Budget removed","बजेट हटाइयो"));
+};
+
+/* ---------- today bar ---------- */
+function syncTodayBar(){
+  const bar=$("todayBar"),b=$("tbBs"),a=$("tbAd");
+  if(!bar)return;
+  bar.hidden=!SHOWBAR;
+  if(!SHOWBAR)return;
+  const tk=dk(...today),ts=bs2ad(...today),pm=PM[tk],hm=hmap(today[0])[today[1]*100+today[2]];
+  if(b)b.textContent=bsPretty(tk);
+  if(a)a.textContent="· "+adPretty(ts)+" AD"+(pm&&pm.t?" · "+pm.t:"")+(hm&&hm.length?" · "+hm[0]:"");
+}
+function goToday(){
+  today=calcToday();Y=today[0];M=today[1];SEL=[...today];
+  if(tab==="calendar"){render();syncDatePickerBoxes()}
+  else{render();setTab("calendar")}
+}
+$("todayBar").onclick=goToday;
+$("todayBar").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();goToday()}};
 
 /* ---------- planner tab ---------- */
 function renderPlanner(){
   fillBsSelects("jdY","jdM","jdD",Y,M,Math.min(SEL[2],lens(Y)[M-1]));
-  const k=dk(...SEL),its=BD[k]||[];
-  $("planOut").innerHTML=`<div class="main">${bsPretty(k)}</div> <div class="sub2">${adPretty(bs2ad(...SEL))} AD · ${its.length} saved entries</div>`;
-  const all=[...IT].sort((a,b)=>a.date-b.date||(a.time||"").localeCompare(b.time||""));
-  $("allItems").innerHTML=all.length?all.slice(0,200).map(i=>`<li data-go="${i.date}" style="cursor:pointer"><span>${i.type==="txn"?(i.kind==="income"?"+":"−")+" "+rs(i.amount)+(i.text?" · "+esc(i.text):""):esc(i.text)}</span><em>${n(bsStr(i.date))} · ${i.type}</em></li>`).join(""):"<li><span>No entries yet</span></li>";
+  const k=dk(...SEL),its=itemsOn(k);
+  $("planOut").innerHTML=`<div class="main">${bsPretty(k)}</div> <div class="sub2">${adPretty(bs2ad(...SEL))} AD · ${n(its.length)} ${t("saved entries","प्रविष्टिहरू")}</div>`;
+  const fc=$("fltCat"),ft=$("fltTag");
+  if(fc)fc.innerHTML=`<option value="">${t("All categories","सबै श्रेणी")}</option>`+CATS.map(c=>`<option value="${esc(c)}">${esc(catName(c))}</option>`).join("");
+  if(ft){const tags=[...new Set(IT.map(i=>i.tag).filter(Boolean))].sort();ft.innerHTML=`<option value="">${t("All tags","सबै ट्याग")}</option>`+tags.map(x=>`<option>${esc(x)}</option>`).join("")}
+  applyFilter();
 }
 $("plannerGo").onclick=()=>{setTab("calendar");window.scrollTo({top:document.getElementById("info").offsetTop-10,behavior:"smooth"})};
 $("plannerToday").onclick=()=>{today=calcToday();Y=today[0];M=today[1];SEL=[...today];renderPlanner();setTab("calendar")};
-$("allItems").onclick=e=>{const li=e.target.closest("li");if(li&&li.dataset.go){const k=+li.dataset.go;Y=Math.floor(k/10000);M=Math.floor(k/100)%100;SEL=[Y,M,k%100];setTab("calendar");render()}};
 $("q").oninput=()=>{const v=$("q").value.trim().toLowerCase();if(v.length<2){$("qs").hidden=true;return}
-  const r=IT.filter(i=>String(i.text||"").toLowerCase().includes(v)||(i.type==="txn"&&String(i.amount).includes(v))).slice(0,30);
-  $("ql").innerHTML=r.length?r.map(i=>`<li data-go="${i.date}" style="cursor:pointer"><span>${i.type==="txn"?(i.kind==="income"?"+":"−")+" "+rs(i.amount)+(i.text?" · "+esc(i.text):""):esc(i.text)}</span><em>${n(bsStr(i.date))} · ${i.type}</em></li>`).join(""):"<li><span>No matches</span></li>";
+  const r=IT.filter(i=>String(i.text||"").toLowerCase().includes(v)||(i.type==="txn"&&String(i.amount).includes(v))||(i.cat&&catName(i.cat).toLowerCase().includes(v))).slice(0,30);
+  $("ql").innerHTML=r.length?r.map(i=>`<li data-go="${i.date}" style="cursor:pointer"><span>${i.type==="txn"?(i.kind==="income"?"+":"−")+" "+rs(i.amount)+(i.text?" · "+esc(i.text):""):esc(i.text)}</span><em>${n(bsStr(i.date))} · ${TYPE_NE[i.type]&&np?TYPE_NE[i.type]:i.type}</em></li>`).join(""):`<li><span>${t("No matches","कुनै मेल छैन")}</span></li>`;
   $("qs").hidden=false};
 $("ql").onclick=e=>{const li=e.target.closest("li");if(li&&li.dataset.go){const k=+li.dataset.go;Y=Math.floor(k/10000);M=Math.floor(k/100)%100;SEL=[Y,M,k%100];$("q").value="";$("qs").hidden=true;setTab("calendar");render()}};
 $("jdY").onchange=$("jdM").onchange=()=>fillDaySelect("jdD",+$("jdY").value,+$("jdM").value,1);
-$("ja").onclick=()=>{const y=+$("jdY").value,m=+$("jdM").value,d=+$("jdD").value;const k=dk(y,m,d);if(parseBs(bsStr(k))!==null){Y=y;M=m;SEL=[y,m,d];setTab("calendar");render()}else toast("Enter a valid BS date","err")};
+$("ja").onclick=()=>{const y=+$("jdY").value,m=+$("jdM").value,d=+$("jdD").value;const k=dk(y,m,d);if(parseBs(bsStr(k))!==null){Y=y;M=m;SEL=[y,m,d];setTab("calendar");render()}else toast(t("Enter a valid BS date","मान्य बि.सं. मिति लेख्नुहोस्"),"err")};
+function filterState(){
+  const g=id=>$(id)?$(id).value:"";
+  const from=g("fltFrom").trim()?parseBs(g("fltFrom")):null,to=g("fltTo").trim()?parseBs(g("fltTo")):null;
+  const fromBad=g("fltFrom").trim()&&from===null,toBad=g("fltTo").trim()&&to===null;
+  const mn=g("fltMin").trim()===""?null:parseFloat(g("fltMin")),mx=g("fltMax").trim()===""?null:parseFloat(g("fltMax"));
+  return {q:g("q").trim().toLowerCase(),type:g("fltType"),status:g("fltStatus"),from,to,fromBad,toBad,mn,mx,cat:g("fltCat"),tag:g("fltTag")};
+}
+function filterItems(f){
+  return IT.filter(i=>{
+    if(f.type&&i.type!==f.type)return false;
+    if(f.status==="pending"&&!((i.type==="task"||i.type==="shop")&&!i.done))return false;
+    if(f.status==="done"&&!((i.type==="task"||i.type==="shop")&&i.done))return false;
+    if(f.status==="recurring"&&!itemRec(i))return false;
+    if((f.from!==null&&f.from!==undefined)||(f.to!==null&&f.to!==undefined)){
+      const lo=f.from!==null&&f.from!==undefined?f.from:Y0*10000+101,hi=f.to!==null&&f.to!==undefined?f.to:Y1*10000+1232;
+      if(itemRec(i)){if(!occList(i,lo,hi).length)return false}
+      else if(i.date<lo||i.date>hi)return false;
+    }
+    if(f.mn!==null){if(i.type!=="txn"||!(i.amount>=f.mn))return false}
+    if(f.mx!==null){if(i.type!=="txn"||!(i.amount<=f.mx))return false}
+    if(f.cat&&cleanCat(i.cat)!==f.cat)return false;
+    if(f.tag&&i.tag!==f.tag)return false;
+    if(f.q){const hay=[i.text,i.tag,i.cat,i.cat?catName(i.cat):"",i.type==="txn"?String(i.amount):"",bsStr(i.date),i.kind||""].join(" ").toLowerCase();if(!hay.includes(f.q))return false}
+    return true;
+  }).sort((p,q)=>p.date-q.date||(p.time||"").localeCompare(q.time||""));
+}
+function applyFilter(){
+  const f=filterState();
+  if(f.fromBad||f.toBad){toast(t("Dates must be BS like 2083-01-01","मिति बि.सं. जस्तै २०८३-०१-०१ हुनुपर्छ"),"err");return}
+  if(f.from&&f.to&&f.from>f.to){toast(t("From date is after To date","सुरु मिति अन्त्य मितिभन्दा पछि छ"),"err");return}
+  VIS=filterItems(f);
+  CHK=new Set([...CHK].filter(id=>VIS.some(i=>String(i.id)===String(id))));
+  if($("selAll"))$("selAll").checked=false;
+  const el=$("allItems");if(!el)return;
+  const cnt=$("filterCount");if(cnt)cnt.textContent=n(VIS.length)+" / "+n(IT.length)+" "+t("entries","प्रविष्टि");
+  el.innerHTML=VIS.length?`<ul>${VIS.slice(0,300).map(i=>{
+    const sel=CHK.has(String(i.id))?" checked":"";
+    const lbl=i.type==="txn"?`<span style="color:${i.kind==="income"?"var(--ok)":"var(--rd)"}">${i.kind==="income"?"+":"−"} ${rs(i.amount)}${i.text?" · "+esc(i.text):""}</span>${i.cat?`<span class="chip">${esc(catName(i.cat))}</span>`:""}`:`<span class="${i.done?"dn":""}">${esc(i.text)}</span>${i.tag?`<span class="chip">${esc(i.tag)}</span>`:""}`;
+    const rec=itemRec(i);
+    return `<li data-id="${i.id}"><input type="checkbox" class="selchk" data-sel="${i.id}"${sel} aria-label="${t("Select","छान्नुहोस्")}"><span style="flex:1;cursor:pointer" data-go="${i.date}">${lbl} ${rec&&i.type!=="bday"?`<span class="rc">↻ ${recLabel(rec)}</span>`:""}</span><em>${n(bsStr(i.date))} · ${np&&TYPE_NE[i.type]?TYPE_NE[i.type]:i.type}</em><span class="itembtns"><button class="x" data-edit="${i.id}" aria-label="${t("Edit","सम्पादन")}" title="${t("Edit","सम्पादन")}">✏</button><button class="x" data-del="${i.id}" aria-label="${t("Delete","मेट्नुहोस्")}" title="${t("Delete","मेट्नुहोस्")}">✕</button></span></li>`;
+  }).join("")}</ul>${VIS.length>300?`<div class="hint">${t("Showing first 300 entries","पहिलो ३०० प्रविष्टि देखाइएको")}</div>`:""}`:`<div class="hint">${t("No entries match these filters.","यी फिल्टरसँग कुनै प्रविष्टि मेल खाँदैन।")}</div>`;
+  const dt=$("bulkTo");if(dt&&!dt.value)dt.value=adStr(dk(...today));
+}
+$("applyFilter").onclick=applyFilter;
+$("clearFilter").onclick=()=>{["q","fltType","fltStatus","fltFrom","fltTo","fltMin","fltMax","fltCat","fltTag"].forEach(id=>{if($(id))$(id).value=""});$("qs").hidden=true;applyFilter()};
+["fltType","fltStatus","fltCat","fltTag"].forEach(id=>{const e=$(id);if(e)e.onchange=applyFilter});
+$("selAll").onchange=e=>{if(e.target.checked)VIS.slice(0,300).forEach(i=>CHK.add(String(i.id)));else VIS.forEach(i=>CHK.delete(String(i.id)));applyFilter()};
+$("allItems").onchange=e=>{const id=e.target.dataset.sel;if(id===undefined)return;if(e.target.checked)CHK.add(String(id));else CHK.delete(String(id))};
+$("allItems").onclick=async e=>{
+  const b=e.target.closest("button");
+  if(b){
+    if(b.dataset.edit){const it=IT.find(i=>String(i.id)===b.dataset.edit);if(it){EDIT=it;const k=it.date;Y=Math.floor(k/10000);M=Math.floor(k/100)%100;SEL=[Y,M,k%100];setTab("calendar");render();if($("tx")&&$("tx").scrollIntoView)$("tx").scrollIntoView({behavior:"smooth",block:"center"})}return}
+    if(b.dataset.del){const id=b.dataset.del;await removeItems([id]);return}
+    return;
+  }
+  const go=e.target.closest("[data-go]");
+  if(go){const k=+go.dataset.go;Y=Math.floor(k/10000);M=Math.floor(k/100)%100;SEL=[Y,M,k%100];setTab("calendar");render()}
+};
+async function removeItems(ids){
+  const set=new Set(ids.map(String));
+  IT=IT.filter(i=>!set.has(String(i.id)));
+  Object.keys(OCC).forEach(k=>{if(set.has(k.split("@")[0]))delete OCC[k]});
+  for(const id of set){try{await delIt(isNaN(+id)?id:+id)}catch(x){}}
+  if(EDIT&&set.has(String(EDIT.id)))EDIT=null;
+  sv("npc_occ",OCC);render();renderPlanner();
+}
+function selItems(){
+  if(!CHK.size){toast(t("Select entries first (tick the checkboxes).","पहिले प्रविष्टि छान्नुहोस्।"));return null}
+  return IT.filter(i=>CHK.has(String(i.id)));
+}
+$("bulkDone").onclick=async()=>{
+  const a=selItems();if(!a)return;let c=0;
+  for(const i of a)if((i.type==="task"||i.type==="shop")&&!i.done){i.done=true;await putIt(i).catch(()=>{});c++}
+  CHK.clear();render();renderPlanner();toast(n(c)+t(" entries marked done"," प्रविष्टि सम्पन्न भयो"));
+};
+$("bulkRemove").onclick=async()=>{
+  const a=selItems();if(!a)return;
+  if(!confirm(t("Delete ","मेट्नुहोस् ")+a.length+t(" selected entries? This cannot be undone."," छानिएका प्रविष्टि? यो फिर्ता हुँदैन।")))return;
+  const c=a.length;await removeItems(a.map(i=>i.id));toast(n(c)+t(" entries deleted"," प्रविष्टि मेटियो"));
+};
+$("bulkMove").onclick=async()=>{
+  const a=selItems();if(!a)return;
+  const ts=parseAdInput($("bulkTo").value);const b=ts===null?null:ad2bs(ts);
+  if(!b){toast(t("Choose a valid target date first","पहिले मान्य लक्ष्य मिति छान्नुहोस्"),"err");return}
+  const nk=dk(...b);
+  for(const i of a){i.date=nk;await putIt(i).catch(()=>{})}
+  CHK.clear();render();renderPlanner();toast(n(a.length)+t(" entries moved to "," प्रविष्टि सारियो: ")+bsStr(nk));
+};
+$("bulkDup").onclick=async()=>{
+  const a=selItems();if(!a)return;
+  const dt=$("bulkTo").value,ts=dt?parseAdInput(dt):null,b=ts===null?null:ad2bs(ts);
+  let c=0;
+  for(const i of a){
+    const o={};for(const k in i)if(k!=="id")o[k]=i[k];
+    o.date=b?dk(...b):i.date;o.done=false;delete o.id;
+    delete OCC[i.id+"@"+o.date];
+    const nrm=normalizeItem(o);if(!nrm)continue;await addItem(nrm);c++;
+  }
+  CHK.clear();render();renderPlanner();toast(n(c)+t(" entries duplicated"," प्रविष्टि नक्कल भयो"));
+};
 
 /* ---------- holidays ---------- */
 function hol(){
-  $("hh").textContent="Holidays in BS "+n(Y);
+  $("hh").textContent=t("Holidays in BS ","बि.सं. मा बिदा ")+n(Y);
+  const hh=$("hh");if(hh&&np)hh.setAttribute("lang","ne");
   const a=ah(Y).filter(h=>h.m>=1&&h.m<=12).sort((p,q)=>p.m*100+p.d-q.m*100-q.d);
   const Ls=lens(Y);
-  $("hl").innerHTML=a.length?a.map((h,idx)=>{const dd=Math.min(h.d,Ls[h.m-1]);const t=new Date(bs2ad(Y,h.m,dd));
-    return `<li><span>${n(dd)} ${MN[h.m-1][L()]} · ${esc(h.n)}${h.s?" 🔄":""}</span><em>${t.getUTCDate()} ${AM[t.getUTCMonth()]}</em>${h.s?"":`<button class="x" data-i="${idx}" aria-label="Delete holiday" title="Delete">✕</button>`}</li>`}).join(""):"<li><span>No holidays yet</span></li>";
+  $("hl").innerHTML=a.length?a.map((h,idx)=>{const dd=Math.min(h.d,Ls[h.m-1]);const dt=new Date(bs2ad(Y,h.m,dd));
+    return `<li><span>${n(dd)} ${MN[h.m-1][L()]} · ${esc(h.n)}${h.s?" 🔄":""}</span><em>${dt.getUTCDate()} ${AM[dt.getUTCMonth()]}</em>${h.s?"":`<button class="x" data-i="${idx}" aria-label="${t("Delete holiday","बिदा मेट्नुहोस्")}" title="${t("Delete","मेट्नुहोस्")}">✕</button>`}</li>`}).join(""):`<li><span>${t("No holidays yet","अहिलेसम्म बिदा छैन")}</span></li>`;
 }
 $("hl").onclick=async e=>{
   const i=e.target.dataset.i;if(i===undefined)return;
   const cur=gh(Y).map(h=>({...h}));cur.splice(+i,1);H[Y]=cur;await putKv("npc_hol",H).catch(()=>{});render();
 };
 $("hadd").onclick=async()=>{
-  const nm=$("hn").value.trim();if(!nm){toast("Enter a holiday name","err");return}
+  const nm=$("hn").value.trim();if(!nm){toast(t("Enter a holiday name","बिदाको नाम लेख्नुहोस्"),"err");return}
   let y=Y,m=+$("hm").value,d=+$("hd").value;
-  if($("ha").value){const ts=parseAdInput($("ha").value);const b=ts===null?null:ad2bs(ts);if(!b){toast("Date outside supported range","err");return}[y,m,d]=b}
-  else if(!d||d<1||d>lens(Y)[m-1]){toast("Enter a valid day (1–"+lens(Y)[m-1]+")","err");return}
+  if($("ha").value){const ts=parseAdInput($("ha").value);const b=ts===null?null:ad2bs(ts);if(!b){toast(t("Date outside supported range","मिति समर्थित दायराबाहिर छ"),"err");return}[y,m,d]=b}
+  else if(!d||d<1||d>lens(Y)[m-1]){toast(t("Enter a valid day (1–","मान्य दिन लेख्नुहोस् (१–")+lens(Y)[m-1]+")","err");return}
   const cur=gh(y).map(h=>({...h}));cur.push({m,d,n:nm});H[y]=cur;
   await putKv("npc_hol",H).catch(()=>{});
   $("hn").value=$("hd").value=$("ha").value="";
-  render();toast("Holiday added");
+  render();toast(t("Holiday added","बिदा थपियो"));
 };
 $("hrs").onclick=async()=>{delete H[Y];await putKv("npc_hol",H).catch(()=>{});render()};
 
 /* ---------- upcoming agenda ---------- */
 const UP_IC={hol:"#c4262e",bday:"#e75480",task:"#e0a020",rem:"#3a7bd5"},UP_LB={hol:"Holiday",bday:"🎂 Birthday",task:"Task",rem:"⏰ Reminder"};
-function upn(){
-  const tk=dk(...today),ek=shiftBs(tk,45),o=[],ey=Math.min(today[0]+1,Y1);
-  for(let y=today[0];y<=ey;y++)allHolSafe(y).forEach(h=>{const Ls=lens(y);if(!Ls)return;const k=dk(y,h.m,Math.min(h.d,Ls[h.m-1]));if(k>=tk&&k<=ek)o.push({k,t:"hol",x:h.n})});
+const UPNE={hol:"बिदा",bday:"🎂 जन्मदिन",task:"काम",rem:"⏰ सम्झना"};
+function agendaList(fromK,toK,max){
+  const o=[],ey=Math.min(Math.floor(toK/10000)+0,Y1);
+  for(let y=Math.floor(fromK/10000);y<=ey;y++)allHolSafe(y).forEach(h=>{const Ls=lens(y);if(!Ls)return;const k=dk(y,h.m,Math.min(h.d,Ls[h.m-1]));if(k>=fromK&&k<=toK)o.push({k,t:"hol",x:h.n})});
   IT.forEach(i=>{
-    if(i.type==="bday"){for(let y=today[0];y<=Math.min(today[0]+1,Y1);y++){const k=bdayIn(i,y);if(k&&k>=tk&&k<=ek){o.push({k,t:"bday",x:i.text});break}}}
-    else if(i.type==="task"&&!i.done){
-      if(i.date>=tk&&i.date<=ek)o.push({k:i.date,t:"task",x:i.text,tag:i.tag});
-      if(i.remind){const rk=shiftBs(i.date,-i.remind);if(rk>=tk&&rk<=ek&&rk<i.date)o.push({k:rk,t:"rem",x:i.text})}
+    if(i.type==="bday"){for(let y=Math.floor(fromK/10000);y<=Math.min(Math.floor(toK/10000),Y1);y++){const k=bdayIn(i,y);if(k&&k>=fromK&&k<=toK){o.push({k,t:"bday",x:i.text});break}}return}
+    const rec=itemRec(i);
+    if(rec){
+      occList(i,fromK,toK).forEach(k=>{if(i.type==="task"&&oState(i,k)==="d")return;o.push({k,t:i.type==="txn"?"rem":"task",x:i.text,tag:i.tag,rem:rec&&i.type==="task"?"↻":""})});
+      return;
+    }
+    if(i.type==="task"&&!i.done){
+      if(i.date>=fromK&&i.date<=toK)o.push({k:i.date,t:"task",x:i.text,tag:i.tag});
+      if(i.remind){const rk=shiftBs(i.date,-i.remind);if(rk>=fromK&&rk<=toK&&rk<i.date)o.push({k:rk,t:"rem",x:i.text})}
     }
   });
   o.sort((a,b)=>a.k-b.k||a.t.localeCompare(b.t));
-  $("upn").innerHTML=o.length?o.slice(0,30).map(e=>`<li data-go="${e.k}" style="cursor:pointer"><span><span class="chip" style="background:${UP_IC[e.t]}22;color:${UP_IC[e.t]}">${UP_LB[e.t]}${e.tag?" · "+esc(e.tag):""}</span>${n(bsStr(e.k))} · ${esc(e.x)}</span></li>`).join(""):'<li><span>Nothing in the next 45 days</span></li>';
+  return max?o.slice(0,max):o;
 }
-function allHolSafe(y){return typeof allHol==="function"?allHol(y):ah(y)}
+function upn(){
+  const tk=dk(...today),ek=shiftBs(tk,45),o=agendaList(tk,ek,30);
+  const el=$("upn");if(!el)return;
+  el.innerHTML=o.length?o.map(e=>`<li data-go="${e.k}" style="cursor:pointer"><span><span class="chip" style="background:${UP_IC[e.t]}22;color:${UP_IC[e.t]}">${np?UPNE[e.t]:UP_LB[e.t]}${e.tag?" · "+esc(e.tag):""}</span>${n(bsStr(e.k))} · ${esc(e.x)}</span></li>`).join(""):`<li><span>${t("Nothing in the next 45 days","आगामी ४५ दिनमा केही छैन")}</span></li>`;
+}
+function allHolSafe(y){return ah(y)}
 $("upn").onclick=e=>{const li=e.target.closest("li");if(li&&li.dataset.go){const k=+li.dataset.go;Y=Math.floor(k/10000);M=Math.floor(k/100)%100;SEL=[Y,M,k%100];setTab("calendar");render()}};
 
-/* ---------- reminders ---------- */
+/* ---------- reminders & notifications ---------- */
 function up(){
-  const tk=dk(...today),a=IT.filter(i=>i.type==="task"&&!i.done).sort((p,q)=>p.date-q.date||(p.time||"").localeCompare(q.time||"")).slice(0,12);
-  $("upl").innerHTML=a.length?a.map(i=>`<li data-go="${i.date}" style="cursor:pointer"><span style="${i.date<tk?"color:var(--rd)":""}">${n(bsStr(i.date))} ${i.time?n(i.time):""} · ${esc(i.text)}</span></li>`).join(""):"<li><span>No pending tasks</span></li>";
+  const tk=dk(...today),el=$("upl");if(!el)return;
+  const list=[];
+  IT.forEach(i=>{
+    if(i.type==="task"){
+      if(itemRec(i)){occList(i,tk,shiftBs(tk,120)).forEach(k=>{if(oState(i,k)!=="d")list.push({k,time:i.time||"",text:i.text,rec:1})})}
+      else if(!i.done)list.push({k:i.date,time:i.time||"",text:i.text});
+    }
+  });
+  list.sort((p,q)=>p.k-q.k||p.time.localeCompare(q.time));
+  const a=list.slice(0,20);
+  el.innerHTML=a.length?a.map(x=>`<li data-go="${x.k}" style="cursor:pointer"><span style="${x.k<tk?"color:var(--rd)":""}">${n(bsStr(x.k))} ${x.time?n(x.time):""} · ${esc(x.text)}${x.rec?' <span class="rc">↻</span>':""}</span></li>`).join(""):`<li><span>${t("No pending tasks","कुनै बाँकी काम छैन")}</span></li>`;
 }
 $("upl").onclick=e=>{const li=e.target.closest("li");if(li&&li.dataset.go){const k=+li.dataset.go;Y=Math.floor(k/10000);M=Math.floor(k/100)%100;SEL=[Y,M,k%100];setTab("calendar");render()}};
 const NF=new Set();
+function saveNotifHist(){
+  NOTIF=NOTIF.slice(0,120);
+  try{localStorage.setItem("npc_notif",JSON.stringify(NOTIF))}catch(e){}
+  const fr=[...FIRED].slice(-400);try{localStorage.setItem("npc_fired",JSON.stringify(fr))}catch(e){}
+  try{localStorage.setItem("npc_snooze",JSON.stringify(SNOOZE))}catch(e){}
+  try{localStorage.setItem("npc_last",JSON.stringify(LAST))}catch(e){}
+}
+function pushHist(o){NOTIF.unshift(Object.assign({at:Date.now()},o));saveNotifHist();renderNotifHist();updateNotifBanner()}
+function fireNotif(i,key,title,body,occK){
+  if(FIRED.has(key)||NF.has(key))return false;
+  NF.add(key);FIRED.add(key);
+  const nr={id:i.id,key,title,body,occ:occK||i.date,type:i.type};
+  pushHist(nr);
+  try{if(window.Notification&&Notification.permission==="granted")new Notification(title,{body,tag:key})}catch(e){}
+  return true;
+}
+function remindEntriesToday(){return IT.filter(i=>i.remind>0&&(i.type==="task"))}
+function checkReminders(forCatchUp){
+  const now=new Date(),b=ad2bs(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));if(!b)return;
+  const k=dk(...b),hm=pad(now.getHours())+":"+pad(now.getMinutes());
+  let changed=false;
+  IT.forEach(i=>{
+    if(i.type==="task"){
+      const rec=itemRec(i);
+      let occ;
+      if(rec){const o=occList(i,shiftBs(k,-14),k).filter(x=>oState(i,x)!=="d");occ=o[o.length-1]}
+      else if(!i.done)occ=i.date;
+      if(occ===undefined)return;
+      if(!rec&&occ<k)return;
+      const sn=SNOOZE[i.id+"@"+occ];
+      if(sn&&Date.now()>=sn.at){if(fireNotif(i,i.id+"@"+occ+"@snooze@"+sn.n,"⏰ Snoozed reminder",i.text+(i.time?" · "+i.time:"")+" · "+bsStr(i.date),occ))changed=true}
+      const rd=shiftBs(occ,-(i.remind||0)),cut=shiftBs(k,-7);
+      if(rd===k){
+        const key=i.id+"@"+occ+"@"+rd+(i.time?"@"+i.time:"@d");
+        const due=!i.time||i.time<=hm||forCatchUp;
+        if(due&&!FIRED.has(key)){if(fireNotif(i,key,"⏰ "+t("Reminder","सम्झना"),(i.text||"")+(i.remind?" — "+bsStr(occ)+" ("+i.remind+"d)":"")+(i.time?" "+i.time:""),occ))changed=true}
+      }else if(rd<k&&occ>=cut&&!FIRED.has(i.id+"@"+occ+"@"+rd+"@catchup")){
+        if(fireNotif(i,i.id+"@"+occ+"@"+rd+"@catchup",t("⏰ Missed reminder","⏰ छुटेको सम्झना"),(i.text||"")+" — "+bsStr(occ)+(i.time?" "+i.time:""),occ))changed=true;
+      }
+      if(occ===k&&i.remind&&!FIRED.has(i.id+"@"+occ+"@evt")&&(!i.time||i.time<=hm||forCatchUp)){
+        if(fireNotif(i,i.id+"@"+occ+"@evt",t("📌 Today","📌 आज"),(i.text||"")+(i.time?" "+i.time:""),occ))changed=true;
+      }
+    }
+    if(i.type==="bday"){
+      const occ=bdayIn(i,b[0]);
+      if(occ===k){if(fireNotif(i,i.id+"@"+occ+"@bday","🎂 "+t("Birthday / Anniversary","जन्मदिन / वार्षिकोत्सव"),i.text,occ))changed=true}
+    }
+  });
+  if(changed){saveNotifHist();renderNotifHist();updateNotifBanner();renderDue()}
+}
+function dueList(){
+  const k=dk(...today),hm=pad(new Date().getHours())+":"+pad(new Date().getMinutes()),out=[];
+  IT.forEach(i=>{
+    if(i.type!=="task")return;
+    const rec=itemRec(i);
+    let occ;
+    if(rec){const o=occList(i,shiftBs(k,-14),k).filter(x=>oState(i,x)!=="d");occ=o[o.length-1]}
+    else if(!i.done)occ=i.date;
+    if(occ===undefined)return;
+    const sn=SNOOZE[i.id+"@"+occ];
+    const rd=shiftBs(occ,-(i.remind||0));
+    const cut=shiftBs(k,-7);
+    const dueToday=(occ===k&&(!i.time||i.time<=hm))||(rd===k)||(rd<k&&occ>=cut&&!FIRED.has(i.id+"@"+occ+"@"+rd+"@catchup"));
+    const snoozed=sn&&sn.at>Date.now();
+    if(dueToday&&!snoozed&&oState(i,occ)!=="d")out.push({i,occ,sn});
+  });
+  return out;
+}
+function renderDue(){
+  const el=$("dueCard"),ul=$("dueList");if(!el||!ul)return;
+  const dl=dueList();el.hidden=!dl.length;if(!dl.length)return;
+  ul.innerHTML=dl.slice(0,12).map(({i,occ,sn})=>`<li><span><b>${esc(i.text)}</b>${i.tag?` <span class="chip">${esc(i.tag)}</span>`:""}<br><em>${n(bsStr(occ))}${i.time?" · "+n(i.time):""}</em></span><span class="itembtns"><button data-done="${i.id}" data-occ="${occ}">✔ ${t("Done","भयो")}</button><button data-snooze="${i.id}" data-occ="${occ}" data-min="10">+10m</button><button data-snooze="${i.id}" data-occ="${occ}" data-min="60">+1h</button><button data-snooze="${i.id}" data-occ="${occ}" data-min="1440">${t("Tomorrow","भोलि")}</button></span></li>`).join("");
+}
+$("dueList").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const it=IT.find(i=>String(i.id)===b.dataset.done||String(i.id)===b.dataset.snooze);if(!it)return;
+  const occ=+b.dataset.occ;
+  if(b.dataset.done!=null){oSet(it,occ,"d");render();return}
+  if(b.dataset.snooze!=null){snooze(it,occ,+b.dataset.min||60)}
+};
+function snooze(it,occ,min){
+  const kk=it.id+"@"+occ;const cur=SNOOZE[kk]||{n:0};
+  SNOOZE[kk]={at:Date.now()+min*60000,n:(cur.n||0)+1};
+  pushHist({id:it.id,key:"snooze-"+kk+"-"+(cur.n||0),title:"⏰ "+t("Snoozed","स्थगित"),body:it.text+" · +"+min+" min",occ,type:it.type});
+  saveNotifHist();renderDue();toast(t("Snoozed for ","स्थगित: ")+min+t(" min"," मिनेट"));
+}
+function renderNotifHist(){
+  const el=$("notifList");if(!el)return;
+  el.innerHTML=NOTIF.length?NOTIF.slice(0,30).map(x=>`<div class="notifitem"><b>${esc(x.title||"")}</b> ${esc(x.body||"")}<em>${new Date(x.at).toLocaleString()}${x.occ?" · "+n(bsStr(x.occ)):""}</em></div>`).join(""):`<div class="hint">${t("No notifications yet","अहिलेसम्म कुनै सूचना छैन")}</div>`;
+  renderNotifStat();
+}
+function permState(){
+  if(!("Notification" in window)||!window.Notification)return "unsupported";
+  return Notification.permission;
+}
+function renderNotifStat(){
+  const el=$("notifStat");if(!el)return;
+  const p=permState();
+  let h=p==="granted"?t("Notifications are enabled on this device.","यो यन्त्रमा सूचना सक्रिय छ।"):p==="denied"?t("Notifications are blocked in this browser. Allow them from the site settings (padlock icon) to receive reminders.","यो ब्राउजरमा सूचना रोकिएका छन्। साइट सेटिङबाट अनुमति दिनुहोस्।"):p==="unsupported"?t("This browser does not support notifications. In-app reminders still appear at the top of Calendar.","यो ब्राउजरले सूचना समर्थन गर्दैन। पूर्व-सूचना क्यालेन्डरमै देखिनेछ।"):t("Notifications are not enabled yet. Enable them to get reminders when the app is open in the background.","सूचना अझै सक्रिय छैन। सक्रिय गर्नुहोस्।");
+  el.innerHTML=`<span class="${p==="granted"?"ok-txt":p==="denied"?"over-txt":""}">${h}</span><br>${t("Last reminder check: ","पछिल्लो जाँच: ")}${LAST?new Date(LAST).toLocaleString():t("never","कहिल्यै")} · ${t("History entries: ","इतिहास: ")}${n(NOTIF.length)}`;
+  const ask=$("notifAsk");if(ask)ask.hidden=p!=="default";
+}
+function updateNotifBanner(){
+  const el=$("notifBanner"),tx=$("notifBannerTxt"),ask=$("notifBannerAsk");if(!el)return;
+  const p=permState();
+  const snoozedPending=Object.values(SNOOZE).filter(v=>v&&v.at>Date.now()).length;
+  if(BANNER_OFF||p==="granted"){el.hidden=true;return}
+  if(p==="unsupported"){tx.textContent=t("🔔 In-app reminders are on. This browser does not support system notifications.","🔔 इन-एप सम्झना सक्रिय छ। यो ब्राउजरले सिस्टम सूचना समर्थन गर्दैन।");ask.hidden=true;el.hidden=false;return}
+  if(p==="denied"){tx.textContent=t("🔕 Notifications are blocked in this browser. Allow them from site settings to get reminders.","🔕 सूचना रोकिएका छन्। साइट सेटिङबाट अनुमति दिनुहोस्।");ask.hidden=true;el.hidden=false;return}
+  tx.textContent=t("🔔 Enable notifications to get reminders for tasks, birthdays and recurring events.","🔔 काम, जन्मदिन र दोहोरिने घटनाको सम्झनाका लागि सूचना सक्रिय गर्नुहोस्।")+(snoozedPending?" · "+n(snoozedPending)+t(" snoozed"," स्थगित"):"");
+  ask.hidden=false;el.hidden=false;
+}
+$("notifBannerAsk").onclick=askPerm;
+$("notifBannerClose").onclick=()=>{BANNER_OFF=true;updateNotifBanner()};
+function askPerm(){
+  if(!window.Notification||!Notification.requestPermission){toast(t("Notifications are not available in this browser","यो ब्राउजरमा सूचना उपलब्ध छैन"));updateNotifBanner();renderNotifStat();return}
+  Notification.requestPermission().then(p=>{updateNotifBanner();renderNotifStat();if(p==="granted")toast(t("Notifications enabled","सूचना सक्रिय भयो"));else if(p==="denied")toast(t("Notifications blocked","सूचना रोकियो"),"err")}).catch(()=>{});
+}
+$("notifAsk").onclick=()=>askPerm();
+$("notifTest").onclick=()=>{
+  const title=t("🔔 Test notification","🔔 परीक्षण सूचना"),body=t("Reminders are working.","सम्झना ठीक छ।");
+  pushHist({id:0,key:"test"+Date.now(),title,body,type:"test"});
+  try{if(window.Notification&&Notification.permission==="granted")new Notification(title,{body})}catch(e){}
+  toast(t("Test added to history","परीक्षण इतिहासमा थपियो"));
+};
+$("notifClear").onclick=()=>{NOTIF=[];saveNotifHist();renderNotifHist();toast(t("History cleared","इतिहास मेटियो"))};
 function tick(){
   const check=()=>{
     const now=calcToday();if(now[0]!==today[0]||now[1]!==today[1]||now[2]!==today[2]){today=now;if(tab==="calendar")render();if(tab==="sync")syncStatus()}
-    if(!window.Notification||Notification.permission!=="granted")return;
-    const t=new Date(),b=ad2bs(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()));if(!b)return;
-    const k=dk(...b),hm=pad(t.getHours())+":"+pad(t.getMinutes());
-    IT.forEach(i=>{
-      if(i.type==="task"&&!i.done){
-        const rd=shiftBs(i.date,-(i.remind||0));
-        if(rd===k){
-          const key=i.id+"@"+rd+(i.time?"@"+i.time:"@d");
-          if(i.time?i.time===hm&&!NF.has(key):!NF.has(key)){NF.add(key);new Notification(i.remind?"⏰ Reminder":"Reminder",{body:i.remind?i.text+" — event "+bsStr(i.date)+" ("+i.remind+"d before)":i.text})}
-        }
-      }
-      if(i.type==="bday"){const occ=bdayIn(i,b[0]);if(occ===k&&!NF.has(i.id+"@"+occ)){NF.add(i.id+"@"+occ);new Notification("🎂 Birthday / Anniversary",{body:i.text})}}
-    });
+    LAST=Date.now();try{localStorage.setItem("npc_last",JSON.stringify(LAST))}catch(e){}
+    checkReminders(false);
+    if(tab==="calendar"){renderDue();updateNotifBanner()}
+    if(tab==="settings")renderNotifStat();
   };
-  check();setInterval(check,20000);
+  checkReminders(true);check();setInterval(check,20000);
 }
 
+/* ---------- sharing, ICS export and printing ---------- */
+function dayShareText(k){
+  const [y,m,d]=kparts(k),ts=bs2ad(y,m,d),pm=PM[k],hn=hmap(y)[m*100+d]||[],dow=weekdayOf(ts),wk=isWeekend(dow,ts),its=itemsOn(k);
+  const L=[];
+  L.push("🗓 "+bsPretty(k)+" BS  ("+adPretty(ts)+" AD, "+WDEN[dow]+")");
+  if(pm&&pm.t)L.push("🕉 "+t("Tithi","तिथि")+": "+pm.t);
+  if(pm&&pm.f)L.push("🎉 "+pm.f);
+  if(hn.length)L.push("🔴 "+t("Holiday","बिदा")+": "+hn.join(", "));
+  if(wk)L.push(t("Weekend","साप्ताहिक बिदा")+" ("+t(dow===6?"Saturday":"Sunday",dow===6?"शनिबार":"आइतबार")+")");
+  const txn=its.filter(x=>x.i.type==="txn"&&oState(x.i,x.occ)!=="s");
+  if(txn.length){
+    const inc=txn.filter(x=>x.i.kind==="income").reduce((a,x)=>a+x.i.amount,0),ex=txn.filter(x=>x.i.kind==="expense").reduce((a,x)=>a+x.i.amount,0);
+    L.push("💰 "+t("Income","आय")+" "+rs(inc)+" · "+t("Expense","खर्च")+" "+rs(ex));
+    txn.forEach(x=>L.push("  "+(x.i.kind==="income"?"+ ":"− ")+rs(x.i.amount)+(x.i.text?" "+x.i.text:"")+(x.i.cat?" ["+catName(x.i.cat)+"]":"")));
+  }
+  its.filter(x=>x.i.type==="task").forEach(x=>L.push("  ☐ "+x.i.text+(x.i.time?" "+x.i.time:"")+(oState(x.i,x.occ)==="d"?" ✓":"")));
+  its.filter(x=>x.i.type==="note").forEach(x=>L.push("  📝 "+x.i.text));
+  its.filter(x=>x.i.type==="bday").forEach(x=>L.push("  🎂 "+x.i.text));
+  its.filter(x=>x.i.type==="shop").forEach(x=>L.push("  🛒 "+x.i.text));
+  if(its.length===0&&!(pm&&(pm.t||pm.f))&&!hn.length)L.push(t("(no entries)","(कुनै प्रविष्टि छैन)"));
+  L.push("— Nepali Calendar BS 2000–2199");
+  return L.join("\n");
+}
+function copyText(txt,okMsg){
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(txt).then(()=>toast(okMsg||t("Copied","कपी भयो"))).catch(()=>toast(t("Could not copy","कपी गर्न सकिएन"),"err"));
+  try{
+    const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+    const ok=document.execCommand&&document.execCommand("copy");ta.remove();toast(ok?(okMsg||t("Copied","कपी भयो")):t("Could not copy","कपी गर्न सकिएन"),ok?undefined:"err");
+  }catch(e){toast(t("Could not copy","कपी गर्न सकिएन"),"err")}
+  return Promise.resolve();
+}
+function shareText(){
+  const k=dk(...SEL),txt=dayShareText(k);
+  if(navigator.share){navigator.share({title:bsPretty(k)+" BS",text:txt}).catch(()=>{});return}
+  copyText(txt,t("Day details copied — paste it anywhere to share","दिनको विवरण कपी भयो"));
+}
+function sharePng(){
+  const k=dk(...SEL),[y,m,d]=SEL,ts=bs2ad(y,m,d),pm=PM[k],hn=hmap(y)[m*100+d]||[],dow=weekdayOf(ts),wk=isWeekend(dow,ts),its=itemsOn(k);
+  try{
+    const W=720,P=28,LH=25,lines=[];
+    const title=bsPretty(k)+" BS";
+    const sub=adPretty(ts)+" AD · "+WDEN[dow]+(wk?" · Weekend":"");
+    lines.push({s:sub,c:"#555",b:0});
+    if(pm&&pm.t)lines.push({s:t("Tithi: ","तिथि: ")+pm.t,c:"#333",b:0});
+    if(pm&&pm.f)lines.push({s:pm.f,c:"#333",b:0});
+    if(hn.length)lines.push({s:t("Holiday: ","बिदा: ")+hn.join(", "),c:"#b3202a",b:1});
+    const txn=its.filter(x=>x.i.type==="txn"&&oState(x.i,x.occ)!=="s");
+    if(txn.length){
+      const inc=txn.filter(x=>x.i.kind==="income").reduce((a,x)=>a+x.i.amount,0),ex=txn.filter(x=>x.i.kind==="expense").reduce((a,x)=>a+x.i.amount,0);
+      lines.push({s:t("Income ","आय ")+rs(inc)+" · "+t("Expense ","खर्च ")+rs(ex),c:"#333",b:1});
+      txn.forEach(x=>lines.push({s:"  "+(x.i.kind==="income"?"+ ":"− ")+rs(x.i.amount)+(x.i.text?" "+x.i.text:"")+(x.i.cat?" ["+x.i.cat+"]":""),c:x.i.kind==="income"?"#237a4b":"#c4262e",b:0,max:3}));
+    }
+    its.filter(x=>x.i.type==="task").forEach(x=>lines.push({s:"☐ "+x.i.text+(x.i.time?" "+x.i.time:"")+(oState(x.i,x.occ)==="d"?" ✓":""),c:x.done?"#777":"#222",b:0,max:3}));
+    its.filter(x=>x.i.type==="note").forEach(x=>lines.push({s:"📝 "+x.i.text,c:"#222",b:0,max:3}));
+    its.filter(x=>x.i.type==="bday").forEach(x=>lines.push({s:"🎂 "+x.i.text,c:"#222",b:0,max:3}));
+    its.filter(x=>x.i.type==="shop").forEach(x=>lines.push({s:"🛒 "+x.i.text,c:"#222",b:0,max:2}));
+    if(!lines.length)lines.push({s:t("(no entries)","(कुनै प्रविष्टि छैन)"),c:"#555",b:0});
+    const H=150+lines.length*LH+50;
+    const c=document.createElement("canvas");c.width=W;c.height=Math.max(320,H);
+    const x=c.getContext("2d");if(!x){toast(t("Canvas is not available in this browser","यो ब्राउजरमा क्यानभास उपलब्ध छैन"),"err");return}
+    x.fillStyle="#ffffff";x.fillRect(0,0,c.width,c.height);
+    x.fillStyle="#1f4e8c";x.fillRect(0,0,c.width,86);
+    x.fillStyle="#ffffff";x.font="bold 28px system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif";x.textBaseline="alphabetic";
+    x.fillText(title,P,46);
+    x.font="14px system-ui,sans-serif";x.fillStyle="#dbe6f5";x.fillText("Nepali Calendar · BS "+y,P,70);
+    let yy=122;
+    const wrap=(txt,maxW)=>{const out=[];String(txt).split("\n").forEach(seg=>{let cur="";for(const ch of seg){if(x.measureText(cur+ch).width>maxW&&cur){out.push(cur);cur=ch}else cur+=ch}out.push(cur)});return out};
+    lines.forEach(ln=>{
+      x.font=(ln.b?"bold ":"")+"19px system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif";
+      x.fillStyle=ln.c||"#222";
+      const ws=wrap(ln.s,W-2*P);const shown=ln.max?ws.slice(0,ln.max):ws;
+      if(ln.max&&ws.length>ln.max)shown[ln.max-1]=shown[ln.max-1].slice(0,-1)+"…";
+      shown.forEach(w=>{x.fillText(w,P,yy);yy+=LH});
+    });
+    x.fillStyle="#888";x.font="12px system-ui,sans-serif";x.fillText(new Date().toLocaleDateString(),P,c.height-22);
+    const name="nepali-calendar-"+bsStr(k)+".png";
+    const finish=blob=>{
+      if(navigator.canShare&&navigator.share){
+        try{const f=new File([blob],name,{type:"image/png"});if(navigator.canShare({files:[f]})){navigator.share({files:[f],title:title}).catch(()=>{});return}}catch(e){}
+      }
+      dl(name,blob);toast(t("Image downloaded","तस्बिर डाउनलोड भयो"));
+    };
+    if(c.toBlob)c.toBlob(b=>{if(b)finish(b);else toast(t("Could not create the image","तस्बिर बनाउन सकिएन"),"err")},"image/png");
+    else{const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download=name;a.click()}
+  }catch(e){toast(t("Could not create the image","तस्बिर बनाउन सकिएन"),"err")}
+}
+function updateShareHint(){const el=$("shareDateHint");if(el)el.textContent=bsPretty(dk(...SEL))+" BS"}
+function icsEsc(v){return String(v==null?"":v).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n")}
+function icsFold(l){if(l.length<=75)return l;let out="",x=l;while(x.length>75){out+=x.slice(0,75)+"\r\n ";x=x.slice(75)}return out+x}
+const icsDate=ts=>{const d=new Date(ts);return d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())};
+const icsStamp=d=>d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+"T"+pad(d.getUTCHours())+pad(d.getUTCMinutes())+pad(d.getUTCSeconds())+"Z";
+function buildICS(o){
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Nepali Calendar BS 2000-2199//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:"+icsEsc(o.name||"Nepali Calendar")];
+  const stamp=icsStamp(new Date());
+  const addAlarm=rem=>{if(!rem)return;L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Reminder","TRIGGER:-P"+rem+"D","END:VALARM")};
+  const ev=(uid,sum,desc,startTs,rrule,endTs,rem)=>{
+    if(startTs===null||!Number.isFinite(startTs))return;
+    L.push("BEGIN:VEVENT","UID:"+uid+"@nepali-calendar","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+icsDate(startTs),"DTEND;VALUE=DATE:"+icsDate(endTs!==undefined&&endTs!==null?endTs:startTs+DAY));
+    if(rrule)L.push("RRULE:"+rrule);
+    L.push("SUMMARY:"+icsEsc(sum));if(desc)L.push("DESCRIPTION:"+icsEsc(desc));addAlarm(rem);L.push("END:VEVENT");
+  };
+  if(o.hol){
+    const hy=Math.max(Y0,Math.min(Y1,o.hy||today[0])),y1=Math.min(Y1,hy+1);
+    for(let y=hy;y<=y1;y++)ah(y).forEach(h=>{const Ls=lens(y);if(!Ls)return;const d=Math.min(h.d,Ls[h.m-1]);const ts=bs2ad(y,h.m,d);if(ts===null)return;
+      ev("hol-"+y+"-"+h.m+"-"+d,"🎉 "+h.n,"Public holiday · BS "+y+"-"+pad(h.m)+"-"+pad(d)+(h.s?" (synced)":""),ts)});
+  }
+  IT.forEach(i=>{
+    const ts=bsTs(i.date);if(ts===null)return;
+    const rec=itemRec(i);
+    if(i.type==="task"&&o.task){
+      let rr=null;
+      if(rec){
+        let until;
+        if(i.recUntil&&bsTs(i.recUntil)!==null)until=icsDate(bsTs(i.recUntil));
+        else{const yy=Math.min(Y1,Math.floor(i.date/10000)+5);until=icsDate((bs2ad(yy,12,lens(yy)[11])||ts)+DAY)}
+        rr="FREQ="+rec.toUpperCase()+(rec==="daily"||rec==="weekly"||rec==="monthly"?";INTERVAL=1":"")+";UNTIL="+until;
+      }
+      ev("item-"+i.id,"☐ "+i.text,(i.tag?"Tag: "+i.tag+"\n":"")+(i.time?"Time: "+i.time+"\n":"")+"BS "+bsStr(i.date)+(rec?"\nRecurring "+rec+(i.recUntil?" until "+bsStr(i.recUntil):""):"")+(i.done?"\n(done)":""),ts,rr,null,i.remind);
+    }
+    if(i.type==="bday"&&o.bday)ev("item-"+i.id,"🎂 "+i.text,"Birthday / Anniversary · BS "+bsStr(i.date),ts,"FREQ=YEARLY");
+    if(i.type==="txn"&&o.txn)ev("item-"+i.id,(i.kind==="income"?"+":"−")+i.kind+" Rs "+i.amount+(i.cat?" · "+catName(i.cat):"")+(i.text?" — "+i.text:""),"BS "+bsStr(i.date),ts,null);
+    if(i.type==="note"&&o.note)ev("item-"+i.id,"📝 "+String(i.text).slice(0,120),i.text,ts,null);
+    if(i.type==="shop"&&o.shop)ev("item-"+i.id,"🛒 "+i.text,"BS "+bsStr(i.date)+(i.done?" (bought)":""),ts,null);
+  });
+  L.push("END:VCALENDAR");
+  return L.map(icsFold).join("\r\n")+"\r\n";
+}
+$("icsGo").onclick=()=>{
+  const o={name:"Nepali Calendar",task:$("icsTask").checked,bday:$("icsBday").checked,hol:$("icsHol").checked,txn:$("icsTxn").checked,note:$("icsNote").checked,shop:$("icsShop").checked,hy:+($("icsYear")?$("icsYear").value:today[0])};
+  if(!o.task&&!o.bday&&!o.hol&&!o.txn&&!o.note&&!o.shop){toast(t("Tick at least one type to export","निर्यात गर्न कम्तीमा एक प्रकार छान्नुहोस्"),"err");return}
+  const ics=buildICS(o);
+  const count=(ics.match(/BEGIN:VEVENT/g)||[]).length;
+  if(!count){toast(t("Nothing to export for the selected options","छानिएका विकल्पमा निर्यात गर्ने केही छैन"),"err");return}
+  dl("nepali-calendar.ics",new Blob([ics],{type:"text/calendar;charset=utf-8"}));
+  toast(n(count)+t(" events exported to .ics"," घटना .ics मा निर्यात भयो"));
+};
+$("shareTxt").onclick=shareText;
+$("sharePng").onclick=sharePng;
+$("shareCopy").onclick=()=>copyText(dayShareText(dk(...SEL)),t("Day details copied","दिनको विवरण कपी भयो"));
+function printHTML(html){
+  const el=$("printArea");if(!el)return;
+  el.innerHTML=html;
+  document.body.classList.add("printing");
+  const clean=()=>{document.body.classList.remove("printing");el.innerHTML=""};
+  window.addEventListener("afterprint",clean,{once:true});
+  try{window.print()}catch(e){toast(t("Printing is not available in this browser","यो ब्राउजरमा प्रिन्ट उपलब्ध छैन"));clean();return}
+  setTimeout(()=>{if(document.body.classList.contains("printing")&&!(window.matchMedia&&window.matchMedia("print").matches))clean()},8000);
+}
+function printMonth(y,m){
+  y=y||Y;m=m||M;const Ls=lens(y);if(!Ls)return;
+  const len=Ls[m-1],st=bs2ad(y,m,1),w=weekdayOf(st),hm=hmap(y);
+  const wdEN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  let rows="",cell=0,html="";
+  const pad3=n=>'<td class="off"></td>';
+  const cells=[];
+  for(let i=0;i<w;i++)cells.push(pad3());
+  for(let d=1;d<=len;d++){
+    const ts=st+(d-1)*DAY,dt=new Date(ts),dow=(w+d-1)%7,wk=isWeekend(dow,ts),hn=hm[m*100+d]||[],pm=PM[dk(y,m,d)],its=itemsOn(dk(y,m,d));
+    const evs=its.map(x=>{
+      const i=x.i;let s="";
+      if(i.type==="txn")s=(i.kind==="income"?"+":"−")+i.amount+(i.text?" "+i.text:"");
+      else s=(i.type==="task"&&oState(i,d)==="d"?"✓ ":"")+i.text;
+      return esc(String(s).slice(0,42));
+    });
+    cells.push(`<td class="${wk?"we":""}${hn.length?" hol":""}"><span class="pd">${d}</span> <span class="pa">${dt.getUTCDate()} ${AM[dt.getUTCMonth()]}</span>${pm&&pm.t?`<span class="pt">${esc(pm.t)}</span>`:""}${hn.length?`<span class="ph">${esc(hn.join(", "))}</span>`:""}${evs.length?`<span class="pe">${evs.join("; ")}</span>`:""}</td>`);
+  }
+  while(cells.length%7)cells.push(pad3());
+  for(let i=0;i<cells.length;i+=7)rows+="<tr>"+cells.slice(i,i+7).join("")+"</tr>";
+  const hs=ah(y).filter(h=>h.m>=1&&h.m<=12).sort((p,q)=>p.m*100+p.d-q.m*100-q.d);
+  const hl=hs.map(h=>{const dd=Math.min(h.d,Ls[h.m-1]),ts=bs2ad(y,h.m,dd);const dt=new Date(ts);return `<tr><td>${pad(dd)} ${MN[h.m-1][0]}</td><td>${dt.getUTCDate()} ${AM[dt.getUTCMonth()]} ${dt.getUTCFullYear()}</td><td>${esc(h.n)}${h.s?" (synced)":""}</td></tr>`}).join("");
+  html=`<h2 style="font-size:20px">${esc(MN[m-1][0])} ${y} BS · ${esc(MN[m-1][1])} ${n(y)}</h2><div style="font-size:12px">Nepali Calendar · BS ${y} · ${len} days</div><table class="pcal"><thead><tr>${wdEN.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table><div class="phlist"><h3 style="font-size:14px;margin:10px 0 4px">Holidays in BS ${y}</h3><table><thead><tr><th>BS date</th><th>AD date</th><th>Holiday</th></tr></thead><tbody>${hl||'<tr><td colspan="3">No holidays</td></tr>'}</tbody></table></div><div style="font-size:10px;color:#555;margin-top:8px">Printed ${esc(new Date().toLocaleString())} · Verify official holidays with the Nepal Gazette / Ministry of Home Affairs.</div>`;
+  printHTML(html);
+}
 /* ---------- import/export ---------- */
 let DLC=null;
 try{if(window.claude&&typeof window.claude.use==="function")window.claude.use("downloads").then(x=>{DLC=x}).catch(()=>{})}catch(e){}
 async function dl(name,blob){
-  if(DLC){try{await DLC.save({filename:name,data:blob});return}catch(e){if(!e||e.code!=="declined")toast("Could not save the file","err");return}}
+  if(DLC){try{await DLC.save({filename:name,data:blob});return}catch(e){if(!e||e.code!=="declined")toast(t("Could not save the file","फाइल सुरक्षित गर्न सकिएन"),"err");return}}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
 }
 const sig=i=>[i.date,i.type,i.kind||"",i.amount||"",i.text,i.time||"",i.tag||"",i.remind||"",i.done?1:0].join("|");
@@ -943,12 +1977,12 @@ $("ij").onchange=async e=>{
     if(j.lengths&&typeof j.lengths==="object"){for(const y in j.lengths){const yy=+y,v=j.lengths[y];if(yy>=Y0&&yy<=Y1&&okLens(v))OV[yy]=v}await putKv("npc_len",OV).catch(()=>{})}
     if(j.srcLengths&&typeof j.srcLengths==="object"){for(const y in j.srcLengths){const yy=+y,v=j.srcLengths[y];if(yy>=Y0&&yy<=Y1&&okLens(v))SL[yy]=v}await putKv("npc_srclen",SL).catch(()=>{})}
     if(Array.isArray(j.panchang)){const rows=j.panchang.filter(r=>r&&Number.isInteger(r.date)&&parseBs(bsStr(r.date))!==null).map(r=>({date:r.date,y:Math.floor(r.date/10000),m:Math.floor(r.date/100)%100,d:r.date%100,ym:Math.floor(r.date/100),ad:String(r.ad||""),wd:+r.wd||0,t:String(r.t||""),f:String(r.f||""),h:r.h?1:0}));await savePanchang(rows);pc=rows.length}
-    toast("Imported "+c+" new items"+(pc?" and "+pc+" panchanga days":""));render();syncStatus();renderDataSummary();
-  }catch(x){toast("Invalid JSON file","err")}
+    toast(t("Imported ","आयात भयो ")+c+t(" new items"," नयाँ प्रविष्टि")+(pc?t(" and "," र ")+pc+t(" panchanga days"," पञ्चाङ्ग दिन"):""));render();syncStatus();renderDataSummary();
+  }catch(x){toast(t("Invalid JSON file","अवैध JSON फाइल"),"err")}
   e.target.value="";
 };
 $("xx").onclick=()=>{
-  if(!window.XLSX){toast("Excel library not loaded (xlsx.full.min.js missing). Use JSON export instead.","err",5000);return}
+  if(!window.XLSX){toast(t("Excel library not loaded (xlsx.full.min.js missing). Use JSON export instead.","Excel लाइब्रेरी लोड भएन (xlsx.full.min.js छैन)। JSON निर्यात प्रयोग गर्नुहोस्।"),"err",5000);return}
   const W=XLSX.utils,wb=W.book_new(),so=[...IT].sort((a,b)=>a.date-b.date),dd=i=>({"BS Date":bsStr(i.date),"AD Date":adStr(i.date)});
   const add=(nm,ty,f)=>W.book_append_sheet(wb,W.json_to_sheet(so.filter(i=>i.type===ty).map(i=>({...dd(i),...f(i)}))),nm);
   add("Transactions","txn",i=>({Type:i.kind,Description:i.text,Amount:i.amount}));
@@ -964,7 +1998,7 @@ $("xx").onclick=()=>{
 };
 $("ix").onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
-  if(!window.XLSX){toast("Excel library not loaded (xlsx.full.min.js missing). Use JSON import instead.","err",5000);e.target.value="";return}
+  if(!window.XLSX){toast(t("Excel library not loaded (xlsx.full.min.js missing). Use JSON import instead.","Excel लाइब्रेरी लोड भएन (xlsx.full.min.js छैन)। JSON आयात प्रयोग गर्नुहोस्।"),"err",5000);e.target.value="";return}
   try{
     const wb=XLSX.read(await f.arrayBuffer(),{type:"array"}),rows=nm=>wb.Sheets[nm]?XLSX.utils.sheet_to_json(wb.Sheets[nm]):[],items=[];
     rows("Transactions").forEach(r=>{const k=parseBs(r["BS Date"]);if(k)items.push({date:k,type:"txn",kind:String(r.Type).toLowerCase()==="income"?"income":"expense",amount:+r.Amount,text:String(r.Description||"")})});
@@ -977,20 +2011,21 @@ $("ix").onchange=async e=>{
     if(lc)await putKv("npc_len",OV).catch(()=>{});
     rows("Holidays").forEach(r=>{const y=+r["BS Year"],m=+r.Month,d=+r.Day;if(y>=Y0&&y<=Y1&&m>=1&&m<=12&&d>=1&&d<=lens(y)[m-1]&&r.Name){if(!Array.isArray(H[y]))H[y]=defs(y);if(!H[y].some(h=>h.m===m&&h.d===d&&h.n===String(r.Name))){H[y].push({m,d,n:String(r.Name).slice(0,200)});hc++}}});
     if(hc)await putKv("npc_hol",H).catch(()=>{});
-    toast("Imported "+c+" items, "+lc+" year lengths and "+hc+" holidays");render();renderDataSummary();
-  }catch(x){toast("Could not read this Excel file","err")}
+    toast(t("Imported ","आयात भयो ")+c+t(" items, "," प्रविष्टि, ")+lc+t(" year lengths and "," वर्ष लम्बाइ र ")+hc+t(" holidays"," बिदा"));render();renderDataSummary();
+  }catch(x){toast(t("Could not read this Excel file","यो Excel फाइल पढ्न सकिएन"),"err")}
   e.target.value="";
 };
 $("xd").onclick=async()=>{
-  if(!confirm("Delete ALL transactions, tasks, notes, birthdays, shopping items, custom holidays and synced panchanga from this browser? Export a backup first."))return;
+  if(!confirm(t("Delete ALL transactions, tasks, notes, birthdays, shopping items, custom holidays and synced panchanga from this browser? Export a backup first.","यही ब्राउजरबाट सबै कारोबार, काम, नोट, जन्मदिन, किनमेल, आफ्ना बिदा र सिंक पञ्चाङ्ग मेट्ने? पहिले ब्याकअप निर्यात गर्नुहोस्।")))return;
   IT=[];H={};OV={};SL={};SYNC={};PM={};AUTO=false;try{["npc_hol","npc_len","npc_srclen","npc_sync","npc_auto"].forEach(k=>localStorage.removeItem(k))}catch(e){}
   if(DB){try{await Promise.all([writeTx("items",st=>st.clear()),writeTx("kv",st=>st.clear()),writeTx("panchang",st=>st.clear())])}catch(e){}}
-  render();syncStatus();renderDataSummary();toast("All data deleted");
+  render();syncStatus();renderDataSummary();toast(t("All data deleted","सबै डेटा मेटियो"));
 };
 function renderDataSummary(){
   const el=$("dataSummary");if(!el)return;
   const by={};IT.forEach(i=>by[i.type]=(by[i.type]||0)+1);
-  el.innerHTML=`Items: <b>${n(IT.length)}</b> (${Object.keys(IC).map(t=>`${t}: ${n(by[t]||0)}`).join(" · ")})<br>Custom holiday years: <b>${n(Object.keys(H).length)}</b> · Custom month-length years: <b>${n(Object.keys(OV).length)}</b><br>Synced panchanga days: <b>${n(Object.keys(PM).length)}</b> · Last sync: <b>${SYNC.at?esc(new Date(SYNC.at).toLocaleString()):"never"}</b>`;
+  const TY=ty=>np&&TYPE_NE[ty]?TYPE_NE[ty]:ty;
+  el.innerHTML=`${t("Items","प्रविष्टि")}: <b>${n(IT.length)}</b> (${Object.keys(IC).map(ty=>`${TY(ty)}: ${n(by[ty]||0)}`).join(" · ")})<br>${t("Custom holiday years","आफ्ना बिदा वर्ष")}: <b>${n(Object.keys(H).length)}</b> · ${t("Custom month-length years","आफ्ना महिना लम्बाइ वर्ष")}: <b>${n(Object.keys(OV).length)}</b><br>${t("Synced panchanga days","सिंक पञ्चाङ्ग दिन")}: <b>${n(Object.keys(PM).length)}</b> · ${t("Last sync","पछिल्लो सिंक")}: <b>${SYNC.at?esc(new Date(SYNC.at).toLocaleString()):t("never","कहिल्यै")}</b>`;
 }
 
 /* ---------- online sync ---------- */
@@ -1047,15 +2082,15 @@ const slog=h=>{$("sn_log").innerHTML=h};
 function busy(b,pct){SYNCING=b;["sn_go","sn_clr"].forEach(i=>{if($(i))$(i).disabled=b});$("sn_bar").hidden=!b;$("sn_fill").style.width=(pct||0)+"%"}
 async function runSync(a,b){
   if(SYNCING)return;
-  if(!DB){slog('<div class="err">IndexedDB is not available in this browser, so synced data cannot be stored.</div>');return}
-  if(navigator.onLine===false){slog('<div class="err">You appear to be offline. Connect to the internet and try again.</div>');return}
+  if(!DB){slog(`<div class="err">${t("IndexedDB is not available in this browser, so synced data cannot be stored.","यो ब्राउजरमा IndexedDB उपलब्ध छैन, त्यसैले सिंक डेटा राख्न सकिँदैन।")}</div>`);return}
+  if(navigator.onLine===false){slog(`<div class="err">${t("You appear to be offline. Connect to the internet and try again.","तपाईं अफलाइन देखिनुहुन्छ। इन्टरनेट जोडेर फेरि प्रयास गर्नुहोस्।")}</div>`);return}
   a=Math.max(Y0,Math.min(Y1,parseInt(a)||today[0]));b=Math.max(Y0,Math.min(Y1,parseInt(b)||a));if(a>b)[a,b]=[b,a];
-  if(b-a>25){slog('<div class="err">Please sync at most 26 years at a time.</div>');return}
+  if(b-a>25){slog(`<div class="err">${t("Please sync at most 26 years at a time.","एक पटकमा बढीमा २६ वर्ष सिंक गर्नुहोस्।")}</div>`);return}
   busy(true,2);const out=[];
   try{
     for(let y=a;y<=b;y++){
-      slog(out.join("")+`<div>⏳ Downloading BS ${y}…</div>`);$("sn_fill").style.width=(2+98*(y-a)/(b-a+1))+"%";
-      let r;try{r=await syncYear(y)}catch(e){r={y,st:"err",msg:(e&&e.name==="AbortError")?"timed out":"could not reach the server (offline, blocked or GitHub is down)"}}
+      slog(out.join("")+`<div>⏳ ${t("Downloading BS","डाउनलोड हुँदै बि.सं.")} ${y}…</div>`);$("sn_fill").style.width=(2+98*(y-a)/(b-a+1))+"%";
+      let r;try{r=await syncYear(y)}catch(e){r={y,st:"err",msg:(e&&e.name==="AbortError")?t("timed out","समय सकियो"):t("could not reach the server (offline, blocked or GitHub is down)","सर्भरमा पुग्न सकिएन (अफलाइन, रोकिएको वा GitHub बन्द)")}}
       if(r.Ly){
         const before=(OV[y]||SL[y]||lens(y)||[]).slice();
         if(r.rows.filter(x=>x.t).length<r.tot*.95)r.rows.forEach(x=>{const o=PM[x.date];if(o){if(!x.t&&o.t)x.t=o.t;if(!x.f&&o.f)x.f=o.f;if(o.h&&!x.h)x.h=o.h}});
@@ -1063,27 +2098,27 @@ async function runSync(a,b){
         await savePanchang(r.rows);
         SL[y]=r.Ly;await putKv("npc_srclen",SL).catch(()=>{});
         SYNC.years=SYNC.years||{};SYNC.years[y]={at:Date.now(),st:full?"full":"partial",tithi:tc,fest:fc,hol:hc,days:r.tot};SYNC.at=Date.now();await putKv("npc_sync",SYNC).catch(()=>{});
-        out.push(full?`<div class="ok">✔ BS ${y} · ${r.tot} days · ${tc} tithi · ${fc} festival days · ${hc} public holidays</div>`:`<div class="warn">◐ BS ${y} · calendar saved, but tithi / festivals / holidays are not published at the source yet. Sync again later.</div>`);
-        if(OV[y]&&OV[y].join()!==r.Ly.join())out.push(`<div class="warn">ℹ Your manual month lengths for BS ${y} differ from the source (${r.Ly.join(",")}). Yours are kept.</div>`);
-        else if(!OV[y]&&before.length&&before.join()!==r.Ly.join())out.push(`<div class="warn">ℹ Month lengths for BS ${y} were corrected from the source: ${before.join(",")} → ${r.Ly.join(",")}</div>`);
-      }else if(r.st==="none")out.push(`<div class="warn">– BS ${y} · not available at the source yet</div>`);
-      else{out.push(`<div class="err">✖ BS ${y} · ${esc(r.msg)}</div>`);if(r.st==="err")break}
+        out.push(full?`<div class="ok">✔ ${t("BS","बि.सं.")} ${y} · ${n(r.tot)} ${t("days","दिन")} · ${n(tc)} ${t("tithi","तिथि")} · ${n(fc)} ${t("festival days","चाड दिन")} · ${n(hc)} ${t("public holidays","सार्वजनिक बिदा")}</div>`:`<div class="warn">◐ ${t("BS","बि.सं.")} ${y} · ${t("calendar saved, but tithi / festivals / holidays are not published at the source yet. Sync again later.","क्यालेन्डर सुरक्षित भयो, तर तिथि / चाड / बिदा स्रोतमा अझै प्रकाशित छैनन्। पछि फेरि सिंक गर्नुहोस्।")}</div>`);
+        if(OV[y]&&OV[y].join()!==r.Ly.join())out.push(`<div class="warn">ℹ ${t("Your manual month lengths for BS","तपाईंको म्यानुअल महिना लम्बाइ बि.सं.")} ${y} ${t("differ from the source","स्रोतभन्दा फरक छ")} (${r.Ly.join(",")}). ${t("Yours are kept.","तपाईंकै राखियो।")}</div>`);
+        else if(!OV[y]&&before.length&&before.join()!==r.Ly.join())out.push(`<div class="warn">ℹ ${t("Month lengths for BS","महिना लम्बाइ बि.सं.")} ${y} ${t("were corrected from the source:","स्रोतबाट सच्याइयो:")} ${before.join(",")} → ${r.Ly.join(",")}</div>`);
+      }else if(r.st==="none")out.push(`<div class="warn">– ${t("BS","बि.सं.")} ${y} · ${t("not available at the source yet","स्रोतमा अझै उपलब्ध छैन")}</div>`);
+      else{out.push(`<div class="err">✖ ${t("BS","बि.सं.")} ${y} · ${esc(r.msg)}</div>`);if(r.st==="err")break}
     }
-  }catch(e){out.push(`<div class="err">✖ Sync stopped: ${esc(e&&e.message||e)}</div>`)}
+  }catch(e){out.push(`<div class="err">✖ ${t("Sync stopped:","सिंक रोकियो:")} ${esc(e&&e.message||e)}</div>`)}
   busy(false);slog(out.join(""));render();syncStatus();renderDataSummary();
 }
 function syncStatus(){
   const ys=Object.keys(SYNC.years||{}).map(Number).sort(),cur=calcToday()[0],stale=!SYNC.at||Date.now()-SYNC.at>30*864e5,c=SYNC.years&&SYNC.years[cur];
-  let h=SYNC.at?"Last sync: "+new Date(SYNC.at).toLocaleString():"Never synced.";
-  if(ys.length)h+="<br>Stored: "+ys.map(y=>`BS ${y} ${SYNC.years[y].st==="full"?"✔":"◐"}`).join(" · ")+"  (◐ = calendar only, tithi/festivals not published yet)";
-  if(stale||!c||c.st!=="full")h+='<br><b style="color:var(--rd)">Sync recommended</b>';
+  let h=SYNC.at?t("Last sync: ","पछिल्लो सिंक: ")+new Date(SYNC.at).toLocaleString():t("Never synced.","कहिल्यै सिंक भएको छैन।");
+  if(ys.length)h+="<br>"+t("Stored: ","सुरक्षित: ")+ys.map(y=>`${t("BS","बि.सं.")} ${y} ${SYNC.years[y].st==="full"?"✔":"◐"}`).join(" · ")+"  "+t("(◐ = calendar only, tithi/festivals not published yet)","(◐ = क्यालेन्डर मात्र, तिथि/चाड अझै प्रकाशित छैन)");
+  if(stale||!c||c.st!=="full")h+=`<br><b style="color:var(--rd)">${t("Sync recommended","सिंक सिफारिस गरिन्छ")}</b>`;
   $("sn_stat").innerHTML=h;$("sn_auto").checked=!!AUTO;if(!$("sn_from").value){$("sn_from").value=cur;$("sn_to").value=Math.min(cur+1,Y1)}
 }
 function autoSync(){if(AUTO&&DB&&navigator.onLine!==false&&(!SYNC.at||Date.now()-SYNC.at>7*864e5))runSync(today[0],Math.min(today[0]+1,Y1))}
 $("sn_go").onclick=()=>runSync($("sn_from").value,$("sn_to").value);
 $("sn_auto").onchange=async e=>{AUTO=e.target.checked;try{localStorage.setItem("npc_auto",JSON.stringify(AUTO))}catch(x){}await putKv("npc_auto",AUTO).catch(()=>{})};
-$("sn_clr").onclick=async()=>{if(!confirm("Remove all downloaded tithi, festivals, holidays and month lengths from this browser? Your own entries stay."))return;
-  PM={};SL={};SYNC={};await putKv("npc_srclen",SL).catch(()=>{});await putKv("npc_sync",SYNC).catch(()=>{});if(DB)await savePanchang([]).catch(()=>{});if(DB)await writeTx("panchang",st=>st.clear()).catch(()=>{});slog('<div class="warn">Synced data removed.</div>');render();syncStatus();
+$("sn_clr").onclick=async()=>{if(!confirm(t("Remove all downloaded tithi, festivals, holidays and month lengths from this browser? Your own entries stay.","यही ब्राउजरबाट सबै डाउनलोड गरिएको तिथि, चाड, बिदा र महिना लम्बाइ हटाउने? तपाईंका आफ्ना प्रविष्टि रहन्छन्।")))return;
+  PM={};SL={};SYNC={};await putKv("npc_srclen",SL).catch(()=>{});await putKv("npc_sync",SYNC).catch(()=>{});if(DB)await savePanchang([]).catch(()=>{});if(DB)await writeTx("panchang",st=>st.clear()).catch(()=>{});slog(`<div class="warn">${t("Synced data removed.","सिंक डेटा हटाइयो।")}</div>`);render();syncStatus();
 };
 
 /* ---------- settings month lengths ---------- */
@@ -1101,17 +2136,32 @@ $("sy").onchange=e=>{SY=+e.target.value;fillSet()};
 $("sq").onclick=e=>{if(e.target.dataset.y){SY=+e.target.dataset.y;fillSet()}};
 $("sg").oninput=tot;
 $("ssv").onclick=async()=>{
-  const v=curSet();if(v.length!==12||v.some(x=>!(Number.isInteger(x)&&x>=28&&x<=32))){toast("Each month needs 28 to 32 days","err");return}
-  if(sum(v)!==365&&sum(v)!==366){toast("A BS year must total 365 or 366 days","err");return}
-  OV[SY]=v;await putKv("npc_len",OV).catch(()=>{});fillSet();render();toast("Year "+SY+" saved");
+  const v=curSet();if(v.length!==12||v.some(x=>!(Number.isInteger(x)&&x>=28&&x<=32))){toast(t("Each month needs 28 to 32 days","हरेक महिनामा २८ देखि ३२ दिन हुनुपर्छ"),"err");return}
+  if(sum(v)!==365&&sum(v)!==366){toast(t("A BS year must total 365 or 366 days","बि.सं. वर्षको कुल ३६५ वा ३६६ दिन हुनुपर्छ"),"err");return}
+  OV[SY]=v;await putKv("npc_len",OV).catch(()=>{});fillSet();render();toast(t("Year ","वर्ष ")+SY+t(" saved"," सुरक्षित भयो"));
 };
 $("srs").onclick=async()=>{delete OV[SY];await putKv("npc_len",OV).catch(()=>{});fillSet();render()};
 
 /* ---------- preferences & init ---------- */
-$("themeBtn").onclick=()=>{theme=theme==="auto"?"dark":theme==="dark"?"light":"auto";try{localStorage.setItem("npc_theme",JSON.stringify(theme))}catch(e){}applyTheme();toast("Theme: "+theme)};
-$("langBtn").onclick=()=>{np=!np;try{localStorage.setItem("npc_np",JSON.stringify(np))}catch(e){}fill();render();if(convInit)initConverterRefresh();toast(np?"नेपाली लेबल":"English labels")};
-$("numBtn").onclick=()=>{dg=!dg;try{localStorage.setItem("npc_dg",JSON.stringify(dg))}catch(e){}fill();render();if(convInit)initConverterRefresh();toast(dg?"Nepali digits":"English digits")};
+if($("setTodayBar")){$("setTodayBar").checked=SHOWBAR;$("setTodayBar").onchange=async e=>{SHOWBAR=e.target.checked;try{localStorage.setItem("npc_tb",JSON.stringify(SHOWBAR))}catch(x){}await putKv("npc_tb",SHOWBAR).catch(()=>{});syncTodayBar()}}
+$("themeBtn").onclick=()=>{theme=theme==="auto"?"dark":theme==="dark"?"light":"auto";try{localStorage.setItem("npc_theme",JSON.stringify(theme))}catch(e){}applyTheme();toast(t("Theme: ","थिम: ")+(np?({auto:"स्वतः",dark:"डार्क",light:"लाइट"}[theme]):theme))};
+$("langBtn").onclick=()=>{np=!np;try{localStorage.setItem("npc_np",JSON.stringify(np))}catch(e){}fill();applyLang();render();if(convInit)initConverterRefresh();if(BUDINIT)renderBudgets();if(tab==="planner")renderPlanner();if(tab==="panchanga")initPan(true);if(tab==="reports")renderReports();if(tab==="workdays")workCalc();if(tab==="settings"){fillSet();renderNotifHist()}if(tab==="backup"){renderDataSummary();updateShareHint()}if(tab==="holidays")hol();toast(np?"नेपाली लेबल":"English labels")};
+$("numBtn").onclick=()=>{dg=!dg;try{localStorage.setItem("npc_dg",JSON.stringify(dg))}catch(e){}fill();render();if(convInit)initConverterRefresh();if(tab==="planner")renderPlanner();if(tab==="budgets")renderBudgets();if(tab==="reports")renderReports();if(tab==="workdays")workCalc();if(tab==="panchanga")initPan(true);if(tab==="settings")fillSet();toast(dg?"नेपाली अंक":"English digits")};
 function initConverterRefresh(){fillBsSelects("cvBY","cvBM","cvBD",+$("cvBY").value,+$("cvBM").value,+$("cvBD").value);fillBsSelects("dobBY","dobBM","dobBD",+$("dobBY").value,+$("dobBM").value,+$("dobBD").value);fillBsSelects("asBY","asBM","asBD",+$("asBY").value,+$("asBM").value,+$("asBD").value);fillBsSelects("wdBY","wdBM","wdBD",+$("wdBY").value,+$("wdBM").value,+$("wdBD").value);$("dobAD").value=$("dobAD").value||"1990-01-01";$("asAD").value=$("asAD").value||adStr(dk(...today));}
+function applyLang(){
+  document.documentElement.lang=np?"ne":"en";
+  document.title=np?"नेपाली पात्रो · बि.सं. २०००–२१९९":"Nepali Calendar · BS 2000–2199";
+  document.querySelectorAll("[data-en]").forEach(el=>{const v=el.getAttribute(np?"data-ne":"data-en");if(v!=null)el.textContent=v});
+  document.querySelectorAll("[data-phen]").forEach(el=>{el.placeholder=np?el.getAttribute("data-phne"):el.getAttribute("data-phen")});
+  document.querySelectorAll("[data-arien]").forEach(el=>{el.setAttribute("aria-label",np?el.getAttribute("data-arine"):el.getAttribute("data-arien"))});
+  document.querySelectorAll("[data-tien]").forEach(el=>{el.title=np?el.getAttribute("data-tine"):el.getAttribute("data-tien")});
+  const ti2=$("appTitle");if(ti2)ti2.textContent=np?"नेपाली पात्रो":"नेपाली पात्रो";
+  const sub=$("appSub");if(sub)sub.textContent=np?"Nepali Calendar":"Nepali Calendar";
+  const ft=document.querySelector("main > .hint[style]");if(ft)ft.textContent=np?"बि.सं. २०००–२१९९ · ई.सं. १९४३–२१४३ · लोकल-फर्स्ट · तपाईंको डेटा यही ब्राउजरमा रहन्छ।":"BS 2000–2199 · AD 1943–2143 · local-first · your data stays in this browser.";
+  document.querySelectorAll(".tabs .tab").forEach(b=>{const en=b.getAttribute("data-en"),ne=b.getAttribute("data-ne");if(en&&ne)b.textContent=np?ne:en});
+  syncTodayBar();
+  const lg=$("langBtn");if(lg){lg.textContent=np?"EN":"ने/EN";lg.title=np?"Switch to English":"नेपालीमा बदल्नुहोस्";lg.setAttribute("aria-label",np?"Switch to English":"नेपालीमा बदल्नुहोस्")}
+}
 function fill(){let m="";for(let i=0;i<12;i++)m+=`<option value="${i+1}">${MN[i][L()]}</option>`;$("ms").innerHTML=m;$("hm").innerHTML=m;
   let o="";for(let y=Y0;y<=Y1;y++)o+=`<option value="${y}">${n(y)}</option>`;$("ys").innerHTML=o;$("ms").value=M;$("ys").value=Y}
 $("td").addEventListener("click",syncDatePickerBoxes);
@@ -1142,13 +2192,17 @@ if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.se
   upd();setInterval(upd,60000);
 })();
 
-window.NPCal={Y0,Y1,S,MN,WDEN,WDNE,lens,sum,bs2ad,ad2bs,calcToday,shiftBs,bdayIn,isWeekend,parseBs,parseAdInput,adStr,adPretty,bsPretty,bsStr,dk,sc2ad:null,computeAge,normalizeItem,cleanHList,okLens,parseMonth,sig,bs2adFor:bs2ad};
-window.NPCal.app={get today(){return today},get Y(){return Y},get M(){return M},get SEL(){return SEL},get IT(){return IT},get H(){return H},get OV(){return OV},get PM(){return PM},render,renderPlanner,setTab,initConverter,fillSet,fillBsSelects,fillDaySelect,up,upn,renderPlanner,converterState:()=>({convMode,dobMode,asMode})};
+window.NPCal={Y0,Y1,S,MN,WDEN,WDNE,lens,sum,bs2ad,ad2bs,calcToday,shiftBs,bdayIn,isWeekend,parseBs,parseAdInput,adStr,adPretty,bsPretty,bsStr,dk,sc2ad:null,computeAge,normalizeItem,cleanHList,okLens,parseMonth,sig,bs2adFor:bs2ad,occAt,occList,nextOcc,itemRec,itemsOn,cleanCat,budgetAlerts,countWork,buildICS,dayShareText,astroDay,sunTimes,applyLang};
+window.NPCal.app={get today(){return today},get Y(){return Y},get M(){return M},get SEL(){return SEL},get IT(){return IT},get H(){return H},get OV(){return OV},get PM(){return PM},get BUD(){return BUD},get OCC(){return OCC},get NOTIF(){return NOTIF},get SNOOZE(){return SNOOZE},get VIS(){return VIS},get EDIT(){return EDIT},render,renderPlanner,renderBudgets,renderReports,renderNotifHist,setTab,initConverter,initBudgets,initPan,initWorkdays,fillSet,fillBsSelects,fillDaySelect,up,upn,hol,info,applyFilter,filterItems,filterState,workCalc,panShow,printMonth,buildICS,dayShareText,checkReminders,fireNotif,snooze,dueList,shareText,sharePng,applyLang,converterState:()=>({convMode,dobMode,asMode})};
 init().then(()=>{
   today=calcToday();Y=Math.min(Y1,Math.max(Y0,today[0]));M=today[1];SEL=[...today];
-  fill();render();syncDatePickerBoxes();tick();syncStatus();renderDataSummary();autoSync();
+  fill();applyLang();render();syncDatePickerBoxes();renderNotifHist();tick();syncStatus();renderDataSummary();autoSync();
   if(location.hash&&location.hash.indexOf("bar")>=0)return;
-  setTab(tab);
+  const hq=(location.search.match(/view=([a-z]+)/)||[])[1];
+  if(hq&&(["calendar","converter","planner","panchanga","workdays","reports","budgets","holidays","sync","backup","settings"].indexOf(hq)>=0))setTab(hq);else setTab(tab);
+  const hh=location.hash||"";
+  if(hh==="#ageOut"){setTimeout(()=>{const ao=$("ageOut");if(ao&&ao.scrollIntoView)ao.scrollIntoView({behavior:"smooth",block:"center"});if(ao){const go=$("ageCalc");if(go)go.click()}},80)}
+  if(hh==="#addEntry"){setTimeout(()=>{const inf=$("info");if(inf&&inf.scrollIntoView)inf.scrollIntoView({behavior:"smooth",block:"start"});const tx=$("tx");if(tx)tx.focus()},80)}
 }).catch(e=>{console.error(e);toast("Startup error: "+e.message,"err",6000)});
 })();
 </script>
