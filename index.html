@@ -1,480 +1,1156 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nepali Calendar (BS 2000–2090)</title>
-<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f4e8c">
+<title>Nepali Calendar · BS 2000–2199</title>
 <style>
-:root{--bg:#fbf8f3;--sf:#fff;--tx:#1d1b18;--mu:#6f6a62;--bd:#e4ddd2;--rd:#c4262e;--ac:#1f4e8c;--tdy:#fde9b8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17150f;--sf:#221f18;--tx:#f1ece2;--mu:#a49d8f;--bd:#3a352a;--rd:#ff6b70;--ac:#7fb0f0;--tdy:#5b4a14;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#17150f;--sf:#221f18;--tx:#f1ece2;--mu:#a49d8f;--bd:#3a352a;--rd:#ff6b70;--ac:#7fb0f0;--tdy:#5b4a14;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:560px;margin:0 auto;padding:12px}
-h1{font-size:18px;margin:4px 0 10px}
-.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-button,select,input{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
-button{cursor:pointer}button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+:root{
+  --bg:#f8f5ef;--sf:#fff;--sf2:#f2ede4;--tx:#1c1a17;--mu:#69635b;--bd:#e3dbcf;
+  --rd:#c4262e;--ac:#1f4e8c;--ac2:#2f6fbe;--ok:#237a4b;--tdy:#fde9b8;
+  --shadow:0 1px 2px rgba(36,28,18,.06),0 8px 24px rgba(36,28,18,.06);
+  --radius:16px;--tap:44px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#15130f;--sf:#211e17;--sf2:#2b271f;--tx:#f2ede3;--mu:#aaa294;--bd:#3a3429;
+    --rd:#ff7378;--ac:#85b4f1;--ac2:#5d95e6;--ok:#6bc993;--tdy:#5c4a12;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.25);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15130f;--sf:#211e17;--sf2:#2b271f;--tx:#f2ede3;--mu:#aaa294;--bd:#3a3429;
+  --rd:#ff7378;--ac:#85b4f1;--ac2:#5d95e6;--ok:#6bc993;--tdy:#5c4a12;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--tx);
+  font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  overscroll-behavior-y:contain;
+}
+main{max-width:680px;margin:0 auto;padding:12px 12px 88px}
+h1{font-size:20px;line-height:1.25;margin:2px 0 8px;letter-spacing:-.01em}
+h2{font-size:15px;margin:0 0 8px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--radius);padding:14px;margin-top:12px;box-shadow:var(--shadow)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.topbar h1{margin:0}
+.iconbtn{min-width:var(--tap);min-height:var(--tap);padding:0 12px;font-size:18px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.row:last-child{margin-bottom:0}
+button,select,input,textarea{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:9px 12px;min-height:var(--tap)}
+button{cursor:pointer;touch-action:manipulation;transition:background .15s,border-color .15s,transform .08s}
+button:active{transform:scale(.98)}
+button.p{background:var(--ac2);color:#fff;border-color:var(--ac2);font-weight:600}
+button.p:hover{filter:brightness(1.06)}
+button:disabled{opacity:.5;cursor:default;transform:none}
+select{padding-right:28px}
+input[type=checkbox]{min-height:0;width:20px;height:20px;accent-color:var(--ac2);padding:0}
+input[type=number]{width:92px}
 .grow{flex:1;min-width:0}
-.title{text-align:center;margin:6px 0 2px;font-size:20px;font-weight:700}
-.sub{text-align:center;color:var(--mu);font-size:13px;margin-bottom:8px}
-.g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
-.wd{text-align:center;font-size:12px;color:var(--mu);padding:4px 0}
-.wd:first-child,.wd:last-child{color:var(--rd)}
-.c{background:var(--sf);border:1px solid var(--bd);border-radius:8px;min-height:58px;padding:4px;display:flex;flex-direction:column;cursor:pointer;overflow:hidden}
-.c{position:relative}.c.e{visibility:hidden}.nd{position:absolute;top:3px;right:5px;font-size:9px;color:var(--ac)}textarea{width:100%;margin-top:8px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px}
-.c b{font-size:17px;line-height:1.1}.c small{color:var(--mu);font-size:11px}
-.c.sat b,.c.sun b,.c.hol b{color:var(--rd)}
-.c.hol{border-color:var(--rd)}
-.c.t{background:var(--tdy)}.c.s{outline:2px solid var(--ac)}
-.c i{font-style:normal;font-size:9px;color:var(--rd);line-height:1.1;margin-top:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:10px;margin-top:10px}
-.card h2{font-size:15px;margin:0 0 6px}
+.monthbar{display:grid;grid-template-columns:var(--tap) 1fr auto var(--tap);gap:6px;align-items:center}
+.monthbar select{width:100%;min-width:0}
+.title{text-align:center;font-size:21px;font-weight:750;margin:12px 0 2px;letter-spacing:-.01em}
+.sub{text-align:center;color:var(--mu);font-size:13px;margin-bottom:2px}
+.monthsum{color:var(--ac);font-weight:600;min-height:1.2em}
+.weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+.wd{text-align:center;font-size:12px;font-weight:700;color:var(--mu);padding:2px 0}
+.wd.wk{color:var(--rd)}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:4px}
+.day{
+  position:relative;background:var(--sf);border:1px solid var(--bd);border-radius:13px;
+  min-height:70px;padding:7px 6px 5px;display:flex;flex-direction:column;align-items:flex-start;
+  cursor:pointer;overflow:hidden;min-width:0;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.day:hover{border-color:var(--ac2)}
+.day:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+.day.e{visibility:hidden;pointer-events:none}
+.day b{font-size:18px;line-height:1.05;font-variant-numeric:tabular-nums}
+.day small{color:var(--mu);font-size:11px;line-height:1.2;margin-top:1px}
+.day.sat b,.day.sun b,.day.hol b{color:var(--rd)}
+.day.hol{border-color:var(--rd);background:linear-gradient(180deg,transparent,rgba(196,38,46,.04))}
+.day.weekend b{color:var(--rd)}
+.day.today{background:var(--tdy);border-color:#e4bb4f}
+.day.sel{border-color:var(--ac2);box-shadow:0 0 0 2px var(--ac2) inset}
+.day .tt{display:block;font-size:9.5px;color:var(--mu);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.day i{font-style:normal;font-size:9.5px;color:var(--rd);line-height:1.1;margin-top:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dots{position:absolute;top:5px;right:5px;display:flex;gap:2px;font-size:0}
+.dots s{width:7px;height:7px;border-radius:50%;display:block}
+.dots .bd{font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:center;color:var(--mu);font-size:12px;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 2px;position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 82%,transparent);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;border-radius:999px;padding:9px 14px;min-height:42px;background:var(--sf);flex:0 0 auto}
+.tab.on{background:var(--ac2);color:#fff;border-color:var(--ac2);font-weight:650}
+.view[hidden]{display:none!important}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--sf2);padding:5px;border-radius:14px;margin-bottom:12px}
+.seg button{border:0;background:transparent;min-height:40px;border-radius:10px}
+.seg button.on{background:var(--sf);box-shadow:var(--shadow);font-weight:700;color:var(--ac)}
+.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+.field label{font-size:12px;color:var(--mu);font-weight:600}
+.field input,.field select{width:100%;min-width:0}
+.date-row{display:grid;grid-template-columns:1fr .72fr .72fr;gap:8px}
+.bigresult{background:var(--sf2);border-radius:14px;padding:14px;margin-top:12px;text-align:center}
+.bigresult .main{font-size:22px;font-weight:750;line-height:1.25;letter-spacing:-.01em}
+.bigresult .sub2{color:var(--mu);font-size:13px;margin-top:4px}
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.picker .pbox{border:1px solid var(--bd);border-radius:12px;padding:10px;background:var(--sf)}
+.picker .pbox h3{font-size:12px;color:var(--mu);margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.picker .prow{display:flex;gap:4px}
+.picker .prow>*{flex:1;min-width:0;padding-left:7px;padding-right:7px;font-size:13px}
+.picker .prow button{flex:0 0 var(--tap);padding:0}
+.hint{color:var(--mu);font-size:12.5px;line-height:1.5;margin-top:8px}
+.ok{color:var(--ok)} .err{color:var(--rd)} .warn{color:#b26b00}
 ul{list-style:none;padding:0;margin:0}
-li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--bd)}
-li span{flex:1}li em{color:var(--mu);font-style:normal;font-size:12px}
-.x{padding:2px 8px;color:var(--rd)}
-.note{color:var(--mu);font-size:12px;margin-top:6px}
-input[type=number]{width:70px}
-.nd{top:4px;right:4px;display:flex;gap:2px;font-size:0}.nd s{width:6px;height:6px;border-radius:50%;display:block}
-.fl{border:1px solid var(--bd);border-radius:8px;padding:7px 10px;cursor:pointer;background:var(--sf)}
-.dn{text-decoration:line-through;color:var(--mu)}h3{font-size:13px;margin:10px 0 2px;color:var(--mu)}.sum{font-weight:600;margin-top:4px}
-li label{flex:1;display:flex;gap:6px;align-items:center}
-[hidden]{display:none!important}.mi{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:2px}.mi input{width:100%}
-.bk{display:inline-block;margin:0 0 8px;color:var(--ac);text-decoration:none;font-weight:600}.bk:hover{text-decoration:underline}
-.chip{display:inline-block;border-radius:6px;padding:0 6px;font-size:11px;background:var(--bd);color:var(--mu);margin:0 3px;white-space:nowrap}
-.nd .bd{font-size:11px;line-height:1}
-#qb{width:120px}#jd{width:115px}
-.tt{display:block;font-size:9px;color:var(--mu);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sbar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden;margin-top:8px}.sbar>div{height:100%;width:0;background:var(--ac);transition:width .2s}
-.slog{font-size:12px;line-height:1.6;margin-top:8px}.slog .ok{color:#2e9e5b}.slog .wn{color:#c77d00}.slog .er{color:var(--rd)}
-button:disabled{opacity:.55;cursor:default}
-/* ===== floating date bar window (?bar=1, desktop app only) ===== */
-html.bar body{background:transparent!important}
-html.bar main{display:none!important}
-#barwrap{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2147483647;display:none;align-items:center;gap:12px;background:rgba(18,18,26,.93);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:6px 14px;color:#f2f0ea;font:13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap;user-select:none}
-html.bar #barwrap{display:flex}
-#bardrag{cursor:move;letter-spacing:.2px}
-#barpinwrap{display:flex;align-items:center;gap:4px;cursor:pointer;font-size:12px;color:#cfcabc}
-#barpinwrap input{margin:0;accent-color:#7fb0f0}
-@media(max-width:560px){.c{min-height:48px;padding:3px}.c b{font-size:15px}.wd{font-size:10px}#sg{grid-template-columns:repeat(2,1fr)!important}}
-</style></head><body><main>
-<a class="bk" href="index.html">← All tools</a>
-<h1>नेपाली पात्रो · Nepali Calendar</h1>
-<div class="row">
- <button id="pv">‹</button>
- <select id="ms" class="grow"></select>
- <select id="ys"></select>
- <button id="nx">›</button>
-</div>
-<div class="row">
- <button id="td" class="p">Today</button>
- <button id="lg">नेपाली / EN</button>
- <button id="nm">१२३ / 123</button><button id="gear">⚙ Settings</button><button id="sn_top" title="Download holidays and tithi (panchanga) from the online source">🔄 Sync</button>
-</div>
-<div class="title" id="ti"></div><div class="sub" id="su"></div><div class="sub" id="sm" style="color:var(--ac)"></div>
-<div class="g" id="wh"></div><div class="g" id="gr"></div>
-<div class="row"><input id="q" class="grow" placeholder="Search notes, tasks, amounts, birthdays…"><button id="jb">BS</button><input id="jd" placeholder="2083-10-17"><button id="ja">Go</button></div>
-<div class="card" id="qs" hidden><ul id="ql"></ul></div>
-<div class="card" id="info"></div>
-<div class="card"><h2>Upcoming · Coming 45 days</h2><ul id="upn"></ul></div>
-<div class="card"><h2>Pending reminder tasks</h2><ul id="upl"></ul></div>
-<div class="card"><h2 id="hh"></h2><ul id="hl"></ul>
- <div class="row" style="margin-top:8px">
-  <select id="hm"></select><input id="hd" type="number" min="1" max="32" placeholder="Day">
-  <input id="ha" type="date" title="Or pick an English date">
-  <input id="hn" class="grow" placeholder="Holiday name">
-  <button id="hadd" class="p">Add</button>
- </div>
- <div class="row"><button id="hrs">Reset this year to defaults</button></div>
- <div class="note">Defaults cover fixed-date holidays only. Moon-based festivals (Dashain, Tihar, Holi, Buddha Jayanti, Teej…) change every year: tap 🔄 Sync to download them (shown with 🔄), or add them yourself from the government notice. Holidays you add or edit are never overwritten by a sync. If you pick an English date, it is used instead of the BS month/day.</div>
-</div>
-<div class="card" id="syc"><h2>🔄 Online sync · Holidays &amp; Panchanga (तिथि)</h2>
- <div class="row"><span>BS</span><input id="sn_from" type="number" min="2000" max="2090" style="width:80px"><span>to</span><input id="sn_to" type="number" min="2000" max="2090" style="width:80px">
-  <button id="sn_go" class="p">Sync now</button><button id="sn_clr" class="x">Clear synced data</button></div>
- <label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="sn_auto"> Auto-sync current + next year when the app opens (at most once a week, online only)</label>
- <div class="sbar" id="sn_bar" hidden><div id="sn_fill"></div></div>
- <div class="note" id="sn_stat"></div><div class="slog" id="sn_log"></div>
- <div class="note">Tithi, festivals and holiday flags are saved in this browser’s IndexedDB, so the calendar works offline afterwards. Source: S4NKALP/nepali-calendar-api on GitHub (a daily-updated copy of nepalicalendar.rat32.com). It is not an official Government of Nepal publication: always confirm public holidays against the Nepal Gazette / Ministry of Home Affairs notice before using them for payroll, filings or deadlines. Local-only festivals are included as festival text.</div></div>
-<div class="card"><h2>Date converter</h2>
- <div class="row"><input id="cv" type="date"><span id="co" class="grow"></span></div></div>
-<div class="card"><h2>Backup · Import / Export</h2>
- <div class="row"><button id="xj">Export JSON</button><button id="xx">Export Excel</button></div>
- <div class="row"><label class="fl">Import JSON<input id="ij" type="file" accept=".json,application/json" hidden></label><label class="fl">Import Excel<input id="ix" type="file" accept=".xlsx,.xls" hidden></label><button id="xd" class="x">Delete all data</button></div>
- <div class="note">Imports are merged with existing data (duplicates skipped). In Excel files keep BS dates as text like 2083-02-15, and keep the sheet and column names from an export.</div></div>
+li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--bd)}
+li:last-child{border-bottom:0}
+li span{flex:1;min-width:0;word-break:break-word}
+li em{color:var(--mu);font-style:normal;font-size:12px;white-space:nowrap}
+.x{padding:4px 10px;min-height:36px;min-width:36px;color:var(--rd);border-color:transparent;background:transparent}
+.chip{display:inline-block;border-radius:7px;padding:1px 7px;font-size:11px;background:var(--bd);color:var(--mu);margin:0 3px;white-space:nowrap}
+textarea{width:100%;margin-top:8px;resize:vertical}
+.dn{text-decoration:line-through;color:var(--mu)}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2px;color:var(--mu)}
+.sum{font-weight:700;margin-top:4px}
+.g{display:grid;gap:8px}
+.mi{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:3px}.mi input{width:100%}
+.fieldgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fl{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;cursor:pointer;background:var(--sf);min-height:var(--tap);display:inline-flex;align-items:center;justify-content:center;font-weight:600}
+.sbar{height:7px;background:var(--bd);border-radius:4px;overflow:hidden;margin-top:10px}.sbar>div{height:100%;width:0;background:var(--ac2);transition:width .2s}
+.slog{font-size:12.5px;line-height:1.65;margin-top:8px}
+.toastwrap{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;max-width:92vw}
+.toast{background:#222;color:#fff;border-radius:12px;padding:10px 16px;font:14px system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.35);max-width:90vw;text-align:center}
+.toast.err{border:1px solid #e05555}
+.nn{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media (max-width:560px){
+  main{padding:8px 8px 92px}
+  .card{padding:12px;border-radius:14px}
+  .day{min-height:58px;padding:5px 4px 4px;border-radius:10px}
+  .day b{font-size:16px}
+  .day small{font-size:10px}
+  .picker{grid-template-columns:1fr}
+  .date-row{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .monthbar{grid-template-columns:var(--tap) 1fr var(--tap);}
+  .monthbar #ys{grid-column:1/-1;grid-row:2}
+  .iconbtn{padding:0 8px}
+}
+@media print{.tabs,.topbar .iconbtn,.row{display:none!important}main{max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <h1>नेपाली पात्रो <span style="color:var(--mu);font-weight:500;font-size:13px">Nepali Calendar</span></h1>
+    <div style="display:flex;gap:4px">
+      <button id="themeBtn" class="iconbtn" aria-label="Toggle dark mode" title="Dark mode">◐</button>
+      <button id="langBtn" class="iconbtn" aria-label="Switch Nepali or English" title="नेपाली / EN">ने/EN</button>
+      <button id="numBtn" class="iconbtn" aria-label="Switch Nepali or English digits" title="१२३ / 123">१२३</button>
+      <button id="gearBtn" class="iconbtn" aria-label="Settings" title="Settings">⚙</button>
+    </div>
+  </div>
 
-<div class="note">Built-in data: BS 2000–2090 (AD 1943–2034). BS 2000 Baisakh 1 = 14 April 1943. Saturday and Sunday are marked as weekend holidays. Tap any date to add income, expense, reminder tasks/events (with tags and "N days before" alerts), notes, birthdays/anniversaries (repeat yearly) or shopping items (coloured dots show what a date holds). Tap 🔄 Sync to download public holidays, festivals and daily tithi (panchanga) for whole BS years — they are stored in this browser’s IndexedDB and work offline afterwards. Your own data is stored in IndexedDB too; use Export to back up. Please verify against the official Nepal government calendar. Developed by Santosh Phuyal.</div>
-<div id="sp" hidden>
- <div class="card"><h2>Settings · Month lengths</h2>
-  <div class="row"><button id="sb">‹ Back</button><select id="sy" class="grow"></select></div>
-  <div class="row" id="sq"></div>
-  <div class="g" id="sg" style="grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px"></div>
-  <div class="sub" id="st" style="margin-top:8px"></div>
-  <div class="row"><button id="ssv" class="p">Save year</button><button id="srs">Reset to built-in / synced</button></div>
-  <div class="note">Set the number of days (28–32) of each BS month. Month lengths downloaded by Sync are used automatically; a year you save here overrides them. Quick buttons: 2082, 2083, 2084 and any year you have edited (✎). Saved values are stored in this browser and can be changed again at any time. Dates of later years shift if a year’s total changes.</div></div>
- <div class="card"><h2>Today</h2><div id="sd"></div></div>
-</div>
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <button class="tab on" data-view="calendar">📅 Calendar</button>
+    <button class="tab" data-view="converter">🔄 BS ↔ AD</button>
+    <button class="tab" data-view="age">🎂 Age</button>
+    <button class="tab" data-view="planner">📝 Planner</button>
+    <button class="tab" data-view="holidays">🎉 Holidays</button>
+    <button class="tab" data-view="sync">☁ Sync</button>
+    <button class="tab" data-view="backup">💾 Backup</button>
+    <button class="tab" data-view="settings">⚙ Settings</button>
+  </nav>
+
+  <!-- Calendar -->
+  <section class="view" id="v-calendar">
+    <div class="card">
+      <div class="monthbar">
+        <button id="pv" class="iconbtn" aria-label="Previous month">‹</button>
+        <select id="ms" aria-label="BS month"></select>
+        <select id="ys" aria-label="BS year" style="width:112px"></select>
+        <button id="nx" class="iconbtn" aria-label="Next month">›</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button id="td" class="p grow">Today</button>
+        <button id="pickBtn">📅 Pick BS date</button>
+      </div>
+      <div id="bsPick" class="picker" hidden>
+        <div class="pbox">
+          <h3>BS date picker</h3>
+          <div class="prow">
+            <select id="pkY" aria-label="Picker year"></select>
+            <select id="pkM" aria-label="Picker month"></select>
+            <select id="pkD" aria-label="Picker day"></select>
+          </div>
+          <div class="row" style="margin-top:8px"><button id="pkGo" class="p grow">Go</button><button id="pkToday">Today</button></div>
+        </div>
+        <div class="pbox">
+          <h3>AD date picker</h3>
+          <input type="date" id="pkAD" aria-label="AD date picker">
+          <div class="hint" id="pkADHint"></div>
+        </div>
+      </div>
+      <div class="title" id="ti"></div>
+      <div class="sub" id="su"></div>
+      <div class="sub monthsum" id="sm"></div>
+      <div class="weekdays" id="wh"></div>
+      <div class="calendar" id="gr" role="grid" aria-label="Calendar days"></div>
+      <div class="legend">
+        <span><i style="background:var(--tdy);border:1px solid #e4bb4f"></i>Today</span>
+        <span><i style="background:var(--ac2)"></i>Selected</span>
+        <span><i style="background:var(--rd)"></i>Holiday / weekend</span>
+        <span><i style="background:#2e9e5b"></i>Income</span>
+        <span><i style="background:#e0a020"></i>Task</span>
+        <span><i style="background:#3a7bd5"></i>Note</span>
+        <span><i style="background:#9b59b6"></i>Shop</span>
+        <span><i style="background:#e75480"></i>Birthday</span>
+      </div>
+    </div>
+    <div class="card" id="quickCard">
+      <div class="seg" style="max-width:280px;margin:0 auto 10px">
+        <button id="goConv" type="button">BS ↔ AD</button>
+        <button id="goAge" type="button">Age calculator</button>
+      </div>
+      <div class="hint" style="text-align:center;margin-top:0">Tap any date to add a transaction, task, note, birthday or shopping item.</div>
+    </div>
+    <div class="card" id="info" aria-live="polite"></div>
+    <div class="card">
+      <h2>Upcoming · next 45 days</h2>
+      <ul id="upn"></ul>
+    </div>
+    <div class="card">
+      <h2>Pending reminder tasks</h2>
+      <ul id="upl"></ul>
+    </div>
+  </section>
+
+  <!-- Converter -->
+  <section class="view" id="v-converter" hidden>
+    <div class="card">
+      <h2>BS ↔ AD Date Converter</h2>
+      <p class="hint" style="margin-top:0">Supported range: BS 2000–2199 (AD 14 Apr 1943 – 15 Apr 2143).</p>
+      <div class="seg" role="tablist" aria-label="Conversion direction">
+        <button id="cBS" class="on" type="button">BS → AD</button>
+        <button id="cAD" type="button">AD → BS</button>
+      </div>
+      <div id="convBS">
+        <div class="date-row">
+          <div class="field"><label for="cvBY">BS Year</label><select id="cvBY"></select></div>
+          <div class="field"><label for="cvBM">BS Month</label><select id="cvBM"></select></div>
+          <div class="field"><label for="cvBD">BS Day</label><select id="cvBD"></select></div>
+        </div>
+        <div class="row" style="margin-top:10px"><button id="cvBGo" class="p grow">Convert to AD</button><button id="cvBT">Today</button></div>
+      </div>
+      <div id="convAD" hidden>
+        <div class="field"><label for="cvAD">AD Date (English calendar)</label><input type="date" id="cvAD" min="1943-04-14" max="2143-04-15"></div>
+        <div class="row" style="margin-top:10px"><button id="cvAGo" class="p grow">Convert to BS</button><button id="cvAT">Today</button></div>
+      </div>
+      <div class="bigresult" id="convOut" aria-live="polite"><div class="main">Choose a date to convert</div></div>
+      <div class="row" style="margin-top:10px;justify-content:center"><button id="convToCal">Open in Calendar</button><button id="convToAge">Use in Age Calculator</button></div>
+    </div>
+
+    <div class="card">
+      <h2>Age Calculator</h2>
+      <p class="hint" style="margin-top:0">Date of birth and “as of” date can be entered in BS or AD.</p>
+      <div class="field" style="margin-bottom:10px">
+        <label>Birth date input</label>
+        <div class="seg" style="margin:0;max-width:240px"><button id="dobBSb" class="on" type="button">BS</button><button id="dobADb" type="button">AD</button></div>
+      </div>
+      <div id="dobBSBox">
+        <div class="date-row">
+          <div class="field"><label for="dobBY">Birth BS Year</label><select id="dobBY"></select></div>
+          <div class="field"><label for="dobBM">Birth BS Month</label><select id="dobBM"></select></div>
+          <div class="field"><label for="dobBD">Birth BS Day</label><select id="dobBD"></select></div>
+        </div>
+      </div>
+      <div id="dobADBox" hidden>
+        <div class="field"><label for="dobAD">Birth AD Date</label><input type="date" id="dobAD" min="1943-04-14" max="2143-04-15"></div>
+      </div>
+      <div class="field" style="margin-top:10px">
+        <label>As of date input</label>
+        <div class="seg" style="margin:0;max-width:240px"><button id="asBSb" class="on" type="button">BS</button><button id="asADb" type="button">AD</button></div>
+      </div>
+      <div id="asBSBox">
+        <div class="date-row">
+          <div class="field"><label for="asBY">As-of BS Year</label><select id="asBY"></select></div>
+          <div class="field"><label for="asBM">As-of BS Month</label><select id="asBM"></select></div>
+          <div class="field"><label for="asBD">As-of BS Day</label><select id="asBD"></select></div>
+        </div>
+      </div>
+      <div id="asADBox" hidden>
+        <div class="field"><label for="asAD">As-of AD Date</label><input type="date" id="asAD" min="1943-04-14" max="2143-04-15"></div>
+      </div>
+      <div class="row" style="margin-top:10px"><button id="ageCalc" class="p grow">Calculate age</button><button id="ageToday">Use today</button></div>
+      <div class="bigresult" id="ageOut" aria-live="polite"><div class="main">Enter birth date</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Weekday lookup</h2>
+      <p class="hint" style="margin-top:0">Check the weekday of any BS or AD date.</p>
+      <div class="date-row">
+        <div class="field"><label for="wdBY">BS Year</label><select id="wdBY"></select></div>
+        <div class="field"><label for="wdBM">BS Month</label><select id="wdBM"></select></div>
+        <div class="field"><label for="wdBD">BS Day</label><select id="wdBD"></select></div>
+      </div>
+      <div class="row" style="margin-top:10px"><button id="wdGo" class="p">Show weekday</button></div>
+      <div class="bigresult" id="wdOut" aria-live="polite"><div class="main">Choose a date</div></div>
+    </div>
+  </section>
+
+  <!-- Planner controls live in Calendar card, but planner tab shows full list -->
+  <section class="view" id="v-planner" hidden>
+    <div class="card">
+      <h2>Planner</h2>
+      <p class="hint" style="margin-top:0">Select a date in the Calendar tab, then add transactions, tasks, notes, birthdays or shopping items in the selected-date card. This tab lists everything you have saved.</p>
+      <div class="row">
+        <button id="plannerGo" class="p">Open selected date in Calendar</button>
+        <button id="plannerToday">Today</button>
+      </div>
+      <div class="bigresult" id="planOut"></div>
+    </div>
+    <div class="card">
+      <h2>Search all entries</h2>
+      <div class="row"><input id="q" class="grow" type="search" placeholder="Search notes, tasks, amounts, birthdays…"></div>
+      <div class="date-row">
+        <div class="field"><label for="jdY">Jump BS year</label><select id="jdY"></select></div>
+        <div class="field"><label for="jdM">Month</label><select id="jdM"></select></div>
+        <div class="field"><label for="jdD">Day</label><select id="jdD"></select></div>
+      </div>
+      <div class="row" style="margin-top:8px"><button id="ja" class="p grow">Go to BS date</button></div>
+      <div class="card" id="qs" hidden style="box-shadow:none;margin-top:0"><ul id="ql"></ul></div>
+    </div>
+    <div class="card">
+      <h2>All saved entries</h2>
+      <div id="allItems"></div>
+    </div>
+  </section>
+
+  <!-- Holidays -->
+  <section class="view" id="v-holidays" hidden>
+    <div class="card">
+      <h2 id="hh"></h2>
+      <ul id="hl"></ul>
+      <div class="row" style="margin-top:10px">
+        <div class="field" style="min-width:130px"><label for="hm">BS month</label><select id="hm"></select></div>
+        <div class="field" style="min-width:90px"><label for="hd">Day</label><input id="hd" type="number" min="1" max="32" placeholder="Day"></div>
+        <div class="field" style="min-width:150px"><label for="ha">Or AD date</label><input id="ha" type="date" min="1943-04-14" max="2143-04-15"></div>
+      </div>
+      <div class="row"><input id="hn" class="grow" placeholder="Holiday name"><button id="hadd" class="p">Add</button></div>
+      <div class="row"><button id="hrs">Reset this year to defaults</button></div>
+      <div class="hint">Defaults cover fixed-date holidays only. Moon-based festivals change every year: use Sync to download them (shown with 🔄), or add them manually from the government notice. Your own holidays are never overwritten by sync. If you pick an AD date, it is converted to BS.</div>
+    </div>
+  </section>
+
+  <!-- Sync -->
+  <section class="view" id="v-sync" hidden>
+    <div class="card">
+      <h2>🔄 Online Sync · Holidays &amp; Panchanga (तिथि)</h2>
+      <div class="row">
+        <div class="field" style="max-width:110px"><label for="sn_from">From BS</label><input id="sn_from" type="number" min="2000" max="2199"></div>
+        <div class="field" style="max-width:110px"><label for="sn_to">To BS</label><input id="sn_to" type="number" min="2000" max="2199"></div>
+      </div>
+      <div class="row"><button id="sn_go" class="p grow">Sync now</button><button id="sn_clr" class="x">Clear synced data</button></div>
+      <label class="hint" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="sn_auto"> Auto-sync current + next year when the app opens (at most once a week, online only)</label>
+      <div class="sbar" id="sn_bar" hidden><div id="sn_fill"></div></div>
+      <div class="hint" id="sn_stat"></div>
+      <div class="slog" id="sn_log"></div>
+      <div class="hint">Tithi, festivals and holiday flags are saved in this browser’s IndexedDB so the calendar works offline afterwards. Source: S4NKALP/nepali-calendar-api on GitHub (MIT). It is not an official Government of Nepal publication: always confirm public holidays against the Nepal Gazette / Ministry of Home Affairs notice before using them for payroll, filings or deadlines.</div>
+    </div>
+  </section>
+
+  <!-- Backup -->
+  <section class="view" id="v-backup" hidden>
+    <div class="card">
+      <h2>Backup · Import / Export</h2>
+      <div class="row"><button id="xj" class="p">Export JSON</button><button id="xx">Export Excel</button></div>
+      <div class="row">
+        <label class="fl">Import JSON<input id="ij" type="file" accept=".json,application/json" hidden></label>
+        <label class="fl">Import Excel<input id="ix" type="file" accept=".xlsx,.xls" hidden></label>
+        <button id="xd" class="x">Delete all data</button>
+      </div>
+      <div class="hint">Imports are merged with existing data (duplicates skipped). In Excel files keep BS dates as text like 2083-02-15, and keep the sheet and column names from an export. Excel import/export needs the local xlsx library; JSON works fully offline.</div>
+    </div>
+    <div class="card">
+      <h2>Data summary</h2>
+      <div id="dataSummary" class="hint"></div>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section class="view" id="v-settings" hidden>
+    <div class="card" id="sp">
+      <h2>Month lengths</h2>
+      <div class="row"><select id="sy" class="grow"></select><button id="ssv" class="p">Save year</button></div>
+      <div class="row" id="sq"></div>
+      <div class="g" id="sg" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px"></div>
+      <div class="sub" id="st" style="margin-top:8px"></div>
+      <div class="row"><button id="srs">Reset to built-in / synced</button></div>
+      <div class="hint">Set the number of days (28–32) of each BS month. Synced month lengths are used automatically; a year you save here overrides them. Dates of later years shift if a year’s total changes, so totals must be 365 or 366.</div>
+    </div>
+    <div class="card">
+      <h2>Today</h2>
+      <div id="sd" class="hint" style="margin-top:0"></div>
+    </div>
+    <div class="card">
+      <h2>About &amp; supported range</h2>
+      <p class="hint" style="margin-top:0">Built-in calendar data: BS 2000–2199 (AD 14 April 1943 – 15 April 2143). Supported years can be extended by editing the month-length table. Weekend highlighting follows Nepal’s official weekend: Saturday only before 6 April 2026, Saturday and Sunday from 6 April 2026 onward. Always verify official holidays and personal date decisions.</p>
+      <p class="hint">Developed by Santosh Phuyal.</p>
+    </div>
+  </section>
+
+  <div class="hint" style="text-align:center;margin-top:16px">
+    BS 2000–2199 · AD 1943–2143 · local-first · your data stays in this browser.
+  </div>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<div class="toastwrap" id="toasts" aria-live="polite"></div>
+
+<!-- Local Excel library (downloaded by the app's build/setup; if missing, Excel buttons explain what to do) -->
+<script src="xlsx.full.min.js" defer></script>
 <script>
-const S="243432221213 334333212122 334432212122 343432221123 243432221213 334333212122 334432212122 343432221123 333433122113 334333212122 334432212122 343432221123 333433122122 334333212122 334432212122 343432221123 333433122122 334333212122 343432212122 343432221213 333433212122 334333212122 343432221122 343432221213 333433212122 334333212122 343432221123 243432221213 334333212122 334342212122 343432221123 243432221213 334333212122 334432212122 343432221123 243433122113 334333212122 334432212122 343432221123 333433122122 334333212122 334432212122 343432221123 333433122122 334333212122 343432212122 343432221123 333433212122 334333212122 343432221122 343432221213 333433212122 334333212122 343432221122 343432221213 334333212122 334342212122 343432221123 243432221213 334333212122 334432212122 343432221123 243433121213 334333212122 334432212122 343432221123 333433122113 334333212122 334432212122 343432221123 333433122122 334333212122 343432212122 343432221123 333433212122 334333212122 343432221122 343432221213 333433212122 334333212122 343432221122 334432221222 243432221222 334332221222 334332221222 343423221222 243432221222 334333221222 234423221222 243432221222 243432221222".split(" ");
+/* The app is written as a classic script so it also opens from file://; it exposes a small API on window for testing. */
+(function(){
+"use strict";
+const S=("243432221213 334333212122 334432212122 343432221123 243432221213 334333212122 334432212122 343432221123 333433122113 334333212122 "+
+"334432212122 343432221123 333433122122 334333212122 334432212122 343432221123 333433122122 334333212122 343432212122 343432221213 "+
+"333433212122 334333212122 343432221122 343432221213 333433212122 334333212122 343432221123 243432221213 334333212122 334342212122 "+
+"343432221123 243432221213 334333212122 334432212122 343432221123 243433122113 334333212122 334432212122 343432221123 333433122122 "+
+"334333212122 334432212122 343432221123 333433122122 334333212122 343432212122 343432221123 333433212122 334333212122 343432221122 "+
+"343432221213 333433212122 334333212122 343432221122 343432221213 334333212122 334342212122 343432221123 243432221213 334333212122 "+
+"334432212122 343432221123 243433121213 334333212122 334432212122 343432221123 333433122113 334333212122 334432212122 343432221123 "+
+"333433122122 334333212122 343432212122 343432221123 333433212122 334333212122 343432221122 343432221213 333433212122 334333212122 "+
+"343432221122 343432221213 334333212122 334333212122 334332221222 343423221222 243432221222 334333221222 234423221222 243432221222 "+
+"243432221222 334432212122 343432221123 333433122113 334333212122 334432212122 343432221123 333433122122 334333212122 334432212122 "+
+"343432221123 333433122122 334333212122 343432212122 343432221213 333433212122 334333212122 343432221122 343432221213 333433212122 "+
+"334333212122 343432221122 343432221213 334333212122 334342212122 343432221123 243432221213 334333212122 334432212122 343432221123 "+
+"243433122113 334333212122 334432212122 343432221123 333433122122 334333212122 334432212122 343432221123 333433122122 334333212122 "+
+"343432212122 343432221123 333433212122 334333212122 343432221122 343432221213 333433212122 334333212122 343432221122 343432221213 "+
+"334333212122 334342212122 343432221123 243432221213 334333212122 334432212122 343432221123 243432221213 334333212122 334432212122 "+
+"343432221123 333433122113 334333212122 334432212122 343432221123 333433122122 334333212122 343432212122 343432221123 333433212122 "+
+"334333212122 343432221122 343432221213 333433212122 334333212122 343432221122 343432221213 333433212122 334333212122 343432221123 "+
+"243432221213 334333212122 334342212122 343432221123 243432221213 334333212122 334432212122 343432221123 243433122113 334333212122 "+
+"334432212122 343432221123 333433122122 334333212122 334432212122 343432221123 333433122122 334333212122 343432212122 343432221123 "+
+"333433212122 334333212122 343432221122 343432221213 333433212122 334333212122 343432221122 343432221213 334333212122 334342212122").trim().split(/\s+/);
 const Y0=2000,Y1=Y0+S.length-1,BASE=Date.UTC(1943,3,14),DAY=864e5;
 const MN=[["Baisakh","बैशाख"],["Jestha","जेठ"],["Ashadh","असार"],["Shrawan","श्रावण"],["Bhadra","भाद्र"],["Ashwin","आश्विन"],["Kartik","कार्तिक"],["Mangsir","मंसिर"],["Poush","पौष"],["Magh","माघ"],["Falgun","फाल्गुन"],["Chaitra","चैत्र"]];
-const WD=[["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],["आइत","सोम","मंगल","बुध","बिहि","शुक्र","शनि"]];
+const WDEN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const WDNE=["आइत","सोम","मंगल","बुध","बिही","शुक्र","शनि"];
 const AM=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const NP="०१२३४५६७८९";
 const $=id=>document.getElementById(id);
+
+/* ---------- safe storage + toast/helpers ---------- */
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const KVK=new Set(["npc_hol","npc_len","npc_srclen","npc_sync","npc_auto"]);
-const sv=(k,v)=>{if(KVK.has(k)){if(DB)kvPut(k,v);else try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}return}try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let OV=ld("npc_len",{}),H=ld("npc_hol",{}),np=ld("npc_np",false),dg=ld("npc_dg",false),IT=[],DB=null,SL=ld("npc_srclen",{}),SYNC=ld("npc_sync",{}),AUTO=ld("npc_auto",false),PM={};
-/* BS 2081-2083 corrected: the compact table below was wrong for them (verified day-by-day against AD dates and weekdays) */
-const PRE={2081:[31,32,31,32,31,30,30,30,29,30,29,31],2082:[31,31,32,31,31,31,30,29,30,29,30,30],2083:[31,31,32,31,31,31,30,29,30,29,30,30]};
-const def=y=>PRE[y]||[...S[y-Y0]].map(c=>+c+28);
-const lens=y=>OV[y]||SL[y]||def(y);  /* manual override > synced > built-in */
-const sum=a=>a.reduce((x,y)=>x+y,0);
-function ys(y){let t=BASE;for(let i=Y0;i<y;i++)t+=sum(lens(i))*DAY;return t}
-function bs2ad(y,m,d){return ys(y)+(sum(lens(y).slice(0,m-1))+d-1)*DAY}
-function ad2bs(ts){let r=Math.round((ts-BASE)/DAY);if(r<0)return null;
- for(let y=Y0;y<=Y1;y++){const L=lens(y),n=sum(L);if(r<n){for(let m=0;m<12;m++){if(r<L[m])return[y,m+1,r+1];r-=L[m]}}r-=n}return null}
-const NP="०१२३४५६७८९";
-const n=x=>dg?String(x).replace(/\d/g,c=>NP[c]):String(x);
-const L=()=>np?1:0;
-const defs=y=>{const h=[[1,1,"Nepali New Year"],[2,15,"Republic Day"],[6,3,"Constitution Day"],[10,1,"Maghe Sankranti"],[11,7,"Prajatantra Diwas"]].map(([m,d,t])=>({m,d,n:t}));
- const b=ad2bs(Date.UTC(y-57,4,1));if(b&&b[0]===y)h.push({m:b[1],d:b[2],n:"Labour Day"});return h};
-const gh=y=>H[y]||defs(y);
-/* synced holidays come from the panchang store and are never copied into H (so a re-sync can never duplicate or overwrite user edits) */
-function syh(y){const a=[],Ls=lens(y);for(let m=1;m<=12;m++)for(let d=1;d<=Ls[m-1];d++){const p=PM[dk(y,m,d)];if(p&&p.h)a.push({m,d,n:p.f||"सार्वजनिक बिदा",s:1})}return a}
-const ah=y=>{const u=gh(y).map((h,i)=>({...h,i})),have=new Set(u.map(h=>h.m*100+h.d));return u.concat(syh(y).filter(h=>!have.has(h.m*100+h.d)))};
-const allHol=ah;
-const calcToday=()=>{const t=new Date();return ad2bs(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))||[Y0,1,1]};
-let today=calcToday();
-let Y=today[0],M=today[1],SEL=today;
-function hmap(y){const o={};allHol(y).forEach(h=>{(o[h.m*100+h.d]=o[h.m*100+h.d]||[]).push(h.n)});return o}
-function render(){today=calcToday();reidx();
- const Ls=lens(Y),len=Ls[M-1],st=bs2ad(Y,M,1),w=new Date(st).getUTCDay(),hm=hmap(Y);
- $("ti").textContent=MN[M-1][L()]+" "+n(Y);
- const e=new Date(st+(len-1)*DAY),s=new Date(st);
- $("su").textContent=AM[s.getUTCMonth()]+" "+s.getUTCFullYear()+(s.getUTCMonth()!==e.getUTCMonth()?" – "+AM[e.getUTCMonth()]+" "+e.getUTCFullYear():"");
- monthSum();$("wh").innerHTML=WD[L()].map(x=>`<div class="wd">${x}</div>`).join("");
- let h="";for(let i=0;i<w;i++)h+='<div class="c e"></div>';
- for(let d=1;d<=len;d++){const dt=new Date(st+(d-1)*DAY),a=dt.getUTCDate(),dow=(w+d-1)%7,hn=hm[M*100+d],pm=PM[dk(Y,M,d)];
-  const cl=["c",dow===6?"sat":dow===0?"sun":"",hn?"hol":"",(Y===today[0]&&M===today[1]&&d===today[2])?"t":"",(SEL[0]===Y&&SEL[1]===M&&SEL[2]===d)?"s":""].join(" ");
-  h+=`<div class="${cl}" data-d="${d}"${pm&&(pm.t||pm.f)?` title="${esc((pm.t||"")+(pm.f?" · "+pm.f:""))}"`:""}><b>${n(d)}</b><small>${a===1?AM[dt.getUTCMonth()]+" 1":a}</small>${pm&&pm.t?`<span class="tt">${esc(pm.t)}</span>`:""}${dots(Y,M,d)}${hn?`<i>${esc(hn[0].split(",")[0])}</i>`:(dow===0||dow===6)?`<i>${np?"बिदा":"Holiday"}</i>`:""}</div>`}
- $("gr").innerHTML=h;
- $("ms").value=M;$("ys").value=Y;
- info();hol();up();upn();
-}
-function hol(){$("hh").textContent="Holidays in BS "+n(Y);
- const a=ah(Y).sort((p,q)=>p.m*100+p.d-q.m*100-q.d);
- $("hl").innerHTML=a.length?a.map(h=>{const t=new Date(bs2ad(Y,h.m,Math.min(h.d,lens(Y)[h.m-1])));
-  return`<li><span>${n(h.d)} ${MN[h.m-1][L()]} · ${esc(h.n)}${h.s?" 🔄":""}</span><em>${t.getUTCDate()} ${AM[t.getUTCMonth()]}</em>${h.s?"":`<button class="x" data-i="${h.i}">✕</button>`}</li>`}).join(""):"<li><span>No holidays yet</span></li>"}
-function edit(f){const cur=gh(Y).map(h=>({...h}));H[Y]=f(cur);sv("npc_hol",H);render()}
-$("hl").onclick=e=>{const i=e.target.dataset.i;if(i!==undefined)edit(c=>c.filter((_,k)=>k!=i))};
-$("hadd").onclick=()=>{const nm=$("hn").value.trim();if(!nm)return;let y=Y,m=+$("hm").value,d=+$("hd").value;
- if($("ha").value){const p=$("ha").value.split("-").map(Number),b=ad2bs(Date.UTC(p[0],p[1]-1,p[2]));if(!b){alert("Date outside supported range");return}[y,m,d]=b}
- else if(!d||d<1||d>lens(Y)[m-1]){alert("Enter a valid day (1–"+lens(Y)[m-1]+")");return}
- const keep=Y;Y=y;edit(c=>[...c,{m,d,n:nm}]);$("hn").value=$("hd").value=$("ha").value="";Y=keep;render()};
-$("hrs").onclick=()=>{delete H[Y];sv("npc_hol",H);render()};
-$("gr").onclick=e=>{const c=e.target.closest(".c");if(c&&c.dataset.d){SEL=[Y,M,+c.dataset.d];render()}};
-/* ===== Storage (IndexedDB) + day planner ===== */
+function toast(msg,type,ms){const w=$("toasts");if(!w)return;const t=document.createElement("div");t.className="toast"+(type==="err"?" err":"");t.textContent=msg;w.appendChild(t);setTimeout(()=>{t.style.opacity="0";t.style.transition="opacity .3s";setTimeout(()=>t.remove(),320)},ms||2800)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 const pad=n=>String(n).padStart(2,"0"),dk=(y,m,d)=>y*10000+m*100+d;
 const bsStr=k=>Math.floor(k/10000)+"-"+pad(Math.floor(k/100)%100)+"-"+pad(k%100);
-const adStr=k=>{const t=new Date(bs2ad(Math.floor(k/10000),Math.floor(k/100)%100,k%100));return t.getUTCFullYear()+"-"+pad(t.getUTCMonth()+1)+"-"+pad(t.getUTCDate())};
-const parseBs=s=>{const p=String(s).trim().split(/[-\/.]/).map(Number);return p.length===3&&p.every(x=>x>0)&&p[0]>=Y0&&p[0]<=Y1&&p[1]>=1&&p[1]<=12&&p[2]>=1&&p[2]<=lens(p[0])[p[1]-1]?dk(p[0],p[1],p[2]):null};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const rs=x=>"रू "+n(Number(x).toLocaleString("en-IN",{maximumFractionDigits:2}));
-const rq=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
-function openDb(){return new Promise((ok,no)=>{const q=indexedDB.open("npcal",2);  /* v2 adds the "panchang" store; existing data is kept */
- q.onupgradeneeded=()=>{const d=q.result;
-  if(!d.objectStoreNames.contains("items"))d.createObjectStore("items",{keyPath:"id",autoIncrement:true}).createIndex("date","date");
-  if(!d.objectStoreNames.contains("kv"))d.createObjectStore("kv",{keyPath:"k"});
-  if(!d.objectStoreNames.contains("panchang"))d.createObjectStore("panchang",{keyPath:"date"}).createIndex("ym","ym")};
- q.onsuccess=()=>{q.result.onversionchange=()=>q.result.close();ok(q.result)};q.onerror=()=>no(q.error);
- q.onblocked=()=>alert("Please close other tabs of this app so the database can finish updating.")})}
-const tx=(s,m="readwrite")=>DB.transaction(s,m).objectStore(s);
-const kvPut=(k,v)=>{if(DB)tx("kv").put({k,v})};
-const putIt=o=>{if(DB)tx("items").put(o)};
-async function addItem(o){if(DB)o.id=await rq(tx("items").add(o));else o.id=Date.now()+Math.random();IT.push(o);return o}
-let BD={},LT="income";
-function reidx(){BD={};IT.forEach(i=>(BD[i.date]=BD[i.date]||[]).push(i))}
-async function init(){
- try{DB=await openDb();
-  const kv=await rq(tx("kv","readonly").getAll());
-  kv.forEach(e=>{if(e.k==="npc_hol")H=e.v;if(e.k==="npc_len")OV=e.v;if(e.k==="npc_srclen")SL=e.v;if(e.k==="npc_sync")SYNC=e.v;if(e.k==="npc_auto")AUTO=e.v});
-  if(!kv.some(e=>e.k==="npc_hol")&&Object.keys(H).length)kvPut("npc_hol",H);
-  if(!kv.some(e=>e.k==="npc_len")&&Object.keys(OV).length)kvPut("npc_len",OV);
-  IT=await rq(tx("items","readonly").getAll());
-  (await rq(tx("panchang","readonly").getAll())).forEach(r=>PM[r.date]=r);
-  const old=ld("npc_notes",{});
-  for(const k in old){const k2=parseBs(k);if(k2)await addItem({date:k2,type:"note",text:old[k]})}
-  if(Object.keys(old).length)try{localStorage.removeItem("npc_notes")}catch(e){}
- }catch(e){DB=null;alert("IndexedDB is not available in this browser; data will not be saved.")}}
-const IC={txn:"#2e9e5b",task:"#e0a020",note:"#3a7bd5",shop:"#9b59b6",bday:"#e75480"};
-function dots(y,m,d){const k=dk(y,m,d),its=BD[k]||[],t=new Set(its.map(i=>i.type)),b=its.some(i=>i.type==="bday");
- return (t.size||b)?`<span class="nd">${b?'<span class="bd">🎂</span>':""}${[...t].map(x=>`<s style="background:${IC[x]}"></s>`).join("")}</span>`:""}
-function monthSum(){let a=0,b=0;for(let d=1;d<=lens(Y)[M-1];d++)(BD[dk(Y,M,d)]||[]).forEach(i=>{if(i.type==="txn")i.kind==="income"?a+=i.amount:b+=i.amount});$("sm").textContent=(a||b)?`Income ${rs(a)} · Expense ${rs(b)} · Balance ${rs(a-b)}`:""}
-function info(){const[y,m,d]=SEL,k=dk(y,m,d),pm=PM[k],t=new Date(bs2ad(y,m,d)),hn=hmap(y)[m*100+d]||[],dow=t.getUTCDay(),its=BD[k]||[];
- const inc=sum(its.filter(i=>i.kind==="income").map(i=>i.amount)),ex=sum(its.filter(i=>i.kind==="expense").map(i=>i.amount));
- const row=i=>{const x=`<button class="x" data-del="${i.id}">✕</button>`;
-  if(i.type==="txn")return`<li><span style="color:${i.kind==="income"?"#2e9e5b":"var(--rd)"}">${i.kind==="income"?"+":"−"} ${rs(i.amount)}${i.text?" · "+esc(i.text):""}</span>${x}</li>`;
-  if(i.type==="note")return`<li><span>${esc(i.text)}</span>${x}</li>`;
-  if(i.type==="bday")return`<li><span>🎂 ${esc(i.text)} <em>every year</em></span>${x}</li>`;
-  return`<li><label class="${i.done?"dn":""}"><input type="checkbox" data-tg="${i.id}" ${i.done?"checked":""}> ${i.time?n(i.time)+" ":""}${i.tag?`<span class="chip">${esc(i.tag)}</span>`:""}${esc(i.text)}${i.remind?` <em>⏰ ${i.remind}d before</em>`:""}</label>${x}</li>`};
- const sec=(ty,tt)=>{const a=its.filter(i=>i.type===ty);return a.length?`<h3>${tt}</h3><ul>${a.map(row).join("")}</ul>`:""};
- $("info").innerHTML=`<h2>${n(d)} ${MN[m-1][L()]} ${n(y)} BS</h2><div>${WD[0][dow]}, ${t.getUTCDate()} ${AM[t.getUTCMonth()]} ${t.getUTCFullYear()} AD</div>`+
- (pm&&pm.t?`<div>तिथि: <b>${esc(pm.t)}</b></div>`:"")+
- (hn.length?`<div style="color:var(--rd);font-weight:600">${hn.map(esc).join(" · ")}</div>`:"")+(pm&&pm.f&&!hn.includes(pm.f)?`<div style="color:var(--mu)">${esc(pm.f)}</div>`:"")+
- (dow===6||dow===0?`<div style="color:var(--rd)">Weekend holiday (${dow?"Saturday":"Sunday"})</div>`:"")+
- (inc||ex?`<div class="sum">Income ${rs(inc)} · Expense ${rs(ex)} · Balance ${rs(inc-ex)}</div>`:"")+
- sec("txn","Income / Expense")+sec("task","Reminder tasks")+sec("note","Notes")+sec("bday","Birthdays & Anniversaries")+sec("shop","Shopping list")+
- `<div class="row" style="margin-top:10px"><select id="ty"><option value="income">Income</option><option value="expense">Expense</option><option value="task">Reminder task / event</option><option value="note">Note</option><option value="bday">Birthday / Anniversary</option><option value="shop">Shopping item</option></select><input id="at" type="number" step="any" min="0" placeholder="Amount"><input id="tm" type="time"><select id="tg" hidden><option value="">Tag…</option><option>Conference</option><option>Workshop</option><option>Meeting</option><option>Event</option><option>Personal</option></select><select id="rm" hidden><option value="">Remind: day of</option><option value="1">1 day before</option><option value="3">3 days before</option><option value="7">1 week before</option><option value="14">2 weeks before</option></select></div><div class="row"><input id="tx" class="grow" placeholder="Description"><button id="ad" class="p">Add</button></div>`;
- $("ty").value=LT;tyUi()}
-function tyUi(){const v=$("ty").value;$("at").style.display=(v==="income"||v==="expense")?"":"none";$("tm").style.display=v==="task"?"":"none";$("tg").hidden=$("rm").hidden=v!=="task"}
-$("info").onchange=e=>{const t=e.target;if(t.id==="ty"){LT=t.value;tyUi()}else if(t.dataset.tg){const it=IT.find(i=>i.id===+t.dataset.tg);if(it){it.done=t.checked;putIt(it);render()}}};
-$("info").onclick=async e=>{const t=e.target;
- if(t.dataset.del){const id=+t.dataset.del;IT=IT.filter(i=>i.id!==id);if(DB)tx("items").delete(id);render()}
- else if(t.id==="ad"){const ty=$("ty").value,v=$("tx").value.trim(),a=parseFloat($("at").value),k=dk(...SEL);let o;
-  if(ty==="income"||ty==="expense"){if(!(a>0)){alert("Enter an amount");return}o={date:k,type:"txn",kind:ty,amount:a,text:v}}
-  else{if(!v)return;o={date:k,type:ty,text:v};
-   if(ty==="task"){o.time=$("tm").value;o.done=false;o.tag=$("tg").value||"";const r=+$("rm").value;if(r>0)o.remind=r}
-   if((ty==="task"&&o.time)||ty==="bday"||o.remind)if(window.Notification&&Notification.permission==="default")Notification.requestPermission()
-   if(ty==="shop")o.done=false}
-  await addItem(o);render()}};
-function up(){const tk=dk(...today),a=IT.filter(i=>i.type==="task"&&!i.done).sort((p,q)=>p.date-q.date||(p.time||"").localeCompare(q.time||"")).slice(0,12);
- $("upl").innerHTML=a.length?a.map(i=>`<li data-go="${i.date}" style="cursor:pointer"><span style="${i.date<tk?"color:var(--rd)":""}">${n(bsStr(i.date))} ${i.time?n(i.time):""} · ${esc(i.text)}</span></li>`).join(""):"<li><span>No pending tasks</span></li>"}
-$("upl").onclick=e=>{const li=e.target.closest("li");if(li&&li.dataset.go){const k=+li.dataset.go;Y=Math.floor(k/10000);M=Math.floor(k/100)%100;SEL=[Y,M,k%100];render()}};
-const NF=new Set();
-function shiftBs(k,days){const b=ad2bs(bs2ad(Math.floor(k/10000),Math.floor(k/100)%100,k%100)+days*DAY);return b?dk(...b):k}
-function bdayIn(i,y){if(y<Y0||y>Y1)return null;const m=Math.floor(i.date/100)%100,d=i.date%100;return d<=lens(y)[m-1]?dk(y,m,d):null}
-function tick(){setInterval(()=>{if(!window.Notification||Notification.permission!=="granted")return;const t=new Date(),b=ad2bs(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()));if(!b)return;const k=dk(...b),hm=pad(t.getHours())+":"+pad(t.getMinutes());
- IT.forEach(i=>{
-  if(i.type==="task"&&!i.done){const rd=shiftBs(i.date,-(i.remind||0));if(rd===k){const key=i.id+"@"+rd+(i.time?"@"+i.time:"@d");
-   if(i.time?i.time===hm:!NF.has(key)){NF.add(key);new Notification(i.remind?"⏰ Reminder":"Reminder",{body:i.remind?i.text+" — event "+bsStr(i.date)+" ("+i.remind+"d before)":i.text})}}}
-  if(i.type==="bday"){const occ=bdayIn(i,b[0]);if(occ===k&&!NF.has(i.id+"@"+occ)){NF.add(i.id+"@"+occ);new Notification("🎂 Birthday / Anniversary",{body:i.text})}}
- })},20000)}
-/* ===== Import / export ===== */
-let DLC=null;try{window.claude&&claude.use("downloads").then(x=>{DLC=x}).catch(()=>{})}catch(e){}
-async function dl(name,blob){if(DLC){try{await DLC.save({filename:name,data:blob})}catch(e){if(!e||e.code!=="declined")alert("Could not save the file")}return}const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-const sig=i=>[i.date,i.type,i.kind||"",i.amount||"",i.text,i.time||""].join("|");
-async function merge(items){const have=new Set(IT.map(sig));let c=0;
- for(const x of items){if(!x||!Number.isInteger(x.date)||parseBs(bsStr(x.date))===null||!IC[x.type])continue;
-  const o={date:x.date,type:x.type,text:String(x.text||"")};
-  if(x.type==="txn"){o.kind=x.kind==="income"?"income":"expense";o.amount=+x.amount;if(!(o.amount>0))continue}
-  if(x.type==="task"){o.time=String(x.time||"");o.tag=String(x.tag||"").slice(0,20);const r=+x.remind;if(r>0)o.remind=Math.min(60,r)}
-  if(x.type==="task"||x.type==="shop")o.done=!!x.done;
-  if(have.has(sig(o)))continue;await addItem(o);have.add(sig(o));c++}
- return c}
-$("xj").onclick=()=>dl("nepali-calendar-backup.json",new Blob([JSON.stringify({app:"npcal",version:2,items:IT,holidays:H,lengths:OV,srcLengths:SL,panchang:Object.values(PM)},null,1)],{type:"application/json"}));
-$("ij").onchange=async e=>{const f=e.target.files[0];if(!f)return;
- let pc=0;try{const j=JSON.parse(await f.text()),c=await merge(Array.isArray(j.items)?j.items:[]);
-  if(j.holidays&&typeof j.holidays==="object"){for(const y in j.holidays){const a=cleanH(j.holidays[y]);if(a&&+y>=Y0&&+y<=Y1)H[y]=a}sv("npc_hol",H)}
-  if(j.lengths&&typeof j.lengths==="object"){for(const y in j.lengths)if(okLens(j.lengths[y])&&+y>=Y0&&+y<=Y1)OV[y]=j.lengths[y];sv("npc_len",OV)}
-  if(j.srcLengths&&typeof j.srcLengths==="object"){for(const y in j.srcLengths)if(okLens(j.srcLengths[y])&&+y>=Y0&&+y<=Y1)SL[y]=j.srcLengths[y];sv("npc_srclen",SL)}
-  if(Array.isArray(j.panchang)){const rows=j.panchang.filter(r=>r&&Number.isInteger(r.date)&&parseBs(bsStr(r.date))!==null).map(r=>({date:r.date,y:Math.floor(r.date/10000),m:Math.floor(r.date/100)%100,d:r.date%100,ym:Math.floor(r.date/100),ad:String(r.ad||""),wd:+r.wd||0,t:String(r.t||""),f:String(r.f||""),h:r.h?1:0}));await savePanchang(rows);pc=rows.length}
-  alert("Imported "+c+" new items"+(pc?" and "+pc+" panchanga days":""));render();syncStatus()}catch(x){alert("Invalid JSON file")}e.target.value=""};
-$("xx").onclick=()=>{if(!window.XLSX){alert("The Excel library did not load (internet needed). Use JSON export instead.");return}
- const W=XLSX.utils,wb=W.book_new(),so=[...IT].sort((a,b)=>a.date-b.date),dd=i=>({"BS Date":bsStr(i.date),"AD Date":adStr(i.date)});
- const add=(nm,ty,f)=>W.book_append_sheet(wb,W.json_to_sheet(so.filter(i=>i.type===ty).map(i=>({...dd(i),...f(i)}))),nm);
- add("Transactions","txn",i=>({Type:i.kind,Description:i.text,Amount:i.amount}));
- add("Tasks","task",i=>({Task:i.text,Time:i.time||"",Tag:i.tag||"",Remind:i.remind||"",Done:i.done?"Yes":"No"}));
- add("Notes","note",i=>({Note:i.text}));
- add("Birthdays","bday",i=>({Name:i.text}));
- add("Shopping","shop",i=>({Item:i.text,Done:i.done?"Yes":"No"}));
- const hs=[];Object.keys(H).forEach(y=>H[y].forEach(h=>hs.push({"BS Year":+y,Month:h.m,Day:h.d,Name:h.n})));
- const ls=[];Object.keys(OV).forEach(y=>ls.push({Year:+y,Lengths:OV[y].join(",")}));if(ls.length)W.book_append_sheet(wb,W.json_to_sheet(ls),"Lengths");
- W.book_append_sheet(wb,W.json_to_sheet(hs),"Holidays");
- const ps=Object.values(PM).sort((a,b)=>a.date-b.date).map(r=>({"BS Date":bsStr(r.date),"AD Date":r.ad,Tithi:r.t,Festival:r.f,"Public holiday":r.h?"Yes":"No"}));if(ps.length)W.book_append_sheet(wb,W.json_to_sheet(ps),"Panchanga");dl("nepali-calendar.xlsx",new Blob([XLSX.write(wb,{type:"array",bookType:"xlsx"})]))};
-$("ix").onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!window.XLSX){alert("The Excel library did not load (internet needed). Use JSON import instead.");return}
- try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array'}),rows=nm=>wb.Sheets[nm]?XLSX.utils.sheet_to_json(wb.Sheets[nm]):[],items=[];
-  rows("Transactions").forEach(r=>{const k=parseBs(r["BS Date"]);if(k)items.push({date:k,type:"txn",kind:String(r.Type).toLowerCase()==="income"?"income":"expense",amount:+r.Amount,text:r.Description||""})});
-  rows("Tasks").forEach(r=>{const k=parseBs(r["BS Date"]);if(k&&r.Task)items.push({date:k,type:"task",text:r.Task,time:r.Time||"",tag:String(r.Tag||""),remind:+r.Remind||0,done:r.Done==="Yes"})});
-  rows("Notes").forEach(r=>{const k=parseBs(r["BS Date"]);if(k&&r.Note)items.push({date:k,type:"note",text:r.Note})});
-  rows("Birthdays").forEach(r=>{const k=parseBs(r["BS Date"]);if(k&&r.Name)items.push({date:k,type:"bday",text:r.Name})});
-  rows("Shopping").forEach(r=>{const k=parseBs(r["BS Date"]);if(k&&r.Item)items.push({date:k,type:"shop",text:r.Item,done:r.Done==="Yes"})});
-  const c=await merge(items);let hc=0,lc=0;
-  rows("Lengths").forEach(r=>{const y=+r.Year,v=String(r.Lengths||"").split(",").map(x=>parseInt(x,10));if(y>=Y0&&y<=Y1&&v.length===12&&v.every(x=>x>=28&&x<=32)){OV[y]=v;lc++}});
-  if(lc)sv("npc_len",OV);
-  rows("Holidays").forEach(r=>{const y=+r["BS Year"],m=+r.Month,d=+r.Day;if(y>=Y0&&y<=Y1&&m>0&&d>0&&r.Name){if(!H[y])H[y]=defs(y);if(!H[y].some(h=>h.m===m&&h.d===d&&h.n===String(r.Name))){H[y].push({m,d,n:String(r.Name)});hc++}}});
-  if(hc)sv("npc_hol",H);alert("Imported "+c+" items, "+lc+" year lengths and "+hc+" holidays");render()}catch(x){alert("Could not read this Excel file")}e.target.value=""};
-$("xd").onclick=()=>{if(!confirm("Delete ALL transactions, tasks, notes, birthdays, shopping items, custom holidays and synced panchanga from this browser? Export a backup first."))return;
- IT=[];H={};OV={};SL={};SYNC={};PM={};try{["npc_hol","npc_len","npc_srclen","npc_sync"].forEach(k=>localStorage.removeItem(k))}catch(e){}if(DB){tx("items").clear();tx("kv").clear();tx("panchang").clear()}render();syncStatus()};
+const dayNum=ts=>Math.round(ts/DAY);
 
-/* ===== Online sync: public holidays + tithi (panchanga) -> IndexedDB ===== */
-const okLens=v=>Array.isArray(v)&&v.length===12&&v.every(x=>Number.isInteger(x)&&x>=28&&x<=32);
-const cleanH=a=>Array.isArray(a)?a.filter(h=>h&&Number.isInteger(h.m)&&h.m>=1&&h.m<=12&&Number.isInteger(h.d)&&h.d>=1&&h.d<=32&&typeof h.n==="string"&&h.n).map(h=>({m:h.m,d:h.d,n:h.n.slice(0,200)})):null;
+/* ---------- persistent preferences ---------- */
+let np=ld("npc_np",false),dg=ld("npc_dg",false),theme=ld("npc_theme","auto"),tab="calendar";
+let OV={},H={},IT=[],DB=null,SL={},SYNC={},AUTO=ld("npc_auto",false),PM={};
+function applyTheme(){
+  const root=document.documentElement;
+  if(theme==="dark")root.setAttribute("data-theme","dark");
+  else if(theme==="light")root.setAttribute("data-theme","light");
+  else root.removeAttribute("data-theme");
+  const m=document.querySelector('meta[name="theme-color"]');
+  if(m)m.content=(theme==="dark"||(theme==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches))?"#15130f":"#1f4e8c";
+}
+applyTheme();
+function persist(k,v){
+  try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}
+  if(KVK.has(k)&&DB){try{kvPut(k,v)}catch(e){}}
+}
+const inMem={};
+function sv(k,v){inMem[k]=v;persist(k,v)}
+function kvPut(k,v){
+  if(!DB)return Promise.resolve();
+  return new Promise((ok,no)=>{
+    try{
+      const t=DB.transaction("kv","readwrite");t.objectStore("kv").put({k,v});
+      t.oncomplete=()=>ok();t.onerror=()=>no(t.error);t.onabort=()=>no(t.error||new Error("aborted"));
+    }catch(e){no(e)}
+  });
+}
+
+/* ---------- calendar core (pure) ---------- */
+function lens(y){const a=OV[y]||SL[y];if(Array.isArray(a)&&a.length===12)return a;const c=S[y-Y0];if(!c)return null;return [...c].map(ch=>+ch+28)}
+function sum(a){return a.reduce((x,y)=>x+y,0)}
+const yearStartCache=new Map();
+let yearStartRev=0;
+function yearStart(y){
+  if(y<Y0)return null;
+  let t=BASE;
+  for(let i=Y0;i<y;i++){const L=lens(i);if(!L)return null;t+=sum(L)*DAY}
+  return t;
+}
+function bs2ad(y,m,d){
+  if(!Number.isInteger(y)||!Number.isInteger(m)||!Number.isInteger(d)||y<Y0||y>Y1||m<1||m>12||d<1)return null;
+  const L=lens(y);if(!L||d>L[m-1])return null;
+  const t=yearStart(y);if(t===null)return null;
+  return t+(sum(L.slice(0,m-1))+d-1)*DAY;
+}
+function ad2bs(ts){
+  if(!Number.isFinite(ts))return null;
+  let r=Math.round((ts-BASE)/DAY);if(r<0)return null;
+  for(let y=Y0;y<=Y1;y++){
+    const L=lens(y);if(!L)return null;const n=sum(L);
+    if(r<n){for(let m=0;m<12;m++){if(r<L[m])return[y,m+1,r+1];r-=L[m]}}
+    r-=n;
+  }
+  return null;
+}
+const calcToday=()=>{const t=new Date();const b=ad2bs(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()));return b||[Y0,1,1]};
+function shiftBs(k,days){const y=Math.floor(k/10000),m=Math.floor(k/100)%100,d=k%100;const t=bs2ad(y,m,d);if(t===null)return k;const b=ad2bs(t+days*DAY);return b?dk(...b):k}
+function bdayIn(i,y){if(y<Y0||y>Y1)return null;const m=Math.floor(i.date/100)%100,d=i.date%100;const L=lens(y);if(!L)return null;return d<=L[m-1]?dk(y,m,d):dk(y,m,L[m-1])}
+/* Nepal weekend: Saturday only before 6 Apr 2026; Saturday + Sunday from 6 Apr 2026 onward */
+const SUNDAY_WEEKEND_FROM=Date.UTC(2026,3,6);
+function isWeekend(dow,ts){return dow===6||(dow===0&&ts>=SUNDAY_WEEKEND_FROM)}
+function weekdayOf(ts){return new Date(ts).getUTCDay()}
+const parseBs=s=>{const p=String(s).trim().split(/[-\/.]/);if(p.length!==3)return null;const v=p.map(x=>/^\d+$/.test(x)?Number(x):NaN);if(!v.every(Number.isInteger))return null;const[y,m,d]=v;return y>=Y0&&y<=Y1&&m>=1&&m<=12&&d>=1&&d<=lens(y)[m-1]?dk(y,m,d):null};
+function parseAdInput(v){
+  const p=String(v).trim().split(/[-\/.]/);
+  if(p.length!==3||p.some(x=>!/^\d+$/.test(x)))return null;
+  const [y,m,d]=p.map(Number);
+  if(y<1900||m<1||m>12||d<1||d>31)return null;
+  const dt=new Date(Date.UTC(y,m-1,d));
+  if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==m-1||dt.getUTCDate()!==d)return null;
+  return dt.getTime();
+}
+const adStr=k=>{const y=Math.floor(k/10000),m=Math.floor(k/100)%100,d=k%100;const t=bs2ad(y,m,d);if(t===null)return "";const dt=new Date(t);return dt.getUTCFullYear()+"-"+pad(dt.getUTCMonth()+1)+"-"+pad(dt.getUTCDate())};
+const adPretty=ts=>{const dt=new Date(ts);return dt.getUTCDate()+" "+AM[dt.getUTCMonth()]+" "+dt.getUTCFullYear()};
+const bsPretty=k=>{const y=Math.floor(k/10000),m=Math.floor(k/100)%100,d=k%100;return d+" "+MN[m-1][L()]+" "+n(y)};
+const L=()=>np?1:0;
+const n=x=>{const s=String(x);return dg?s.replace(/\d/g,c=>NP[c]):s};
+const nfN=x=>{const s=Number(x).toLocaleString("en-IN",{maximumFractionDigits:2});return dg?s.replace(/\d/g,c=>NP[c]):s};
+const rs=x=>"रू "+nfN(x);
+
+/* ---------- holiday helpers ---------- */
+function defs(y){
+  const h=[[1,1,"Nepali New Year"],[2,15,"Republic Day"],[6,3,"Constitution Day"],[10,1,"Maghe Sankranti"],[11,7,"Prajatantra Diwas"]].map(([m,d,t])=>({m,d,n:t}));
+  const b=ad2bs(Date.UTC(y-57,4,1));if(b&&b[0]===y)h.push({m:b[1],d:b[2],n:"Labour Day"});
+  return h;
+}
+const gh=y=>Array.isArray(H[y])?H[y]:defs(y);
+function syh(y){const a=[],Ls=lens(y);if(!Ls)return a;for(let m=1;m<=12;m++)for(let d=1;d<=Ls[m-1];d++){const p=PM[dk(y,m,d)];if(p&&p.h)a.push({m,d,n:p.f||"सार्वजनिक बिदा",s:1})}return a}
+const ah=y=>{const u=gh(y).map(h=>({...h})),have=new Set(u.map(h=>h.m*100+h.d));return u.concat(syh(y).filter(h=>!have.has(h.m*100+h.d)))};
+function hmap(y){const o={};ah(y).forEach(h=>{(o[h.m*100+h.d]=o[h.m*100+h.d]||[]).push(h.n)});return o}
+function cleanHList(a){return Array.isArray(a)?a.filter(h=>h&&Number.isInteger(h.m)&&h.m>=1&&h.m<=12&&Number.isInteger(h.d)&&h.d>=1&&h.d<=32&&typeof h.n==="string"&&h.n.trim()).map(h=>({m:h.m,d:h.d,n:h.n.slice(0,200)})):null}
+const IC={txn:"#2e9e5b",task:"#e0a020",note:"#3a7bd5",shop:"#9b59b6",bday:"#e75480"};
+
+/* ---------- storage (IndexedDB) + app state ---------- */
+let today=calcToday(),Y=today[0],M=today[1],SEL=[...today],BD={},LT="income",SP=false,SY=today[0];
+function reidx(){BD={};IT.forEach(i=>{(BD[i.date]=BD[i.date]||[]).push(i)})}
+function openDb(){
+  return new Promise((ok,no)=>{
+    let q;try{q=indexedDB.open("npcal",2)}catch(e){no(e);return}
+    q.onupgradeneeded=()=>{const d=q.result;
+      if(!d.objectStoreNames.contains("items"))d.createObjectStore("items",{keyPath:"id",autoIncrement:true}).createIndex("date","date");
+      if(!d.objectStoreNames.contains("kv"))d.createObjectStore("kv",{keyPath:"k"});
+      if(!d.objectStoreNames.contains("panchang"))d.createObjectStore("panchang",{keyPath:"date"}).createIndex("ym","ym");
+    };
+    q.onsuccess=()=>{q.result.onversionchange=()=>q.result.close();ok(q.result)};
+    q.onerror=()=>no(q.error);
+    q.onblocked=()=>{no(new Error("IndexedDB blocked by another tab"))};
+  });
+}
+function txStore(store,mode){return DB.transaction(store,mode||"readonly").objectStore(store)}
+function rq(r){return new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+function writeTx(store,fn){
+  return new Promise((ok,no)=>{
+    if(!DB){ok();return}
+    try{
+      const t=DB.transaction(store,"readwrite");
+      fn(t.objectStore(store),t);
+      t.oncomplete=()=>ok();t.onerror=()=>no(t.error);t.onabort=()=>no(t.error||new Error("aborted"));
+    }catch(e){no(e)}
+  });
+}
+const putIt=o=>writeTx("items",st=>st.put(o));
+const delIt=id=>writeTx("items",st=>st.delete(id));
+const putKv=(k,v)=>writeTx("kv",st=>st.put({k,v}));
+async function addItem(o){
+  if(DB){const id=await new Promise((ok,no)=>{try{const t=DB.transaction("items","readwrite");const r=t.objectStore("items").add(o);t.oncomplete=()=>ok(r.result);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)}catch(e){no(e)}});o.id=id}
+  else{o.id=Date.now()+Math.random();toast("Storage unavailable — this entry is not saved past this session.","err",5000)}
+  IT.push(o);return o;
+}
+async function init(){
+  try{
+    DB=await openDb();
+    const kv=await rq(txStore("kv").getAll());
+    kv.forEach(e=>{if(e.k==="npc_hol")H=e.v;if(e.k==="npc_len")OV=e.v;if(e.k==="npc_srclen")SL=e.v;if(e.k==="npc_sync")SYNC=e.v;if(e.k==="npc_auto")AUTO=!!e.v});
+    const hist=await rq(txStore("items").getAll());
+    IT=hist.map(normalizeItem).filter(Boolean);
+    (await rq(txStore("panchang").getAll())).forEach(r=>PM[r.date]=r);
+    const old=ld("npc_notes",{});
+    for(const k in old){const k2=parseBs(k);if(k2)await addItem({date:k2,type:"note",text:String(old[k]||"")})}
+    if(Object.keys(old).length)try{localStorage.removeItem("npc_notes")}catch(e){}
+    if(Object.keys(H).length)await putKv("npc_hol",H).catch(()=>{});
+    if(Object.keys(OV).length)await putKv("npc_len",OV).catch(()=>{});
+  }catch(e){
+    DB=null;
+    toast("IndexedDB unavailable: data will not persist after this session.","err",7000);
+  }
+}
+function normalizeItem(i){
+  if(!i||!Number.isInteger(i.date)||parseBs(bsStr(i.date))===null||!IC[i.type])return null;
+  const o={id:i.id,date:i.date,type:i.type,text:String(i.text==null?"":i.text)};
+  if(i.type==="txn"){o.kind=i.kind==="income"?"income":"expense";o.amount=+i.amount;if(!(o.amount>0))return null}
+  if(i.type==="task"){o.time=String(i.time||"");o.tag=String(i.tag||"").slice(0,20);const r=+i.remind;if(r>0)o.remind=Math.min(60,r);o.done=!!i.done}
+  if(i.type==="shop")o.done=!!i.done;
+  return o;
+}
+function dots(y,m,d){const k=dk(y,m,d),its=BD[k]||[],t=new Set(its.map(i=>i.type)),b=its.some(i=>i.type==="bday");
+  return (t.size||b)?`<span class="dots">${b?'<span class="bd">🎂</span>':""}${[...t].map(x=>`<s style="background:${IC[x]}"></s>`).join("")}</span>`:""}
+function monthSum(){let a=0,b=0;const Ls=lens(Y);if(!Ls)return;for(let d=1;d<=Ls[M-1];d++)(BD[dk(Y,M,d)]||[]).forEach(i=>{if(i.type==="txn")i.kind==="income"?a+=i.amount:b+=i.amount});$("sm").textContent=(a||b)?`Income ${rs(a)} · Expense ${rs(b)} · Balance ${rs(a-b)}`:""}
+
+/* ---------- calendar rendering ---------- */
+function render(){
+  today=calcToday();reidx();
+  if(Y<Y0)Y=Y0;if(Y>Y1)Y=Y1;if(!lens(Y))Y=today[0];
+  const Ls=lens(Y)||lens(today[0]);if(!Ls)return;
+  if(M<1)M=1;if(M>12)M=12;
+  const len=Ls[M-1],st=bs2ad(Y,M,1),w=weekdayOf(st),hm=hmap(Y);
+  $("ti").textContent=MN[M-1][L()]+" "+n(Y);
+  const e=new Date(st+(len-1)*DAY),s=new Date(st);
+  $("su").textContent=AM[s.getUTCMonth()]+" "+s.getUTCFullYear()+(s.getUTCMonth()!==e.getUTCMonth()?" – "+AM[e.getUTCMonth()]+" "+e.getUTCFullYear():"");
+  monthSum();
+  $("wh").innerHTML=WDEN.map((x,i)=>`<div class="wd${isWeekend(i,st)?" wk":""}"${np?` lang="ne"`:""}>${np?WDNE[i]:x}</div>`).join("");
+  let h="";
+  for(let i=0;i<w;i++)h+='<div class="day e" aria-hidden="true"></div>';
+  for(let d=1;d<=len;d++){
+    const dt=new Date(st+(d-1)*DAY),adDay=dt.getUTCDate(),dow=(w+d-1)%7,hn=hm[M*100+d],pm=PM[dk(Y,M,d)];
+    const wk=isWeekend(dow,st+(d-1)*DAY);
+    const cl=["day",dow===6?"sat":dow===0?"sun":"",wk?"weekend":"",hn?"hol":"",(Y===today[0]&&M===today[1]&&d===today[2])?"today":"",(SEL[0]===Y&&SEL[1]===M&&SEL[2]===d)?"sel":""].filter(Boolean).join(" ");
+    const tip=esc((pm&&pm.t?pm.t:"")+(pm&&pm.f?" · "+pm.f:"")+(hn?" · "+hn.join(", "):""));
+    h+=`<div class="${cl}" data-d="${d}" role="gridcell" tabindex="0" aria-label="${esc(bsPretty(dk(Y,M,d))+" · "+(hn?hn[0]:"")+(wk?" · weekend":""))}" title="${tip}"><b>${n(d)}</b><small>${adDay===1?AM[dt.getUTCMonth()]+" 1":adDay}</small>${pm&&pm.t?`<span class="tt">${esc(pm.t)}</span>`:""}${dots(Y,M,d)}${hn?`<i>${esc(hn[0].split(",")[0])}</i>`:wk?`<i>${np?"बिदा":"Holiday"}</i>`:""}</div>`;
+  }
+  $("gr").innerHTML=h;
+  $("ms").value=M;$("ys").value=Y;
+  info();hol();up();upn();
+}
+function info(){
+  const [y,m,d]=SEL,k=dk(y,m,d),pm=PM[k],t=bs2ad(y,m,d),hn=hmap(y)[m*100+d]||[],dow=weekdayOf(t),its=BD[k]||[];
+  const inc=its.filter(i=>i.kind==="income").reduce((a,i)=>a+(+i.amount||0),0),ex=its.filter(i=>i.kind==="expense").reduce((a,i)=>a+(+i.amount||0),0);
+  const row=i=>{const x=`<button class="x" data-del="${i.id}" aria-label="Delete entry" title="Delete">✕</button>`;
+    if(i.type==="txn")return `<li><span style="color:${i.kind==="income"?"var(--ok)":"var(--rd)"}">${i.kind==="income"?"+":"−"} ${rs(i.amount)}${i.text?" · "+esc(i.text):""}</span>${x}</li>`;
+    if(i.type==="note")return `<li><span>${esc(i.text)}</span>${x}</li>`;
+    if(i.type==="bday")return `<li><span>🎂 ${esc(i.text)} <em>every year</em></span>${x}</li>`;
+    return `<li><label style="flex:1;display:flex;gap:8px;align-items:center;min-height:var(--tap)"><input type="checkbox" data-tg="${i.id}" ${i.done?"checked":""} aria-label="Mark done"> ${i.time?n(i.time)+" ":""}${i.tag?`<span class="chip">${esc(i.tag)}</span>`:""}${esc(i.text)}${i.remind?` <em>⏰ ${i.remind}d before</em>`:""}</label>${x}</li>`;
+  };
+  const sec=(ty,tt)=>{const a=its.filter(i=>i.type===ty);return a.length?`<h3>${tt}</h3><ul>${a.map(row).join("")}</ul>`:""};
+  const wk=isWeekend(dow,t);
+  $("info").innerHTML=`<h2>${n(d)} ${MN[m-1][L()]} ${n(y)} BS</h2><div>${WDEN[dow]}${np?" · "+WDNE[dow]:""}, ${new Date(t).getUTCDate()} ${AM[new Date(t).getUTCMonth()]} ${new Date(t).getUTCFullYear()} AD</div>`+
+    (pm&&pm.t?`<div>तिथि: <b>${esc(pm.t)}</b></div>`:"")+
+    (hn.length?`<div style="color:var(--rd);font-weight:700">${hn.map(esc).join(" · ")}</div>`:"")+
+    (pm&&pm.f&&!hn.includes(pm.f)?`<div style="color:var(--mu)">${esc(pm.f)}</div>`:"")+
+    (wk?`<div style="color:var(--rd)">Weekend holiday (${dow===6?"Saturday":"Sunday"})</div>`:"")+
+    (inc||ex?`<div class="sum">Income ${rs(inc)} · Expense ${rs(ex)} · Balance ${rs(inc-ex)}</div>`:"")+
+    sec("txn","Income / Expense")+sec("task","Reminder tasks")+sec("note","Notes")+sec("bday","Birthdays & Anniversaries")+sec("shop","Shopping list")+
+    `<div class="row" style="margin-top:12px"><select id="ty" aria-label="Entry type"><option value="income">Income</option><option value="expense">Expense</option><option value="task">Reminder task / event</option><option value="note">Note</option><option value="bday">Birthday / Anniversary</option><option value="shop">Shopping item</option></select><input id="at" type="number" step="any" min="0" placeholder="Amount" aria-label="Amount"><input id="tm" type="time" aria-label="Time"></div><div class="row"><select id="tg" hidden aria-label="Tag"><option value="">Tag…</option><option>Conference</option><option>Workshop</option><option>Meeting</option><option>Event</option><option>Personal</option></select><select id="rm" hidden aria-label="Reminder"><option value="">Remind: day of</option><option value="1">1 day before</option><option value="3">3 days before</option><option value="7">1 week before</option><option value="14">2 weeks before</option></select></div><div class="row"><input id="tx" class="grow" placeholder="Description" aria-label="Description"><button id="ad" class="p">Add</button></div>`;
+  $("ty").value=LT;tyUi();
+}
+function tyUi(){const v=$("ty").value;$("at").style.display=(v==="income"||v==="expense")?"":"none";$("tm").style.display=v==="task"?"":"none";$("tg").hidden=$("rm").hidden=v!=="task"}
+$("info").onchange=e=>{
+  const t=e.target;
+  if(t.id==="ty"){LT=t.value;tyUi()}
+  else if(t.dataset.tg){const it=IT.find(i=>String(i.id)===t.dataset.tg);if(it){it.done=t.checked;putIt(it).catch(()=>{});render()}}
+};
+$("info").onclick=async e=>{
+  const t=e.target;
+  if(t.dataset.del){
+    const id=+t.dataset.del;IT=IT.filter(i=>i.id!==id);
+    try{await delIt(id)}catch(x){}
+    render();return;
+  }
+  if(t.id!=="ad")return;
+  const ty=$("ty").value,v=$("tx").value.trim(),a=parseFloat($("at").value),k=dk(...SEL);let o;
+  if(ty==="income"||ty==="expense"){if(!(a>0)){toast("Enter an amount","err");return}o={date:k,type:"txn",kind:ty,amount:a,text:v}}
+  else{
+    if(!v){toast("Enter a description","err");return}
+    o={date:k,type:ty,text:v};
+    if(ty==="task"){o.time=$("tm").value;o.done=false;o.tag=$("tg").value||"";const r=+$("rm").value;if(r>0)o.remind=r}
+    if((ty==="task"&&o.time)||ty==="bday"||o.remind)if(window.Notification&&Notification.permission==="default")Notification.requestPermission().catch(()=>{});
+    if(ty==="shop")o.done=false;
+  }
+  await addItem(o);render();
+};
+$("gr").onclick=e=>{const c=e.target.closest(".day");if(c&&c.dataset.d){SEL=[Y,M,+c.dataset.d];render();syncDatePickerBoxes()}};
+$("gr").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){const c=e.target.closest(".day");if(c&&c.dataset.d){e.preventDefault();SEL=[Y,M,+c.dataset.d];render()}}};
+function go(d){M+=d;if(M<1){M=12;Y--}if(M>12){M=1;Y++}if(Y<Y0){Y=Y0;M=1}if(Y>Y1){Y=Y1;M=12}render();syncDatePickerBoxes()}
+$("pv").onclick=()=>go(-1);$("nx").onclick=()=>go(1);
+$("td").onclick=()=>{today=calcToday();Y=today[0];M=today[1];SEL=[...today];render()};
+$("pickBtn").onclick=()=>{$("bsPick").hidden=!$("bsPick").hidden};
+$("ms").onchange=e=>{M=+e.target.value;render();syncDatePickerBoxes()};
+$("ys").onchange=e=>{Y=+e.target.value;render();syncDatePickerBoxes()};
+
+/* ---------- reusable BS/AD picker helpers ---------- */
+function fillBsSelects(selY,selM,selD,y,m,d,todayFirst){
+  const sy=$(selY),sm=$(selM),sd=$(selD);if(!sy||!sm||!sd)return;
+  if(sy.options.length!==(Y1-Y0+1)){
+    let o="";if(todayFirst)o+=`<option value="${today[0]}">${n(today[0])}</option>`;
+    for(let yy=Y0;yy<=Y1;yy++)o+=`<option value="${yy}">${n(yy)}</option>`;sy.innerHTML=o;
+  }
+  let mopts="";for(let i=0;i<12;i++)mopts+=`<option value="${i+1}">${MN[i][L()]}</option>`;sm.innerHTML=mopts;
+  sy.value=y;sm.value=m;
+  fillDaySelect(selD,y,m,d);
+}
+function fillDaySelect(selD,y,m,d){
+  const sd=$(selD);if(!sd)return;const max=lens(y)[m-1];let o="";for(let i=1;i<=max;i++)o+=`<option value="${i}">${n(i)}</option>`;sd.innerHTML=o;sd.value=Math.min(Math.max(d||1,1),max);
+}
+function syncDatePickerBoxes(){
+  const sy=$("pkY"),sm=$("pkM"),sd=$("pkD");if(!sy)return;
+  fillBsSelects("pkY","pkM","pkD",Y,M,Math.min(SEL[2],lens(Y)[M-1]),true);
+  $("pkAD").value=adStr(dk(Y,M,SEL[2]));
+  $("pkADHint").textContent="Selected: "+bsPretty(dk(Y,M,Math.min(SEL[2],lens(Y)[M-1])));
+}
+function pkSyncFromBs(){const y=+$("pkY").value,m=+$("pkM").value,d=+$("pkD").value,ts=bs2ad(y,m,d);if(ts!==null){$("pkAD").value=new Date(ts).toISOString().slice(0,10);$("pkADHint").textContent="BS: "+bsPretty(dk(y,m,d))}}
+$("pkY").onchange=$("pkM").onchange=()=>{fillDaySelect("pkD",+$("pkY").value,+$("pkM").value,1);pkSyncFromBs()};
+$("pkD").onchange=pkSyncFromBs;
+$("pkGo").onclick=()=>{const y=+$("pkY").value,m=+$("pkM").value,d=+$("pkD").value;Y=y;M=m;SEL=[y,m,d];$("bsPick").hidden=true;render()};
+$("pkToday").onclick=()=>{$("pkY").value=today[0];$("pkM").value=today[1];fillDaySelect("pkD",today[0],today[1],today[2]);$("pkAD").value=adStr(dk(...today));$("pkADHint").textContent="Today: "+bsPretty(dk(...today))};
+$("pkAD").onchange=()=>{const ts=parseAdInput($("pkAD").value);const b=ts===null?null:ad2bs(ts);if(!b){$("pkADHint").textContent="Date outside supported range (BS 2000–2199).";return}$("pkY").value=b[0];$("pkM").value=b[1];fillDaySelect("pkD",b[0],b[1],b[2]);$("pkADHint").textContent="BS: "+bsPretty(dk(...b))};
+
+/* ---------- tabs ---------- */
+function setTab(v){
+  tab=v;
+  document.querySelectorAll(".view").forEach(x=>x.hidden=(x.id!=="v-"+v));
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.view===v));
+  if(v==="converter")initConverter();
+  if(v==="calendar")syncDatePickerBoxes();
+  if(v==="planner")renderPlanner();
+  if(v==="sync")syncStatus();
+  if(v==="settings"){if(!lens(SY))SY=Y;fillSet()}
+  if(v==="backup")renderDataSummary();
+  window.scrollTo({top:0,behavior:"instant"});
+}
+$("tabs").onclick=e=>{const b=e.target.closest(".tab");if(b)setTab(b.dataset.view)};
+$("gearBtn").onclick=()=>setTab("settings");
+$("goConv").onclick=()=>setTab("converter");
+$("goAge").onclick=()=>{setTab("converter");setTimeout(()=>{const ao=$("ageOut");if(ao&&ao.scrollIntoView)ao.scrollIntoView({behavior:"smooth",block:"center"})},50)};
+
+/* ---------- converter ---------- */
+let convMode="bs";
+function setConvMode(m){convMode=m;$("cBS").classList.toggle("on",m==="bs");$("cAD").classList.toggle("on",m==="ad");$("convBS").hidden=m!=="bs";$("convAD").hidden=m!=="ad";$("convOut").innerHTML='<div class="main">Choose a date to convert</div>';window._lastConv=null}
+$("cBS").onclick=()=>setConvMode("bs");$("cAD").onclick=()=>setConvMode("ad");
+let convInit=false;
+function initConverter(){
+  if(convInit)return;convInit=true;
+  fillBsSelects("cvBY","cvBM","cvBD",today[0],today[1],today[2]);
+  fillBsSelects("dobBY","dobBM","dobBD",today[0],today[1],today[2]);
+  fillBsSelects("asBY","asBM","asBD",today[0],today[1],today[2]);
+  fillBsSelects("wdBY","wdBM","wdBD",today[0],today[1],today[2]);
+  $("cvAD").value=adStr(dk(...today));$("dobAD").value="1990-01-01";$("asAD").value=adStr(dk(...today));
+  $("cvBY").onchange=()=>{fillDaySelect("cvBD",+$("cvBY").value,+$("cvBM").value,1);updateAdFromBs(+$("cvBY").value,+$("cvBM").value,+$("cvBD").value)};
+  $("cvBM").onchange=()=>{fillDaySelect("cvBD",+$("cvBY").value,+$("cvBM").value,1);updateAdFromBs(+$("cvBY").value,+$("cvBM").value,+$("cvBD").value)};
+  $("cvBD").onchange=()=>{updateAdFromBs(+$("cvBY").value,+$("cvBM").value,+$("cvBD").value);$("cvBGo").click()};
+  $("dobBY").onchange=()=>fillDaySelect("dobBD",+$("dobBY").value,+$("dobBM").value,1);
+  $("dobBM").onchange=()=>fillDaySelect("dobBD",+$("dobBY").value,+$("dobBM").value,1);
+  $("dobBD").onchange=()=>{const ts=bs2ad(+$("dobBY").value,+$("dobBM").value,+$("dobBD").value);if(ts!==null)$("dobAD").value=new Date(ts).toISOString().slice(0,10)};
+  $("asBY").onchange=()=>fillDaySelect("asBD",+$("asBY").value,+$("asBM").value,1);
+  $("asBM").onchange=()=>fillDaySelect("asBD",+$("asBY").value,+$("asBM").value,1);
+  $("asBD").onchange=()=>{const ts=bs2ad(+$("asBY").value,+$("asBM").value,+$("asBD").value);if(ts!==null)$("asAD").value=new Date(ts).toISOString().slice(0,10)};
+  $("wdBY").onchange=()=>fillDaySelect("wdBD",+$("wdBY").value,+$("wdBM").value,1);
+  $("wdBM").onchange=()=>fillDaySelect("wdBD",+$("wdBY").value,+$("wdBM").value,1);
+  $("cvBT").onclick=()=>{setBsSelects("cvBY","cvBM","cvBD",...today)};
+  $("cvAT").onclick=()=>{$("cvAD").value=adStr(dk(...today))};
+  $("cvBGo").onclick=()=>{
+    const y=+$("cvBY").value,m=+$("cvBM").value,d=+$("cvBD").value,ts=bs2ad(y,m,d);if(ts===null){$("convOut").innerHTML='<div class="main err">Invalid BS date</div>';return}
+    const b=ad2bs(ts);$("convOut").innerHTML=`<div class="main">${n(d)} ${MN[m-1][L()]} ${n(y)} BS</div> <div class="sub2">= ${adPretty(ts)} AD · ${WDEN[weekdayOf(ts)]}${np?" · "+WDNE[weekdayOf(ts)]:""}</div>`;
+    window._lastConv={bs:[y,m,d],ts};
+    updateAdFromBs(y,m,d);
+  };
+  $("cvAGo").onclick=()=>{
+    const ts=parseAdInput($("cvAD").value);const b=ts===null?null:ad2bs(ts);if(!b){$("convOut").innerHTML='<div class="main err">Date outside supported range</div>';return}
+    $("convOut").innerHTML=`<div class="main">${adPretty(ts)} AD</div> <div class="sub2">= ${n(b[2])} ${MN[b[1]-1][L()]} ${n(b[0])} BS · ${WDEN[weekdayOf(ts)]}</div>`;
+    window._lastConv={bs:b,ts};
+    setBsSelects("cvBY","cvBM","cvBD",...b);
+  };
+  $("cvAD").onchange=()=>{const ts=parseAdInput($("cvAD").value);const b=ts===null?null:ad2bs(ts);if(b)setBsSelects("cvBY","cvBM","cvBD",...b)};
+  $("convToCal").onclick=()=>{if(!window._lastConv){toast("Convert a date first");return}Y=window._lastConv.bs[0];M=window._lastConv.bs[1];SEL=[...window._lastConv.bs];setTab("calendar");render()};
+  $("convToAge").onclick=()=>{if(!window._lastConv){toast("Convert a date first");return}setBsSelects("asBY","asBM","asBD",...window._lastConv.bs);setTab("converter");const ao=document.getElementById("ageOut");if(ao&&ao.scrollIntoView)ao.scrollIntoView({behavior:"smooth",block:"center"})};
+  updateAdFromBs(today[0],today[1],today[2]);
+  ["dobBY","dobBM","dobBD","asBY","asBM","asBD","dobAD","asAD"].forEach(id=>{const el=$(id);if(el)el.addEventListener("change",()=>{if($("ageOut").querySelector(".main")&&$("asBY").value)$("ageCalc").click()})});
+}
+function setBsSelects(sy,sm,sd,y,m,d){$(sy).value=y;$(sm).value=m;fillDaySelect(sd,y,m,d)}
+function updateAdFromBs(y,m,d){const ts=bs2ad(y,m,d);if(ts!==null)$("cvAD").value=new Date(ts).toISOString().slice(0,10)}
+/* age calculator */
+let dobMode="bs",asMode="bs";
+function setDobMode(m){dobMode=m;$("dobBSb").classList.toggle("on",m==="bs");$("dobADb").classList.toggle("on",m==="ad");$("dobBSBox").hidden=m!=="bs";$("dobADBox").hidden=m!=="ad"}
+function setAsMode(m){asMode=m;$("asBSb").classList.toggle("on",m==="bs");$("asADb").classList.toggle("on",m==="ad");$("asBSBox").hidden=m!=="bs";$("asADBox").hidden=m!=="ad"}
+$("dobBSb").onclick=()=>setDobMode("bs");$("dobADb").onclick=()=>setDobMode("ad");
+$("asBSb").onclick=()=>setAsMode("bs");$("asADb").onclick=()=>setAsMode("ad");
+$("ageToday").onclick=()=>{setAsMode("bs");setBsSelects("asBY","asBM","asBD",...today);$("asAD").value=adStr(dk(...today));if(dobMode==="bs"){const by=Math.max(Y0,Math.min(Y1,today[0]-25));setBsSelects("dobBY","dobBM","dobBD",by,1,1)}else{const d=new Date(todayDateUTC());d.setUTCFullYear(d.getUTCFullYear()-25);$("dobAD").value=d.toISOString().slice(0,10)}};
+function todayDateUTC(){const t=new Date();return new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))}
+function computeAge(tsDob,tsAs){
+  if(!Number.isFinite(tsDob)||!Number.isFinite(tsAs))return null;
+  if(tsDob>tsAs)return {future:true};
+  const a=new Date(tsDob),b=new Date(tsAs);
+  let years=b.getUTCFullYear()-a.getUTCFullYear();
+  let months=b.getUTCMonth()-a.getUTCMonth();
+  let days=b.getUTCDate()-a.getUTCDate();
+  if(days<0){months--;days+=new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth(),0)).getUTCDate()}
+  if(months<0){years--;months+=12}
+  const totalDays=Math.floor((tsAs-tsDob)/DAY);
+  return {years,months,days,totalDays,totalWeeks:Math.floor(totalDays/7),remDays:totalDays%7};
+}
+function ageOutput(r,dobTs,asTs,labelDob){
+  if(!r){$("ageOut").innerHTML='<div class="main err">Invalid date</div>';return}
+  if(r.future){$("ageOut").innerHTML='<div class="main err">Birth date is after the as-of date</div>';return}
+  $("ageOut").innerHTML=`<div class="main">${n(r.years)} ${np?"वर्ष":"years"}, ${n(r.months)} ${np?"महिना":"months"}, ${n(r.days)} ${np?"दिन":"days"}</div> <div class="sub2">${n(r.totalDays)} total days · ${n(r.totalWeeks)} weeks ${n(r.remDays)} days</div> <div class="sub2">${labelDob||""}${labelDob?" · ":""}As of ${asPretty}</div>`;
+}
+let asPretty="";
+$("ageCalc").onclick=()=>{
+  let dobTs,asTs;
+  if(dobMode==="bs")dobTs=bs2ad(+$("dobBY").value,+$("dobBM").value,+$("dobBD").value);
+  else dobTs=parseAdInput($("dobAD").value);
+  if(asMode==="bs")asTs=bs2ad(+$("asBY").value,+$("asBM").value,+$("asBD").value);
+  else asTs=parseAdInput($("asAD").value);
+  if(dobTs===null||asTs===null){$("ageOut").innerHTML='<div class="main err">Please choose valid birth and as-of dates</div>';return}
+  const db=ad2bs(dobTs),ab=ad2bs(asTs);
+  const dobLabel=db?`Born ${bsPretty(dk(...db))} (${adPretty(dobTs)} AD)`:`Born ${adPretty(dobTs)} AD`;
+  asPretty=ab?`${bsPretty(dk(...ab))} (${adPretty(asTs)} AD)`:`${adPretty(asTs)} AD`;
+  ageOutput(computeAge(dobTs,asTs),dobTs,asTs,dobLabel);
+};
+/* weekday lookup */
+$("wdGo").onclick=()=>{
+  const ts=bs2ad(+$("wdBY").value,+$("wdBM").value,+$("wdBD").value);if(ts===null){$("wdOut").innerHTML='<div class="main err">Invalid date</div>';return}
+  const dow=weekdayOf(ts);
+  $("wdOut").innerHTML=`<div class="main">${WDEN[dow]}${np?" · "+WDNE[dow]:""}</div> <div class="sub2">${bsPretty(dk(+$("wdBY").value,+$("wdBM").value,+$("wdBD").value))} BS · ${adPretty(ts)} AD${isWeekend(dow,ts)?" · Weekend":""}</div>`;
+};
+
+/* ---------- planner tab ---------- */
+function renderPlanner(){
+  fillBsSelects("jdY","jdM","jdD",Y,M,Math.min(SEL[2],lens(Y)[M-1]));
+  const k=dk(...SEL),its=BD[k]||[];
+  $("planOut").innerHTML=`<div class="main">${bsPretty(k)}</div> <div class="sub2">${adPretty(bs2ad(...SEL))} AD · ${its.length} saved entries</div>`;
+  const all=[...IT].sort((a,b)=>a.date-b.date||(a.time||"").localeCompare(b.time||""));
+  $("allItems").innerHTML=all.length?all.slice(0,200).map(i=>`<li data-go="${i.date}" style="cursor:pointer"><span>${i.type==="txn"?(i.kind==="income"?"+":"−")+" "+rs(i.amount)+(i.text?" · "+esc(i.text):""):esc(i.text)}</span><em>${n(bsStr(i.date))} · ${i.type}</em></li>`).join(""):"<li><span>No entries yet</span></li>";
+}
+$("plannerGo").onclick=()=>{setTab("calendar");window.scrollTo({top:document.getElementById("info").offsetTop-10,behavior:"smooth"})};
+$("plannerToday").onclick=()=>{today=calcToday();Y=today[0];M=today[1];SEL=[...today];renderPlanner();setTab("calendar")};
+$("allItems").onclick=e=>{const li=e.target.closest("li");if(li&&li.dataset.go){const k=+li.dataset.go;Y=Math.floor(k/10000);M=Math.floor(k/100)%100;SEL=[Y,M,k%100];setTab("calendar");render()}};
+$("q").oninput=()=>{const v=$("q").value.trim().toLowerCase();if(v.length<2){$("qs").hidden=true;return}
+  const r=IT.filter(i=>String(i.text||"").toLowerCase().includes(v)||(i.type==="txn"&&String(i.amount).includes(v))).slice(0,30);
+  $("ql").innerHTML=r.length?r.map(i=>`<li data-go="${i.date}" style="cursor:pointer"><span>${i.type==="txn"?(i.kind==="income"?"+":"−")+" "+rs(i.amount)+(i.text?" · "+esc(i.text):""):esc(i.text)}</span><em>${n(bsStr(i.date))} · ${i.type}</em></li>`).join(""):"<li><span>No matches</span></li>";
+  $("qs").hidden=false};
+$("ql").onclick=e=>{const li=e.target.closest("li");if(li&&li.dataset.go){const k=+li.dataset.go;Y=Math.floor(k/10000);M=Math.floor(k/100)%100;SEL=[Y,M,k%100];$("q").value="";$("qs").hidden=true;setTab("calendar");render()}};
+$("jdY").onchange=$("jdM").onchange=()=>fillDaySelect("jdD",+$("jdY").value,+$("jdM").value,1);
+$("ja").onclick=()=>{const y=+$("jdY").value,m=+$("jdM").value,d=+$("jdD").value;const k=dk(y,m,d);if(parseBs(bsStr(k))!==null){Y=y;M=m;SEL=[y,m,d];setTab("calendar");render()}else toast("Enter a valid BS date","err")};
+
+/* ---------- holidays ---------- */
+function hol(){
+  $("hh").textContent="Holidays in BS "+n(Y);
+  const a=ah(Y).filter(h=>h.m>=1&&h.m<=12).sort((p,q)=>p.m*100+p.d-q.m*100-q.d);
+  const Ls=lens(Y);
+  $("hl").innerHTML=a.length?a.map((h,idx)=>{const dd=Math.min(h.d,Ls[h.m-1]);const t=new Date(bs2ad(Y,h.m,dd));
+    return `<li><span>${n(dd)} ${MN[h.m-1][L()]} · ${esc(h.n)}${h.s?" 🔄":""}</span><em>${t.getUTCDate()} ${AM[t.getUTCMonth()]}</em>${h.s?"":`<button class="x" data-i="${idx}" aria-label="Delete holiday" title="Delete">✕</button>`}</li>`}).join(""):"<li><span>No holidays yet</span></li>";
+}
+$("hl").onclick=async e=>{
+  const i=e.target.dataset.i;if(i===undefined)return;
+  const cur=gh(Y).map(h=>({...h}));cur.splice(+i,1);H[Y]=cur;await putKv("npc_hol",H).catch(()=>{});render();
+};
+$("hadd").onclick=async()=>{
+  const nm=$("hn").value.trim();if(!nm){toast("Enter a holiday name","err");return}
+  let y=Y,m=+$("hm").value,d=+$("hd").value;
+  if($("ha").value){const ts=parseAdInput($("ha").value);const b=ts===null?null:ad2bs(ts);if(!b){toast("Date outside supported range","err");return}[y,m,d]=b}
+  else if(!d||d<1||d>lens(Y)[m-1]){toast("Enter a valid day (1–"+lens(Y)[m-1]+")","err");return}
+  const cur=gh(y).map(h=>({...h}));cur.push({m,d,n:nm});H[y]=cur;
+  await putKv("npc_hol",H).catch(()=>{});
+  $("hn").value=$("hd").value=$("ha").value="";
+  render();toast("Holiday added");
+};
+$("hrs").onclick=async()=>{delete H[Y];await putKv("npc_hol",H).catch(()=>{});render()};
+
+/* ---------- upcoming agenda ---------- */
+const UP_IC={hol:"#c4262e",bday:"#e75480",task:"#e0a020",rem:"#3a7bd5"},UP_LB={hol:"Holiday",bday:"🎂 Birthday",task:"Task",rem:"⏰ Reminder"};
+function upn(){
+  const tk=dk(...today),ek=shiftBs(tk,45),o=[],ey=Math.min(today[0]+1,Y1);
+  for(let y=today[0];y<=ey;y++)allHolSafe(y).forEach(h=>{const Ls=lens(y);if(!Ls)return;const k=dk(y,h.m,Math.min(h.d,Ls[h.m-1]));if(k>=tk&&k<=ek)o.push({k,t:"hol",x:h.n})});
+  IT.forEach(i=>{
+    if(i.type==="bday"){for(let y=today[0];y<=Math.min(today[0]+1,Y1);y++){const k=bdayIn(i,y);if(k&&k>=tk&&k<=ek){o.push({k,t:"bday",x:i.text});break}}}
+    else if(i.type==="task"&&!i.done){
+      if(i.date>=tk&&i.date<=ek)o.push({k:i.date,t:"task",x:i.text,tag:i.tag});
+      if(i.remind){const rk=shiftBs(i.date,-i.remind);if(rk>=tk&&rk<=ek&&rk<i.date)o.push({k:rk,t:"rem",x:i.text})}
+    }
+  });
+  o.sort((a,b)=>a.k-b.k||a.t.localeCompare(b.t));
+  $("upn").innerHTML=o.length?o.slice(0,30).map(e=>`<li data-go="${e.k}" style="cursor:pointer"><span><span class="chip" style="background:${UP_IC[e.t]}22;color:${UP_IC[e.t]}">${UP_LB[e.t]}${e.tag?" · "+esc(e.tag):""}</span>${n(bsStr(e.k))} · ${esc(e.x)}</span></li>`).join(""):'<li><span>Nothing in the next 45 days</span></li>';
+}
+function allHolSafe(y){return typeof allHol==="function"?allHol(y):ah(y)}
+$("upn").onclick=e=>{const li=e.target.closest("li");if(li&&li.dataset.go){const k=+li.dataset.go;Y=Math.floor(k/10000);M=Math.floor(k/100)%100;SEL=[Y,M,k%100];setTab("calendar");render()}};
+
+/* ---------- reminders ---------- */
+function up(){
+  const tk=dk(...today),a=IT.filter(i=>i.type==="task"&&!i.done).sort((p,q)=>p.date-q.date||(p.time||"").localeCompare(q.time||"")).slice(0,12);
+  $("upl").innerHTML=a.length?a.map(i=>`<li data-go="${i.date}" style="cursor:pointer"><span style="${i.date<tk?"color:var(--rd)":""}">${n(bsStr(i.date))} ${i.time?n(i.time):""} · ${esc(i.text)}</span></li>`).join(""):"<li><span>No pending tasks</span></li>";
+}
+$("upl").onclick=e=>{const li=e.target.closest("li");if(li&&li.dataset.go){const k=+li.dataset.go;Y=Math.floor(k/10000);M=Math.floor(k/100)%100;SEL=[Y,M,k%100];setTab("calendar");render()}};
+const NF=new Set();
+function tick(){
+  const check=()=>{
+    const now=calcToday();if(now[0]!==today[0]||now[1]!==today[1]||now[2]!==today[2]){today=now;if(tab==="calendar")render();if(tab==="sync")syncStatus()}
+    if(!window.Notification||Notification.permission!=="granted")return;
+    const t=new Date(),b=ad2bs(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()));if(!b)return;
+    const k=dk(...b),hm=pad(t.getHours())+":"+pad(t.getMinutes());
+    IT.forEach(i=>{
+      if(i.type==="task"&&!i.done){
+        const rd=shiftBs(i.date,-(i.remind||0));
+        if(rd===k){
+          const key=i.id+"@"+rd+(i.time?"@"+i.time:"@d");
+          if(i.time?i.time===hm&&!NF.has(key):!NF.has(key)){NF.add(key);new Notification(i.remind?"⏰ Reminder":"Reminder",{body:i.remind?i.text+" — event "+bsStr(i.date)+" ("+i.remind+"d before)":i.text})}
+        }
+      }
+      if(i.type==="bday"){const occ=bdayIn(i,b[0]);if(occ===k&&!NF.has(i.id+"@"+occ)){NF.add(i.id+"@"+occ);new Notification("🎂 Birthday / Anniversary",{body:i.text})}}
+    });
+  };
+  check();setInterval(check,20000);
+}
+
+/* ---------- import/export ---------- */
+let DLC=null;
+try{if(window.claude&&typeof window.claude.use==="function")window.claude.use("downloads").then(x=>{DLC=x}).catch(()=>{})}catch(e){}
+async function dl(name,blob){
+  if(DLC){try{await DLC.save({filename:name,data:blob});return}catch(e){if(!e||e.code!=="declined")toast("Could not save the file","err");return}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+const sig=i=>[i.date,i.type,i.kind||"",i.amount||"",i.text,i.time||"",i.tag||"",i.remind||"",i.done?1:0].join("|");
+async function merge(items){
+  const have=new Set(IT.map(sig));let c=0;
+  for(const x of items){
+    const o=normalizeItem(x);if(!o){continue}
+    if(have.has(sig(o)))continue;
+    delete o.id;await addItem(o);have.add(sig(o));c++;
+  }
+  return c;
+}
+$("xj").onclick=()=>dl("nepali-calendar-backup.json",new Blob([JSON.stringify({app:"npcal",version:3,exportedAt:new Date().toISOString(),range:{bs:[Y0,Y1]},items:IT,holidays:H,lengths:OV,srcLengths:SL,panchang:Object.values(PM)},null,1)],{type:"application/json"}));
+$("ij").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;let pc=0;
+  try{
+    const j=JSON.parse(await f.text()),c=await merge(Array.isArray(j.items)?j.items:[]);
+    if(j.holidays&&typeof j.holidays==="object"){for(const y in j.holidays){const yy=+y,a=cleanHList(j.holidays[y]);if(a&&yy>=Y0&&yy<=Y1){if(!Array.isArray(H[yy]))H[yy]=defs(yy);for(const h of a){if(h.d<=lens(yy)[h.m-1])H[yy].push(h)}}}await putKv("npc_hol",H).catch(()=>{})}
+    if(j.lengths&&typeof j.lengths==="object"){for(const y in j.lengths){const yy=+y,v=j.lengths[y];if(yy>=Y0&&yy<=Y1&&okLens(v))OV[yy]=v}await putKv("npc_len",OV).catch(()=>{})}
+    if(j.srcLengths&&typeof j.srcLengths==="object"){for(const y in j.srcLengths){const yy=+y,v=j.srcLengths[y];if(yy>=Y0&&yy<=Y1&&okLens(v))SL[yy]=v}await putKv("npc_srclen",SL).catch(()=>{})}
+    if(Array.isArray(j.panchang)){const rows=j.panchang.filter(r=>r&&Number.isInteger(r.date)&&parseBs(bsStr(r.date))!==null).map(r=>({date:r.date,y:Math.floor(r.date/10000),m:Math.floor(r.date/100)%100,d:r.date%100,ym:Math.floor(r.date/100),ad:String(r.ad||""),wd:+r.wd||0,t:String(r.t||""),f:String(r.f||""),h:r.h?1:0}));await savePanchang(rows);pc=rows.length}
+    toast("Imported "+c+" new items"+(pc?" and "+pc+" panchanga days":""));render();syncStatus();renderDataSummary();
+  }catch(x){toast("Invalid JSON file","err")}
+  e.target.value="";
+};
+$("xx").onclick=()=>{
+  if(!window.XLSX){toast("Excel library not loaded (xlsx.full.min.js missing). Use JSON export instead.","err",5000);return}
+  const W=XLSX.utils,wb=W.book_new(),so=[...IT].sort((a,b)=>a.date-b.date),dd=i=>({"BS Date":bsStr(i.date),"AD Date":adStr(i.date)});
+  const add=(nm,ty,f)=>W.book_append_sheet(wb,W.json_to_sheet(so.filter(i=>i.type===ty).map(i=>({...dd(i),...f(i)}))),nm);
+  add("Transactions","txn",i=>({Type:i.kind,Description:i.text,Amount:i.amount}));
+  add("Tasks","task",i=>({Task:i.text,Time:i.time||"",Tag:i.tag||"",Remind:i.remind||"",Done:i.done?"Yes":"No"}));
+  add("Notes","note",i=>({Note:i.text}));
+  add("Birthdays","bday",i=>({Name:i.text}));
+  add("Shopping","shop",i=>({Item:i.text,Done:i.done?"Yes":"No"}));
+  const hs=[];Object.keys(H).forEach(y=>(H[y]||[]).forEach(h=>hs.push({"BS Year":+y,Month:h.m,Day:h.d,Name:h.n})));
+  const ls=[];Object.keys(OV).forEach(y=>ls.push({Year:+y,Lengths:OV[y].join(",")}));if(ls.length)W.book_append_sheet(wb,W.json_to_sheet(ls),"Lengths");
+  W.book_append_sheet(wb,W.json_to_sheet(hs),"Holidays");
+  const ps=Object.values(PM).sort((a,b)=>a.date-b.date).map(r=>({"BS Date":bsStr(r.date),"AD Date":r.ad,Tithi:r.t,Festival:r.f,"Public holiday":r.h?"Yes":"No"}));if(ps.length)W.book_append_sheet(wb,W.json_to_sheet(ps),"Panchanga");
+  dl("nepali-calendar.xlsx",new Blob([XLSX.write(wb,{type:"array",bookType:"xlsx"})]));
+};
+$("ix").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(!window.XLSX){toast("Excel library not loaded (xlsx.full.min.js missing). Use JSON import instead.","err",5000);e.target.value="";return}
+  try{
+    const wb=XLSX.read(await f.arrayBuffer(),{type:"array"}),rows=nm=>wb.Sheets[nm]?XLSX.utils.sheet_to_json(wb.Sheets[nm]):[],items=[];
+    rows("Transactions").forEach(r=>{const k=parseBs(r["BS Date"]);if(k)items.push({date:k,type:"txn",kind:String(r.Type).toLowerCase()==="income"?"income":"expense",amount:+r.Amount,text:String(r.Description||"")})});
+    rows("Tasks").forEach(r=>{const k=parseBs(r["BS Date"]);if(k&&r.Task)items.push({date:k,type:"task",text:String(r.Task),time:String(r.Time||""),tag:String(r.Tag||""),remind:+r.Remind||0,done:r.Done==="Yes"})});
+    rows("Notes").forEach(r=>{const k=parseBs(r["BS Date"]);if(k&&r.Note)items.push({date:k,type:"note",text:String(r.Note)})});
+    rows("Birthdays").forEach(r=>{const k=parseBs(r["BS Date"]);if(k&&r.Name)items.push({date:k,type:"bday",text:String(r.Name)})});
+    rows("Shopping").forEach(r=>{const k=parseBs(r["BS Date"]);if(k&&r.Item)items.push({date:k,type:"shop",text:String(r.Item),done:r.Done==="Yes"})});
+    const c=await merge(items);let hc=0,lc=0;
+    rows("Lengths").forEach(r=>{const y=+r.Year,v=String(r.Lengths||"").split(",").map(x=>parseInt(x,10));if(y>=Y0&&y<=Y1&&okLens(v)){OV[y]=v;lc++}});
+    if(lc)await putKv("npc_len",OV).catch(()=>{});
+    rows("Holidays").forEach(r=>{const y=+r["BS Year"],m=+r.Month,d=+r.Day;if(y>=Y0&&y<=Y1&&m>=1&&m<=12&&d>=1&&d<=lens(y)[m-1]&&r.Name){if(!Array.isArray(H[y]))H[y]=defs(y);if(!H[y].some(h=>h.m===m&&h.d===d&&h.n===String(r.Name))){H[y].push({m,d,n:String(r.Name).slice(0,200)});hc++}}});
+    if(hc)await putKv("npc_hol",H).catch(()=>{});
+    toast("Imported "+c+" items, "+lc+" year lengths and "+hc+" holidays");render();renderDataSummary();
+  }catch(x){toast("Could not read this Excel file","err")}
+  e.target.value="";
+};
+$("xd").onclick=async()=>{
+  if(!confirm("Delete ALL transactions, tasks, notes, birthdays, shopping items, custom holidays and synced panchanga from this browser? Export a backup first."))return;
+  IT=[];H={};OV={};SL={};SYNC={};PM={};AUTO=false;try{["npc_hol","npc_len","npc_srclen","npc_sync","npc_auto"].forEach(k=>localStorage.removeItem(k))}catch(e){}
+  if(DB){try{await Promise.all([writeTx("items",st=>st.clear()),writeTx("kv",st=>st.clear()),writeTx("panchang",st=>st.clear())])}catch(e){}}
+  render();syncStatus();renderDataSummary();toast("All data deleted");
+};
+function renderDataSummary(){
+  const el=$("dataSummary");if(!el)return;
+  const by={};IT.forEach(i=>by[i.type]=(by[i.type]||0)+1);
+  el.innerHTML=`Items: <b>${n(IT.length)}</b> (${Object.keys(IC).map(t=>`${t}: ${n(by[t]||0)}`).join(" · ")})<br>Custom holiday years: <b>${n(Object.keys(H).length)}</b> · Custom month-length years: <b>${n(Object.keys(OV).length)}</b><br>Synced panchanga days: <b>${n(Object.keys(PM).length)}</b> · Last sync: <b>${SYNC.at?esc(new Date(SYNC.at).toLocaleString()):"never"}</b>`;
+}
+
+/* ---------- online sync ---------- */
+const okLens=v=>Array.isArray(v)&&v.length===12&&v.every(x=>Number.isInteger(x)&&x>=28&&x<=32)&&(sum(v)===365||sum(v)===366);
 const SRC=["https://raw.githubusercontent.com/S4NKALP/nepali-calendar-api/main/data/","https://cdn.jsdelivr.net/gh/S4NKALP/nepali-calendar-api@main/data/"];
 const p2n=x=>{const t=[...String(x||"")].map(c=>NP.indexOf(c));return t.length&&t.every(v=>v>=0)?+t.join(""):NaN};
-async function getJson(y,m){let last;
- for(const b of SRC){try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),15000);
-   const r=await fetch(b+y+"/"+m+".json",{signal:ac.signal,cache:"no-cache"});clearTimeout(to);
-   if(r.status===404)return null;if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}catch(e){last=e}}
- throw last||new Error("network")}
-/* Each source file is a fixed 35-cell week grid. A 6th week is wrapped back into the leading cells, so days of the month
-   = the run 1..N plus any numbered cells before the first "१". Result is checked to be 1..len without gaps. */
-function parseMonth(j){const a=j&&j.days;if(!Array.isArray(a))return null;
- const f=a.findIndex(c=>c&&c.n&&p2n(c.n)===1);if(f<0)return null;
- const o=new Map();let i=f,x=1;while(i<a.length&&a[i]&&a[i].n&&p2n(a[i].n)===x){o.set(x,a[i]);x++;i++}
- for(let k=0;k<f;k++)if(a[k]&&a[k].n){const v=p2n(a[k].n);if(v>1)o.set(v,a[k])}
- const ks=[...o.keys()].sort((p,q)=>p-q),len=ks[ks.length-1];
- return ks.every((v,q)=>v===q+1)&&len>=28&&len<=32?{len,cells:o}:null}
-function bs2adL(y,m,d,Ly){let t=BASE;for(let i=Y0;i<y;i++)t+=sum(lens(i))*DAY;return t+(sum(Ly.slice(0,m-1))+d-1)*DAY}
+async function getJson(y,m){
+  let last;
+  for(const b of SRC){
+    let ac,to;
+    try{
+      ac=new AbortController();to=setTimeout(()=>ac.abort(),15000);
+      const r=await fetch(b+y+"/"+m+".json",{signal:ac.signal,cache:"no-cache"});
+      clearTimeout(to);
+      if(r.status===404)continue;
+      if(!r.ok)throw new Error("HTTP "+r.status);
+      return await r.json();
+    }catch(e){last=e}
+    finally{clearTimeout(to)}
+  }
+  throw last||new Error("not available");
+}
+function parseMonth(j){
+  const a=j&&j.days;if(!Array.isArray(a))return null;
+  const f=a.findIndex(c=>c&&c.n&&p2n(c.n)===1);if(f<0)return null;
+  const o=new Map();let i=f,x=1;while(i<a.length&&a[i]&&a[i].n&&p2n(a[i].n)===x){o.set(x,a[i]);x++;i++}
+  for(let k=0;k<f;k++)if(a[k]&&a[k].n){const v=p2n(a[k].n);if(v>1)o.set(v,a[k])}
+  const ks=[...o.keys()].sort((p,q)=>p-q),len=ks[ks.length-1];
+  return ks.every((v,q)=>v===q+1)&&len>=28&&len<=32?{len,cells:o}:null;
+}
 async function syncYear(y){
- const j1=await getJson(y,1);if(!j1)return{y,st:"none"};
- const js=[j1,...await Promise.all(Array.from({length:11},(_,i)=>getJson(y,i+2)))];
- if(js.some(j=>!j))return{y,st:"bad",msg:"some months are missing at the source"};
- const ms=js.map(parseMonth);if(ms.some(x=>!x))return{y,st:"bad",msg:"unexpected file layout at the source"};
- const Ly=ms.map(x=>x.len),tot=sum(Ly);if(tot!==365&&tot!==366)return{y,st:"bad",msg:"month lengths add up to "+tot+" days"};
- const st0=bs2adL(y,1,1,Ly),rows=[];let bad=0;
- ms.forEach((mo,mi)=>mo.cells.forEach((c,d)=>{const dt=new Date(st0+(sum(Ly.slice(0,mi))+d-1)*DAY);
-  if(String(+c.e)!==String(dt.getUTCDate())||c.d!==dt.getUTCDay()+1)bad++;
-  rows.push({date:dk(y,mi+1,d),y,m:mi+1,d,ym:y*100+mi+1,ad:dt.getUTCFullYear()+"-"+pad(dt.getUTCMonth()+1)+"-"+pad(dt.getUTCDate()),wd:dt.getUTCDay(),
-   t:String(c.t||"").trim(),f:String(c.f||"").trim(),h:c.h&&c.d!==7?1:0})}));  /* source flags every Saturday as "holiday": ignore those, the weekly off is handled by the app */
- if(bad)return{y,st:"bad",msg:bad+" days disagree with the AD date / weekday calculation, nothing saved"};
- return{y,Ly,rows,tot}}
-function savePanchang(rows){rows.forEach(r=>PM[r.date]=r);if(!DB)return Promise.resolve();
- return new Promise((ok,no)=>{const t=DB.transaction("panchang","readwrite"),st=t.objectStore("panchang");rows.forEach(r=>st.put(r));t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error)})}
+  const j1=await getJson(y,1);if(!j1)return {y,st:"none"};
+  const js=[j1,...await Promise.all(Array.from({length:11},(_,i)=>getJson(y,i+2)))];
+  if(js.some(j=>!j))return {y,st:"bad",msg:"some months are missing at the source"};
+  const ms=js.map(parseMonth);if(ms.some(x=>!x))return {y,st:"bad",msg:"unexpected file layout at the source"};
+  const Ly=ms.map(x=>x.len),tot=sum(Ly);if(tot!==365&&tot!==366)return {y,st:"bad",msg:"month lengths add up to "+tot+" days"};
+  const st0=bs2ad(y,1,1);const rows=[];let bad=0;
+  const useSt=st0!==null?st0:yearStart(y);
+  ms.forEach((mo,mi)=>mo.cells.forEach((c,d)=>{const dt=new Date(useSt+(sum(Ly.slice(0,mi))+d-1)*DAY);
+    if(String(+c.e)!==String(dt.getUTCDate())||c.d!==dt.getUTCDay()+1)bad++;
+    rows.push({date:dk(y,mi+1,d),y,m:mi+1,d,ym:y*100+mi+1,ad:dt.getUTCFullYear()+"-"+pad(dt.getUTCMonth()+1)+"-"+pad(dt.getUTCDate()),wd:dt.getUTCDay(),t:String(c.t||"").trim(),f:String(c.f||"").trim(),h:c.h&&c.d!==7?1:0});
+  }));
+  if(bad)return {y,st:"bad",msg:bad+" days disagree with the AD date / weekday calculation, nothing saved"};
+  return {y,Ly,rows,tot,st0:useSt};
+}
+function savePanchang(rows){
+  rows.forEach(r=>PM[r.date]=r);if(!DB)return Promise.resolve();
+  return new Promise((ok,no)=>{
+    try{const t=DB.transaction("panchang","readwrite"),st=t.objectStore("panchang");rows.forEach(r=>st.put(r));t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error||new Error("aborted"))}catch(e){no(e)}
+  });
+}
 let SYNCING=false;
 const slog=h=>{$("sn_log").innerHTML=h};
-function busy(b,pct){SYNCING=b;["sn_go","sn_top","sn_clr"].forEach(i=>$(i).disabled=b);$("sn_bar").hidden=!b;$("sn_fill").style.width=(pct||0)+"%"}
+function busy(b,pct){SYNCING=b;["sn_go","sn_clr"].forEach(i=>{if($(i))$(i).disabled=b});$("sn_bar").hidden=!b;$("sn_fill").style.width=(pct||0)+"%"}
 async function runSync(a,b){
- if(SYNCING)return;
- if(!DB){slog('<div class="er">IndexedDB is not available in this browser, so synced data cannot be stored.</div>');return}
- if(navigator.onLine===false){slog('<div class="er">You appear to be offline. Connect to the internet and try again.</div>');return}
- a=Math.max(Y0,Math.min(Y1,parseInt(a)||today[0]));b=Math.max(Y0,Math.min(Y1,parseInt(b)||a));if(a>b)[a,b]=[b,a];
- if(b-a>25){slog('<div class="er">Please sync at most 26 years at a time.</div>');return}
- busy(true,2);const out=[];let okc=0;
- try{for(let y=a;y<=b;y++){
-   slog(out.join("")+`<div>⏳ Downloading BS ${y}…</div>`);$("sn_fill").style.width=(2+98*(y-a)/(b-a+1))+"%";
-   let r;try{r=await syncYear(y)}catch(e){r={y,st:"err",msg:(e&&e.name==="AbortError")?"timed out":"could not reach the server (offline, blocked or GitHub is down)"}}
-   if(r.Ly){
-    const before=OV[y]||SL[y]||def(y);
-    if(r.rows.filter(x=>x.t).length<r.tot*.95)r.rows.forEach(x=>{const o=PM[x.date];if(o){if(!x.t&&o.t)x.t=o.t;if(!x.f&&o.f)x.f=o.f;if(o.h&&!x.h)x.h=o.h}});  /* a year not fully published yet never wipes data you already have; a full year replaces it */
-    const tc=r.rows.filter(x=>x.t).length,fc=r.rows.filter(x=>x.f).length,hc=r.rows.filter(x=>x.h).length,full=tc>=r.tot*.95;
-    await savePanchang(r.rows);
-    SL[y]=r.Ly;sv("npc_srclen",SL);
-    SYNC.years=SYNC.years||{};SYNC.years[y]={at:Date.now(),st:full?"full":"partial",tithi:tc,fest:fc,hol:hc,days:r.tot};SYNC.at=Date.now();sv("npc_sync",SYNC);okc++;
-    out.push(full?`<div class="ok">✔ BS ${y} · ${r.tot} days · ${tc} tithi · ${fc} festival days · ${hc} public holidays</div>`
-     :`<div class="wn">◐ BS ${y} · calendar saved, but tithi / festivals / holidays are not published at the source yet. Sync again later.</div>`);
-    if(OV[y]&&OV[y].join()!==r.Ly.join())out.push(`<div class="wn">ℹ Your manual month lengths for BS ${y} differ from the source (${r.Ly.join(",")}). Yours are kept: open ⚙ Settings → “Reset to built-in / synced” to use the source.</div>`);
-    else if(!OV[y]&&before.join()!==r.Ly.join())out.push(`<div class="wn">ℹ Month lengths for BS ${y} were corrected from the source: ${before.join(",")} → ${r.Ly.join(",")}</div>`);
-   }else if(r.st==="none")out.push(`<div class="wn">– BS ${y} · not available at the source yet</div>`);
-   else{out.push(`<div class="er">✖ BS ${y} · ${esc(r.msg)}</div>`);if(r.st==="err")break}
-  }}catch(e){out.push(`<div class="er">✖ Sync stopped: ${esc(e&&e.message||e)}</div>`)}
- busy(false);slog(out.join(""));render();syncStatus()}
-function syncStatus(){const ys=Object.keys(SYNC.years||{}).map(Number).sort(),cur=calcToday()[0],stale=!SYNC.at||Date.now()-SYNC.at>30*864e5,c=SYNC.years&&SYNC.years[cur];
- let h=SYNC.at?"Last sync: "+new Date(SYNC.at).toLocaleString():"Never synced.";
- if(ys.length)h+="<br>Stored: "+ys.map(y=>`BS ${y} ${SYNC.years[y].st==="full"?"✔":"◐"}`).join(" · ")+"  (◐ = calendar only, tithi/festivals not published yet)";
- if(stale||!c||c.st!=="full")h+='<br><b style="color:var(--rd)">Sync recommended</b>';
- $("sn_stat").innerHTML=h;$("sn_auto").checked=!!AUTO;if(!$("sn_from").value){$("sn_from").value=cur;$("sn_to").value=cur+1}}
-function autoSync(){if(AUTO&&DB&&navigator.onLine!==false&&(!SYNC.at||Date.now()-SYNC.at>7*864e5))runSync(today[0],today[0]+1)}
+  if(SYNCING)return;
+  if(!DB){slog('<div class="err">IndexedDB is not available in this browser, so synced data cannot be stored.</div>');return}
+  if(navigator.onLine===false){slog('<div class="err">You appear to be offline. Connect to the internet and try again.</div>');return}
+  a=Math.max(Y0,Math.min(Y1,parseInt(a)||today[0]));b=Math.max(Y0,Math.min(Y1,parseInt(b)||a));if(a>b)[a,b]=[b,a];
+  if(b-a>25){slog('<div class="err">Please sync at most 26 years at a time.</div>');return}
+  busy(true,2);const out=[];
+  try{
+    for(let y=a;y<=b;y++){
+      slog(out.join("")+`<div>⏳ Downloading BS ${y}…</div>`);$("sn_fill").style.width=(2+98*(y-a)/(b-a+1))+"%";
+      let r;try{r=await syncYear(y)}catch(e){r={y,st:"err",msg:(e&&e.name==="AbortError")?"timed out":"could not reach the server (offline, blocked or GitHub is down)"}}
+      if(r.Ly){
+        const before=(OV[y]||SL[y]||lens(y)||[]).slice();
+        if(r.rows.filter(x=>x.t).length<r.tot*.95)r.rows.forEach(x=>{const o=PM[x.date];if(o){if(!x.t&&o.t)x.t=o.t;if(!x.f&&o.f)x.f=o.f;if(o.h&&!x.h)x.h=o.h}});
+        const tc=r.rows.filter(x=>x.t).length,fc=r.rows.filter(x=>x.f).length,hc=r.rows.filter(x=>x.h).length,full=tc>=r.tot*.95;
+        await savePanchang(r.rows);
+        SL[y]=r.Ly;await putKv("npc_srclen",SL).catch(()=>{});
+        SYNC.years=SYNC.years||{};SYNC.years[y]={at:Date.now(),st:full?"full":"partial",tithi:tc,fest:fc,hol:hc,days:r.tot};SYNC.at=Date.now();await putKv("npc_sync",SYNC).catch(()=>{});
+        out.push(full?`<div class="ok">✔ BS ${y} · ${r.tot} days · ${tc} tithi · ${fc} festival days · ${hc} public holidays</div>`:`<div class="warn">◐ BS ${y} · calendar saved, but tithi / festivals / holidays are not published at the source yet. Sync again later.</div>`);
+        if(OV[y]&&OV[y].join()!==r.Ly.join())out.push(`<div class="warn">ℹ Your manual month lengths for BS ${y} differ from the source (${r.Ly.join(",")}). Yours are kept.</div>`);
+        else if(!OV[y]&&before.length&&before.join()!==r.Ly.join())out.push(`<div class="warn">ℹ Month lengths for BS ${y} were corrected from the source: ${before.join(",")} → ${r.Ly.join(",")}</div>`);
+      }else if(r.st==="none")out.push(`<div class="warn">– BS ${y} · not available at the source yet</div>`);
+      else{out.push(`<div class="err">✖ BS ${y} · ${esc(r.msg)}</div>`);if(r.st==="err")break}
+    }
+  }catch(e){out.push(`<div class="err">✖ Sync stopped: ${esc(e&&e.message||e)}</div>`)}
+  busy(false);slog(out.join(""));render();syncStatus();renderDataSummary();
+}
+function syncStatus(){
+  const ys=Object.keys(SYNC.years||{}).map(Number).sort(),cur=calcToday()[0],stale=!SYNC.at||Date.now()-SYNC.at>30*864e5,c=SYNC.years&&SYNC.years[cur];
+  let h=SYNC.at?"Last sync: "+new Date(SYNC.at).toLocaleString():"Never synced.";
+  if(ys.length)h+="<br>Stored: "+ys.map(y=>`BS ${y} ${SYNC.years[y].st==="full"?"✔":"◐"}`).join(" · ")+"  (◐ = calendar only, tithi/festivals not published yet)";
+  if(stale||!c||c.st!=="full")h+='<br><b style="color:var(--rd)">Sync recommended</b>';
+  $("sn_stat").innerHTML=h;$("sn_auto").checked=!!AUTO;if(!$("sn_from").value){$("sn_from").value=cur;$("sn_to").value=Math.min(cur+1,Y1)}
+}
+function autoSync(){if(AUTO&&DB&&navigator.onLine!==false&&(!SYNC.at||Date.now()-SYNC.at>7*864e5))runSync(today[0],Math.min(today[0]+1,Y1))}
 $("sn_go").onclick=()=>runSync($("sn_from").value,$("sn_to").value);
-$("sn_top").onclick=()=>{$("syc").scrollIntoView({behavior:"smooth",block:"center"});runSync(today[0],today[0]+1)};
-$("sn_auto").onchange=e=>{AUTO=e.target.checked;sv("npc_auto",AUTO)};
+$("sn_auto").onchange=async e=>{AUTO=e.target.checked;try{localStorage.setItem("npc_auto",JSON.stringify(AUTO))}catch(x){}await putKv("npc_auto",AUTO).catch(()=>{})};
 $("sn_clr").onclick=async()=>{if(!confirm("Remove all downloaded tithi, festivals, holidays and month lengths from this browser? Your own entries stay."))return;
- PM={};SL={};SYNC={};sv("npc_srclen",SL);sv("npc_sync",SYNC);if(DB)await rq(tx("panchang").clear());slog('<div class="wn">Synced data removed.</div>');render();syncStatus()};
+  PM={};SL={};SYNC={};await putKv("npc_srclen",SL).catch(()=>{});await putKv("npc_sync",SYNC).catch(()=>{});if(DB)await savePanchang([]).catch(()=>{});if(DB)await writeTx("panchang",st=>st.clear()).catch(()=>{});slog('<div class="warn">Synced data removed.</div>');render();syncStatus();
+};
 
-/* ===== Settings page: month lengths per year ===== */
-let SP=false,SY=today[0];
+/* ---------- settings month lengths ---------- */
 const curSet=()=>[...document.querySelectorAll("#sg input")].map(i=>+i.value);
-function tot(){const s=sum(curSet());$("st").textContent="Total "+s+" days"+((s===365||s===366)?"":" – a BS year normally has 365 or 366 days, please check")}
-function fillSet(){const Ls=lens(SY);let o="";for(let y=Y0;y<=Y1;y++)o+=`<option value="${y}">${y}${OV[y]?" ✎":""}</option>`;
- $("sy").innerHTML=o;$("sy").value=SY;
- $("sg").innerHTML=MN.map((m,i)=>`<label class="mi">${m[0]}<input type="number" min="28" max="32" value="${Ls[i]}"></label>`).join("");
- $("sq").innerHTML=[...new Set([2082,2083,2084,...Object.keys(OV).map(Number)])].sort().map(y=>`<button data-y="${y}" class="${y===SY?"p":""}">${y}${OV[y]?" ✎":""}</button>`).join("");
- tot();today=calcToday();const t=new Date();
- $("sd").textContent="Device date: "+t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate())+" → "+today[2]+" "+MN[today[1]-1][0]+" "+today[0]+" BS"}
-$("gear").onclick=()=>{SP=!SP;document.querySelectorAll("main>*").forEach(e=>{if(e.tagName!=="H1")e.hidden=e.id==="sp"?!SP:SP});if(SP){SY=Y;fillSet()}else render()};
-$("sb").onclick=()=>$("gear").onclick();
+function tot(){const s=sum(curSet()),ok=(s===365||s===366);$("st").textContent="Total "+s+" days"+(ok?"":" – a BS year normally has 365 or 366 days, so Save is disabled");if($("ssv"))$("ssv").disabled=!ok}
+function fillSet(){
+  const Ls=lens(SY)||lens(today[0]);let o="";for(let y=Y0;y<=Y1;y++)o+=`<option value="${y}">${n(y)}${OV[y]?" ✎":""}</option>`;
+  $("sy").innerHTML=o;$("sy").value=SY;
+  $("sg").innerHTML=MN.map((m,i)=>`<label class="mi">${np?m[1]:m[0]}<input type="number" min="28" max="32" value="${Ls[i]}" aria-label="${m[0]} days"></label>`).join("");
+  $("sq").innerHTML=[2081,2082,2083,2084,...Object.keys(OV).map(Number)].filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b).map(y=>`<button data-y="${y}" class="${y===SY?"p":""}">${n(y)}${OV[y]?" ✎":""}</button>`).join("");
+  tot();today=calcToday();const t=new Date();
+  $("sd").textContent="Device date: "+t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate())+" → "+bsPretty(dk(...today))+" BS";
+}
 $("sy").onchange=e=>{SY=+e.target.value;fillSet()};
 $("sq").onclick=e=>{if(e.target.dataset.y){SY=+e.target.dataset.y;fillSet()}};
 $("sg").oninput=tot;
-$("ssv").onclick=()=>{const v=curSet();if(v.length!==12||v.some(x=>!(x>=28&&x<=32))){alert("Each month needs 28 to 32 days");return}OV[SY]=v;sv("npc_len",OV);fillSet()};
-$("srs").onclick=()=>{delete OV[SY];sv("npc_len",OV);fillSet()};
+$("ssv").onclick=async()=>{
+  const v=curSet();if(v.length!==12||v.some(x=>!(Number.isInteger(x)&&x>=28&&x<=32))){toast("Each month needs 28 to 32 days","err");return}
+  if(sum(v)!==365&&sum(v)!==366){toast("A BS year must total 365 or 366 days","err");return}
+  OV[SY]=v;await putKv("npc_len",OV).catch(()=>{});fillSet();render();toast("Year "+SY+" saved");
+};
+$("srs").onclick=async()=>{delete OV[SY];await putKv("npc_len",OV).catch(()=>{});fillSet();render()};
 
-function go(d){M+=d;if(M<1){M=12;Y--}if(M>12){M=1;Y++}if(Y<Y0){Y=Y0;M=1}if(Y>Y1){Y=Y1;M=12}render()}
-$("pv").onclick=()=>go(-1);$("nx").onclick=()=>go(1);
-$("td").onclick=()=>{Y=today[0];M=today[1];SEL=today;render()};
-$("ms").onchange=e=>{M=+e.target.value;render()};$("ys").onchange=e=>{Y=+e.target.value;render()};
-$("lg").onclick=()=>{np=!np;sv("npc_np",np);fill();render()};
-$("nm").onclick=()=>{dg=!dg;sv("npc_dg",dg);fill();render()};
-$("cv").onchange=e=>{const p=e.target.value.split("-").map(Number),b=p[0]&&ad2bs(Date.UTC(p[0],p[1]-1,p[2]));
- $("co").textContent=b?b[2]+" "+MN[b[1]-1][0]+" "+b[0]+" BS":"Out of range"};
-function fill(){const m=MN.map((x,i)=>`<option value="${i+1}">${x[L()]}</option>`).join("");$("ms").innerHTML=m;$("hm").innerHTML=m;
- let o="";for(let y=Y0;y<=Y1;y++)o+=`<option value="${y}">${n(y)}</option>`;$("ys").innerHTML=o}
-init().then(()=>{today=calcToday();Y=today[0];M=today[1];SEL=today;fill();render();tick();syncStatus();autoSync()});
-</script><script>
-/* Download bridge: works inside Android WebView (Capacitor) and toasts everywhere */
+/* ---------- preferences & init ---------- */
+$("themeBtn").onclick=()=>{theme=theme==="auto"?"dark":theme==="dark"?"light":"auto";try{localStorage.setItem("npc_theme",JSON.stringify(theme))}catch(e){}applyTheme();toast("Theme: "+theme)};
+$("langBtn").onclick=()=>{np=!np;try{localStorage.setItem("npc_np",JSON.stringify(np))}catch(e){}fill();render();if(convInit)initConverterRefresh();toast(np?"नेपाली लेबल":"English labels")};
+$("numBtn").onclick=()=>{dg=!dg;try{localStorage.setItem("npc_dg",JSON.stringify(dg))}catch(e){}fill();render();if(convInit)initConverterRefresh();toast(dg?"Nepali digits":"English digits")};
+function initConverterRefresh(){fillBsSelects("cvBY","cvBM","cvBD",+$("cvBY").value,+$("cvBM").value,+$("cvBD").value);fillBsSelects("dobBY","dobBM","dobBD",+$("dobBY").value,+$("dobBM").value,+$("dobBD").value);fillBsSelects("asBY","asBM","asBD",+$("asBY").value,+$("asBM").value,+$("asBD").value);fillBsSelects("wdBY","wdBM","wdBD",+$("wdBY").value,+$("wdBM").value,+$("wdBD").value);$("dobAD").value=$("dobAD").value||"1990-01-01";$("asAD").value=$("asAD").value||adStr(dk(...today));}
+function fill(){let m="";for(let i=0;i<12;i++)m+=`<option value="${i+1}">${MN[i][L()]}</option>`;$("ms").innerHTML=m;$("hm").innerHTML=m;
+  let o="";for(let y=Y0;y<=Y1;y++)o+=`<option value="${y}">${n(y)}</option>`;$("ys").innerHTML=o;$("ms").value=M;$("ys").value=Y}
+$("td").addEventListener("click",syncDatePickerBoxes);
+$("pickBtn").addEventListener("click",()=>setTimeout(syncDatePickerBoxes,0));
+
+/* ---------- PWA / service worker (optional) ---------- */
+if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+/* ---------- desktop integrations (optional Tauri wrapper) ---------- */
+(function(){if(!window.__TAURI__||!window.__TAURI__.core||!window.__TAURI__.core.invoke)return;
+  const upd=()=>{try{const t=new Date(),b=ad2bs(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()));if(!b)return;
+    const txt=n(b[2])+" "+MN[b[1]-1][0]+" "+n(b[0])+" BS · "+t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate())+" AD";
+    window.__TAURI__.core.invoke("set_tray_tip",{text:txt}).catch(()=>{})}catch(e){}};
+  upd();setInterval(upd,60000);
+})();
 (function(){
-function toast(msg,type,ms){var w=document.getElementById('ntoasts');if(!w){w=document.createElement('div');w.id='ntoasts';w.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:2147483647;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none';document.body.appendChild(w)}
-var t=document.createElement('div');t.textContent=msg;t.style.cssText='background:#222;color:#fff;border-radius:10px;padding:10px 18px;font:14px sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4);max-width:88vw;text-align:center';
-if(type==='err')t.style.border='1px solid #e05555';w.appendChild(t);setTimeout(function(){t.style.opacity='0';t.style.transition='opacity .3s';setTimeout(function(){t.remove()},320)},ms||3500)}
-window.ntoast=toast;
-var cap=window.Capacitor,native=!!(cap&&cap.isNativePlatform&&cap.isNativePlatform());
-function saveNative(name,href){
- fetch(href).then(function(r){return r.blob()}).then(function(b){
-  var fr=new FileReader();
-  fr.onload=function(){var b64=String(fr.result).split(',')[1]||'';
-   cap.Plugins.Filesystem.writeFile({path:name,data:b64,directory:'DOCUMENTS',recursive:true}).then(function(){
-    toast('Saved '+name+' (Documents)','ok');
-    try{cap.Plugins.Filesystem.getUri({path:name,directory:'DOCUMENTS'}).then(function(u){return cap.Plugins.Share.share({files:[u.uri||u.path],dialogTitle:'Save '+name})}).catch(function(){})}catch(e){}
-   }).catch(function(){toast('Could not save '+name,'err')})};
-  fr.onerror=function(){toast('Could not save '+name,'err')};fr.readAsDataURL(b);
- }).catch(function(){toast('Could not save '+name,'err')})}
-document.addEventListener('click',function(e){
- var n=e.target&&e.target.closest?e.target.closest('a[download]'):null;if(!n)return;
- var href=n.href||n.getAttribute('href')||'';if(href.indexOf('blob:')!==0)return;
- var name=n.getAttribute('download')||'download';
- if(native){e.preventDefault();e.stopPropagation();saveNative(name,href)}
- else toast('Saved '+name,'ok');
-},true);
+  if(location.search.indexOf("bar=1")<0&&location.hash.indexOf("bar")<0)return;
+  if(!window.__TAURI__){document.documentElement.classList.remove("bar");return}
+  document.documentElement.classList.add("bar");
+  const w=document.createElement("div");w.id="barwrap";w.innerHTML='<b id="bart"></b><label id="barpinwrap"><input type="checkbox" id="barpin"> Always on top</label>';document.body.appendChild(w);
+  const pin=w.querySelector("#barpin"),T=window.__TAURI__&&window.__TAURI__.core?window.__TAURI__.core:null;
+  w.addEventListener("mousedown",e=>{if(e.button!==0||e.target.closest("#barpinwrap"))return;if(T)T.invoke("start_bar_drag").catch(()=>{})});
+  pin.checked=localStorage.getItem("npc_barpin")!=="0";
+  const apply=()=>{localStorage.setItem("npc_barpin",pin.checked?"1":"0");if(T)T.invoke("set_bar_always_on_top",{on:pin.checked}).catch(()=>{})};
+  pin.onchange=apply;apply();setTimeout(apply,800);
+  const upd=()=>{try{const t=new Date(),b=ad2bs(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()));if(!b)return;
+    const txt=n(b[2])+" "+MN[b[1]-1][0]+" "+n(b[0])+" BS · "+t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate())+" AD";w.querySelector("#bart").textContent=txt}catch(e){}};
+  upd();setInterval(upd,60000);
+})();
+
+window.NPCal={Y0,Y1,S,MN,WDEN,WDNE,lens,sum,bs2ad,ad2bs,calcToday,shiftBs,bdayIn,isWeekend,parseBs,parseAdInput,adStr,adPretty,bsPretty,bsStr,dk,sc2ad:null,computeAge,normalizeItem,cleanHList,okLens,parseMonth,sig,bs2adFor:bs2ad};
+window.NPCal.app={get today(){return today},get Y(){return Y},get M(){return M},get SEL(){return SEL},get IT(){return IT},get H(){return H},get OV(){return OV},get PM(){return PM},render,renderPlanner,setTab,initConverter,fillSet,fillBsSelects,fillDaySelect,up,upn,renderPlanner,converterState:()=>({convMode,dobMode,asMode})};
+init().then(()=>{
+  today=calcToday();Y=Math.min(Y1,Math.max(Y0,today[0]));M=today[1];SEL=[...today];
+  fill();render();syncDatePickerBoxes();tick();syncStatus();renderDataSummary();autoSync();
+  if(location.hash&&location.hash.indexOf("bar")>=0)return;
+  setTab(tab);
+}).catch(e=>{console.error(e);toast("Startup error: "+e.message,"err",6000)});
 })();
 </script>
-<script>
-/* ===== Upcoming agenda (next 45 days) ===== */
-const UP_IC={hol:"#c4262e",bday:"#e75480",task:"#e0a020",rem:"#3a7bd5"},UP_LB={hol:"Holiday",bday:"🎂 Birthday",task:"Task",rem:"⏰ Reminder"};
-function upn(){const tk=dk(...today),ek=shiftBs(tk,45),o=[],ey=Math.min(today[0]+1,Y1);
- for(let y=today[0];y<=ey;y++)
-  allHol(y).forEach(h=>{const k=dk(y,h.m,Math.min(h.d,lens(y)[h.m-1]));if(k>=tk&&k<=ek)o.push({k,t:"hol",x:h.n})});
- IT.forEach(i=>{
-  if(i.type==="bday"){for(let y=today[0];y<=Math.min(today[0]+1,Y1);y++){const k=bdayIn(i,y);if(k&&k>=tk&&k<=ek){o.push({k,t:"bday",x:i.text});break}}}
-  else if(i.type==="task"&&!i.done){
-   if(i.date>=tk&&i.date<=ek)o.push({k:i.date,t:"task",x:i.text,tag:i.tag});
-   if(i.remind){const rk=shiftBs(i.date,-i.remind);if(rk>=tk&&rk<ek&&rk<i.date)o.push({k:rk,t:"rem",x:i.text})}}});
- o.sort((a,b)=>a.k-b.k||a.t.localeCompare(b.t));
- $("upn").innerHTML=o.length?o.slice(0,20).map(e=>`<li data-go="${e.k}" style="cursor:pointer"><span><span class="chip" style="background:${UP_IC[e.t]}22;color:${UP_IC[e.t]}">${UP_LB[e.t]}${e.tag?" · "+esc(e.tag):""}</span>${n(bsStr(e.k))} · ${esc(e.x)}</span></li>`).join(""):'<li><span>Nothing in the next 45 days</span></li>'}
-$("upn").onclick=e=>{const li=e.target.closest("li");if(li&&li.dataset.go){const k=+li.dataset.go;Y=Math.floor(k/10000);M=Math.floor(k/100)%100;SEL=[Y,M,k%100];render()}};
-/* ===== Search + jump to date ===== */
-$("q").oninput=()=>{const v=$("q").value.trim().toLowerCase();
- if(v.length<2){$("qs").hidden=true;return}
- const r=IT.filter(i=>i.text.toLowerCase().includes(v)).slice(0,30);
- $("ql").innerHTML=r.length?r.map(i=>`<li data-go="${i.date}"><span>${i.type==="txn"?(i.kind==="income"?"+":"−")+" "+rs(i.amount)+(i.text?" · "+esc(i.text):""):esc(i.text)}</span><em>${n(bsStr(i.date))} · ${i.type}</em></li>`).join(""):'<li><span>No matches</span></li>';
- $("qs").hidden=false};
-$("ql").onclick=e=>{const li=e.target.closest("li");if(li&&li.dataset.go){const k=+li.dataset.go;Y=Math.floor(k/10000);M=Math.floor(k/100)%100;SEL=[Y,M,k%100];$("q").value="";$("qs").hidden=true;render()}};
-let jbs=true;$("jb").onclick=()=>{jbs=!jbs;$("jb").textContent=jbs?"BS":"AD";$("jd").placeholder=jbs?"2083-10-17":"2026-12-03"};
-$("ja").onclick=()=>{const v=$("jd").value.trim(),b=jbs?parseBs(v):(()=>{const p=v.split(/[-\/]/).map(Number);return p.length===3&&p.every(x=>x>0)?ad2bs(Date.UTC(p[0],p[1]-1,p[2])):null})();
- if(b){Y=b[0];M=b[1];SEL=b;$("jd").value="";render()}else alert("Date not recognised"+$("jb").textContent+" range")};
-/* ===== PWA ===== */
-if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
-/* ===== Desktop tray: keep the tray tooltip showing today's BS + AD date ===== */
-(function(){if(!window.__TAURI__||!window.__TAURI__.core||!window.__TAURI__.core.invoke)return;
- const upd=()=>{try{const t=new Date(),b=ad2bs(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()));if(!b)return;
-  const txt=n(b[2])+" "+MN[b[1]-1][0]+" "+n(b[0])+" BS  ·  "+t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate())+" AD";
-  window.__TAURI__.core.invoke("set_tray_tip",{text:txt}).catch(()=>{})}catch(e){}};
- upd();setInterval(upd,60000)})();
-/* ===== Desktop floating date bar (?bar=1 window) ===== */
-(function(){if(location.search.indexOf("bar=1")<0&&location.hash.indexOf("bar")<0)return;
- document.documentElement.classList.add("bar");
- const w=document.createElement("div");w.id="barwrap";
- w.innerHTML='<b id="bart"></b><label id="barpinwrap"><input type="checkbox" id="barpin"> Always on top</label>';
- document.body.appendChild(w);
- const pin=w.querySelector("#barpin"),T=window.__TAURI__&&window.__TAURI__.core&&window.__TAURI__.core.invoke?window.__TAURI__.core:null;
- w.addEventListener("mousedown",e=>{if(e.button!==0||e.target.closest("#barpinwrap"))return;if(T)T.invoke("start_bar_drag").catch(()=>{})});
- pin.checked=localStorage.getItem("npc_barpin")!=="0";
- const apply=()=>{localStorage.setItem("npc_barpin",pin.checked?"1":"0");if(T)T.invoke("set_bar_always_on_top",{on:pin.checked}).catch(()=>{})};
- pin.onchange=apply;apply();setTimeout(apply,800);
- const upd=()=>{try{const t=new Date(),b=ad2bs(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()));if(!b)return;
-  w.querySelector("#bart").textContent=n(b[2])+" "+MN[b[1]-1][0]+" "+n(b[0])+" BS  ·  "+t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate())+" AD"}catch(e){}};
- upd();setInterval(upd,60000)})();
-</script>
-</body></html>
+</body>
+</html>
