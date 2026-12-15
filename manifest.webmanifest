@@ -1,0 +1,9 @@
+{
+  "name": "Nepali Calendar (BS 2000–2199)",
+  "short_name": "Nepali Calendar",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8f5ef",
+  "theme_color": "#1f4e8c",
+  "icons": []
+}
