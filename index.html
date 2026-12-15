@@ -79,6 +79,11 @@ input[type=number]{width:92px}
 .day.weekend b{color:var(--rd)}
 .day.today{background:var(--tdy);border-color:#e4bb4f}
 .day.sel{border-color:var(--ac2);box-shadow:0 0 0 2px var(--ac2) inset}
+.day.insp{border-top:2px dashed var(--ac2)}
+.day.spanh{border-bottom:2px dashed #f57c00}
+.day .tchips{display:flex;flex-wrap:wrap;gap:2px;margin-top:2px;max-width:100%}
+.day .tchips s{width:14px;height:14px;border-radius:4px;display:block;font-size:0}
+.day.spanh .tchips s,.day.insp .tchips s{box-shadow:0 0 0 1px rgba(0,0,0,.15)}
 .day .tt{display:block;font-size:9.5px;color:var(--mu);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .day i{font-style:normal;font-size:9.5px;color:var(--rd);line-height:1.1;margin-top:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .dots{position:absolute;top:5px;right:5px;display:flex;gap:2px;font-size:0}
@@ -87,8 +92,7 @@ input[type=number]{width:92px}
 .legend{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:center;color:var(--mu);font-size:12px;margin-top:10px}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 2px;position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 82%,transparent);scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;padding:calc(6px + env(safe-area-inset-top,0px)) 2px 6px;position:sticky;top:0;z-index:20;background:var(--bg);box-shadow:0 1px 0 var(--bd)}
 .tab{white-space:nowrap;border-radius:999px;padding:9px 14px;min-height:42px;background:var(--sf);flex:0 0 auto}
 .tab.on{background:var(--ac2);color:#fff;border-color:var(--ac2);font-weight:650}
 .view[hidden]{display:none!important}
@@ -130,10 +134,30 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
 .toastwrap{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;max-width:92vw}
 .toast{background:#222;color:#fff;border-radius:12px;padding:10px 16px;font:14px system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.35);max-width:90vw;text-align:center}
 .toast.err{border:1px solid #e05555}
+.qdwrap{position:fixed;inset:0;z-index:1000;background:rgba(20,16,10,.55);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.qd{background:var(--sf);color:var(--tx);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 40px rgba(0,0,0,.35)}
+.qdhead{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:-14px;background:var(--sf);padding:6px 0;margin:-6px 0 4px}
+.qdhead h2{margin:0;font-size:17px}
+.qdsub{color:var(--mu);font-size:12.5px;margin-bottom:8px}
+.qdtypes{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.qdtypes button{flex:1 0 30%;border-radius:12px;padding:8px 6px;min-height:42px;font-size:13px;font-weight:600}
+.qdtypes button.on{background:var(--ac2);color:#fff;border-color:var(--ac2)}
+.qd .qdfield{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.qd .qdfield>label{font-size:12px;color:var(--mu);font-weight:600}
+.qd .qdrow{display:flex;gap:8px;align-items:center;gap:8px}
+.qd .qdrow>*{min-width:0}
+.qd-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.qd-actions button{flex:1 1 30%;font-size:13px;padding:8px 6px;min-height:42px}
+.qdn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.qd .qdn{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qd .qdtypes button.qdhol{color:var(--rd)}
+.qd .qdtypes button.qdhol.on{background:var(--rd);border-color:var(--rd);color:#fff}
 .nn{font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 @media (max-width:560px){
   main{padding:8px 8px 92px}
+  .tabs{gap:4px;padding:calc(5px + env(safe-area-inset-top,0px)) 0 5px;position:static;box-shadow:none}
+  .tab{padding:6px 9px;min-height:36px;font-size:12.5px;border-radius:10px}
   .card{padding:12px;border-radius:14px}
   .day{min-height:58px;padding:5px 4px 4px;border-radius:10px}
   .day b{font-size:16px}
@@ -145,7 +169,7 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
   .iconbtn{padding:0 8px}
 }
 @media print{
-  .tabs,.topbar,.no-print,.seg,#toasts,.toastwrap,.todaybar,#notifBanner{display:none!important}
+  .tabs,.topbar,.no-print,.seg,#toasts,.toastwrap,.todaybar,#notifBanner,.qdwrap{display:none!important}
   main{max-width:none;padding:0}
   .card{box-shadow:none;break-inside:avoid}
   .print-only{display:block!important}
@@ -201,6 +225,7 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
 .entry-actions{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.entry-actions button{min-height:34px;padding:4px 9px;font-size:12px}
 .cardhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.cardhead h2{margin:0}
 .badge{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--bd);font-size:11px;color:var(--mu);font-weight:600}
+@media (min-width:600px){.qdwrap{align-items:center;padding:16px}.qd{border-radius:18px}}
 @media (max-width:560px){.grid2,.grid3{grid-template-columns:1fr}.filterrow{grid-template-columns:1fr}}
 </style>
 </head>
@@ -288,7 +313,10 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
         <span><i style="background:#3a7bd5"></i><b data-en="Note" data-ne="नोट">Note</b></span>
         <span><i style="background:#9b59b6"></i><b data-en="Shop" data-ne="किनमेल">Shop</b></span>
         <span><i style="background:#e75480"></i><b data-en="Birthday" data-ne="जन्मदिन">Birthday</b></span>
+        <span><i style="background:#f57c00"></i><b data-en="Event" data-ne="कार्यक्रम">Event</b></span>
+        <span><i style="background:#00897b"></i><b data-en="Leave" data-ne="बिदा (छुट्टी)">Leave</b></span>
       </div>
+      <div class="hint" style="text-align:center" data-en="Tap any date in the grid for a quick-entry form: income, expense, note, task, multi-day event, custom holiday, office leave or reminder." data-ne="ग्रिडको कुनै मितिमा ट्याप गर्दा छिटो प्रविष्टि फारम खुल्छ: आय, खर्च, नोट, काम, बहुदिने कार्यक्रम, आफ्नै बिदा, कार्यालय छुट्टी वा सम्झना।">Tap any date in the grid for a quick-entry form: income, expense, note, task, multi-day event, custom holiday, office leave or reminder.</div>
     </div>
     <div class="card" id="quickCard">
       <div class="row" style="justify-content:center;margin-bottom:6px">
@@ -297,7 +325,7 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
         <button id="printMonth" type="button" data-en="🖨 Print" data-ne="🖨 प्रिन्ट">🖨 Print</button>
         <button id="goReports" type="button" data-en="📊 Reports" data-ne="📊 प्रतिवेदन">📊 Reports</button>
       </div>
-      <div class="hint" style="text-align:center;margin-top:0" data-en="Tap any date to add a transaction, task, note, birthday or shopping item. Use the AD date picker to jump quickly. Data stays on this device." data-ne="कुनै मितिमा ट्याप गरेर कारोबार, काम, नोट, जन्मदिन वा किनमेल थप्नुहोस्। छिटो जान ई.सं. मिति छान्ने प्रयोग गर्नुहोस्। डेटा यही यन्त्रमा रहन्छ।">Tap any date to add a transaction, task, note, birthday or shopping item. Use the AD date picker to jump quickly. Data stays on this device.</div>
+      <div class="hint" style="text-align:center;margin-top:0" data-en="Tap any date in the calendar to open quick entry for income, expense, note, task, multi-day event, holiday, office leave or reminder. Use the AD date picker to jump quickly. Data stays on this device." data-ne="क्यालेन्डरको कुनै मितिमा ट्याप गर्दा आय, खर्च, नोट, काम, बहुदिने कार्यक्रम, बिदा, कार्यालय छुट्टी वा सम्झनाको छिटो प्रविष्टि खुल्छ। छिटो जान ई.सं. मिति छान्ने प्रयोग गर्नुहोस्। डेटा यही यन्त्रमा रहन्छ।">Tap any date in the calendar to open quick entry for income, expense, note, task, multi-day event, holiday, office leave or reminder. Use the AD date picker to jump quickly. Data stays on this device.</div>
     </div>
     <div class="card" id="info" aria-live="polite"></div>
     <div class="card">
@@ -332,6 +360,7 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
       <div class="row"><button id="wCalc" class="p grow" data-en="Calculate working days" data-ne="कार्य दिन गणना गर्नुहोस्">Calculate working days</button><button id="wToday" data-en="Today" data-ne="आज">Today</button></div>
       <div class="bigresult" id="wOut" aria-live="polite"><div class="main" data-en="Choose a date range" data-ne="मिति दायरा छान्नुहोस्">Choose a date range</div></div>
       <div class="grid3" id="wStats" style="margin-top:10px"></div>
+      <div id="wLevList" class="hint"></div>
       <div id="wExtra" class="hint"></div>
       <div class="row" style="margin-top:10px"><button id="wNext" data-en="Next working day after “From”" data-ne="“सुरु” पछिको पहिलो कार्य दिन">Next working day after “From”</button><button id="wCopy" data-en="Copy result" data-ne="नतिजा कपी गर्नुहोस्">Copy result</button></div>
       <div class="hint" data-en="Weekend rule: Saturday only before 6 April 2026; Saturday and Sunday from 6 April 2026 onward. Holidays include saved holidays and synced public-holiday flags for the years in range; your edited holiday list is respected. Always confirm official holidays before payroll or legal deadlines." data-ne="साप्ताहिक बिदा नियम: ६ अप्रिल २०२६ अघि शनिबार मात्र; ६ अप्रिल २०२६ देखि शनिबार र आइतबार। बिदामा सुरक्षित बिदा र दायराका वर्षहरूको सिंक गरिएको सार्वजनिक बिदा समावेश हुन्छ; तपाईंको सम्पादित सूची मानिन्छ। तलब वा कानुनी म्यादअघि आधिकारिक बिदा पक्का गर्नुहोस्।">Weekend rule: Saturday only before 6 April 2026; Saturday and Sunday from 6 April 2026 onward. Holidays include saved holidays and synced public-holiday flags for the years in range; your edited holiday list is respected. Always confirm official holidays before payroll or legal deadlines.</div>
@@ -475,7 +504,7 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
       <h2 data-en="Search &amp; filter entries" data-ne="प्रविष्टि खोज र फिल्टर">Search &amp; filter entries</h2>
       <div class="row"><input id="q" class="grow" type="search" placeholder="Search text, amount, category, tag…" data-phen="Search text, amount, category, tag…" data-phne="विवरण, रकम, श्रेणी, ट्याग खोज्नुहोस्…"></div>
       <div class="filterrow">
-        <div class="field"><label for="fltType" data-en="Type" data-ne="प्रकार">Type</label><select id="fltType"><option value="" data-en="All types" data-ne="सबै प्रकार">All types</option><option value="txn" data-en="Transactions" data-ne="कारोबार">Transactions</option><option value="task" data-en="Tasks" data-ne="काम">Tasks</option><option value="note" data-en="Notes" data-ne="नोट">Notes</option><option value="bday" data-en="Birthdays" data-ne="जन्मदिन">Birthdays</option><option value="shop" data-en="Shopping" data-ne="किनमेल">Shopping</option></select></div>
+        <div class="field"><label for="fltType" data-en="Type" data-ne="प्रकार">Type</label><select id="fltType"><option value="" data-en="All types" data-ne="सबै प्रकार">All types</option><option value="txn" data-en="Transactions" data-ne="कारोबार">Transactions</option><option value="task" data-en="Tasks" data-ne="काम">Tasks</option><option value="note" data-en="Notes" data-ne="नोट">Notes</option><option value="bday" data-en="Birthdays" data-ne="जन्मदिन">Birthdays</option><option value="shop" data-en="Shopping" data-ne="किनमेल">Shopping</option><option value="event" data-en="Events" data-ne="कार्यक्रम">Events</option><option value="leave" data-en="Office leave" data-ne="कार्यालय छुट्टी">Office leave</option></select></div>
         <div class="field"><label for="fltStatus" data-en="Status" data-ne="स्थिति">Status</label><select id="fltStatus"><option value="" data-en="Any status" data-ne="कुनै पनि स्थिति">Any status</option><option value="pending" data-en="Pending" data-ne="बाँकी">Pending</option><option value="done" data-en="Done" data-ne="सम्पन्न">Done</option><option value="recurring" data-en="Recurring" data-ne="दोहोरिने">Recurring</option></select></div>
         <div class="field"><label for="fltFrom" data-en="From BS date" data-ne="सुरु बि.सं. मिति">From BS date</label><input id="fltFrom" placeholder="2083-01-01" data-phen="2083-01-01" data-phne="२०८३-०१-०१"></div>
         <div class="field"><label for="fltTo" data-en="To BS date" data-ne="अन्त्य बि.सं. मिति">To BS date</label><input id="fltTo" placeholder="2083-12-30" data-phen="2083-12-30" data-phne="२०८३-१२-३०"></div>
@@ -565,6 +594,7 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
         <label class="fl"><input type="checkbox" id="icsTxn"> <span data-en="Transactions" data-ne="कारोबार">Transactions</span></label>
         <label class="fl"><input type="checkbox" id="icsNote"> <span data-en="Notes" data-ne="नोट">Notes</span></label>
         <label class="fl"><input type="checkbox" id="icsShop"> <span data-en="Shopping" data-ne="किनमेल">Shopping</span></label>
+        <label class="fl"><input type="checkbox" id="icsEvent" checked> <span data-en="Events &amp; leave" data-ne="कार्यक्रम र छुट्टी">Events &amp; leave</span></label>
       </div>
       <div class="row" style="margin-top:10px">
         <div class="field" style="max-width:200px"><label for="icsYear" data-en="Holiday BS year" data-ne="बिदा बि.सं. वर्ष">Holiday BS year</label><select id="icsYear"></select></div>
@@ -623,6 +653,14 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
   <div id="printArea" aria-hidden="true"></div>
 </main>
 <div class="toastwrap" id="toasts" aria-live="polite"></div>
+<div class="qdwrap" id="quickDlg" role="dialog" aria-modal="true" aria-labelledby="qdTitle" hidden>
+  <div class="qd">
+    <div class="qdhead"><h2 id="qdTitle" data-en="Quick entry" data-ne="छिटो प्रविष्टि">Quick entry</h2><button type="button" class="x" id="qdClose" aria-label="Close" data-arien="Close" data-arine="बन्द गर्नुहोस्" title="Close" data-tien="Close" data-tine="बन्द गर्नुहोस्">✕</button></div>
+    <div class="qdsub" id="qdDate"></div>
+    <div class="qdtypes" id="qdTypes" role="tablist" aria-label="Entry type" data-arien="Entry type" data-arine="प्रविष्टि प्रकार"></div>
+    <div id="qdBody"></div>
+  </div>
+</div>
 
 <!-- Local Excel library (downloaded by the app's build/setup; if missing, Excel buttons explain what to do) -->
 <script src="xlsx.full.min.js" defer></script>
@@ -759,20 +797,36 @@ const gh=y=>Array.isArray(H[y])?H[y]:defs(y);
 function syh(y){const a=[],Ls=lens(y);if(!Ls)return a;for(let m=1;m<=12;m++)for(let d=1;d<=Ls[m-1];d++){const p=PM[dk(y,m,d)];if(p&&p.h)a.push({m,d,n:p.f||"सार्वजनिक बिदा",s:1})}return a}
 const ah=y=>{const u=gh(y).map(h=>({...h})),have=new Set(u.map(h=>h.m*100+h.d));return u.concat(syh(y).filter(h=>!have.has(h.m*100+h.d)))};
 function hmap(y){const o={};ah(y).forEach(h=>{(o[h.m*100+h.d]=o[h.m*100+h.d]||[]).push(h.n)});return o}
+function holSetBetween(fromK,toK){const o=new Set();const lo=Math.max(fromK,Y0*10000+101),hi=Math.min(toK,Y1*10000+1232);for(let y=Math.floor(lo/10000);y<=Math.floor(hi/10000);y++)ah(y).forEach(h=>{const Ls=lens(y);if(!Ls)return;const k=dk(y,h.m,Math.min(h.d,Ls[h.m-1]));if(k>=lo&&k<=hi)o.add(k)});return o}
+function leaveSetBetween(fromK,toK){
+  const o=new Set(),hi=Math.min(toK,Y1*10000+1232);
+  IT.forEach(i=>{
+    if(i.type!=="leave")return;
+    const a=Math.max(i.date,fromK),b=Math.min(itemEnd(i),hi);if(a>b)return;
+    const ds=bs2ad(Math.floor(a/10000),Math.floor(a/100)%100,a%100),de=bs2ad(Math.floor(b/10000),Math.floor(b/100)%100,b%100);
+    if(ds===null||de===null||de<ds||(de-ds)/DAY>400)return;
+    const hs=holSetBetween(a,b);
+    for(let ts=ds;ts<=de;ts+=DAY){const bb=ad2bs(ts);if(!bb)continue;const k2=dk(...bb);if(!hs.has(k2)&&!isWeekend(weekdayOf(ts),ts))o.add(k2)}
+  });
+  return o}
 function cleanHList(a){return Array.isArray(a)?a.filter(h=>h&&Number.isInteger(h.m)&&h.m>=1&&h.m<=12&&Number.isInteger(h.d)&&h.d>=1&&h.d<=32&&typeof h.n==="string"&&h.n.trim()).map(h=>({m:h.m,d:h.d,n:h.n.slice(0,200)})):null}
-const IC={txn:"#2e9e5b",task:"#e0a020",note:"#3a7bd5",shop:"#9b59b6",bday:"#e75480"};
+const IC={txn:"#2e9e5b",task:"#e0a020",note:"#3a7bd5",shop:"#9b59b6",bday:"#e75480",event:"#f57c00",leave:"#00897b"};
 const CATS=["Food","Rent","Transport","Health","Education","Utilities","Shopping","Entertainment","Personal","Salary","Business","Remittance","Interest","Other"];
 const CATNE={Food:"खाना",Rent:"घरभाडा",Transport:"यातायात",Health:"स्वास्थ्य",Education:"शिक्षा",Utilities:"बिल/सेवा",Shopping:"किनमेल",Entertainment:"मनोरञ्जन",Personal:"व्यक्तिगत",Salary:"तलब",Business:"व्यापार",Remittance:"रेमिट्यान्स",Interest:"ब्याज",Other:"अन्य"};
 const CAT_EXP=["Food","Rent","Transport","Health","Education","Utilities","Shopping","Entertainment","Personal","Other"];
 const CAT_INC=["Salary","Business","Remittance","Interest","Other"];
 const REC_SET=new Set(["daily","weekly","monthly","yearly"]);
 const REC_NE={daily:"दैनिक",weekly:"साप्ताहिक",monthly:"मासिक",yearly:"वार्षिक"};
-const TYPE_NE={txn:"कारोबार",task:"काम",note:"नोट",shop:"किनमेल",bday:"जन्मदिन"};
+const TYPE_NE={txn:"कारोबार",task:"काम",note:"नोट",shop:"किनमेल",bday:"जन्मदिन",event:"कार्यक्रम",leave:"कार्यालय छुट्टी"};
 const t=(en,ne)=>np?ne:en;
 const cleanCat=v=>{const x=String(v||"").trim();const f=CATS.find(c=>c.toLowerCase()===x.toLowerCase());return f||x.slice(0,24)};
 const catName=c=>np?(CATNE[c]||c||"अन्य"):(c||"Uncategorized");
 const recLabel=r=>!r?"":(np?REC_NE[r]:r);
 const itemRec=i=>i.type==="bday"?"yearly":(REC_SET.has(i.rec)?i.rec:"");
+const isSpan=i=>!!i&&Number.isInteger(i.endDate)&&i.endDate>i.date;
+const itemEnd=i=>isSpan(i)?i.endDate:i.date;
+function spanDays(i){const a=i.date,b=itemEnd(i),ts=bsTs(a),te=bsTs(b);if(ts===null||te===null||te<ts)return 0;return Math.round((te-ts)/DAY)+1}
+const spanChip=i=>{const dn=spanDays(i);return dn>1?`<span class="chip">↔ ${n(dn)} ${t("days","दिन")}</span>`:""};
 const bsTs=k=>bs2ad(Math.floor(k/10000),Math.floor(k/100)%100,k%100);
 const kparts=k=>[Math.floor(k/10000),Math.floor(k/100)%100,k%100];
 function nextOcc(i,k){const r=itemRec(i);
@@ -782,7 +836,8 @@ function nextOcc(i,k){const r=itemRec(i);
   if(r==="yearly"){const y=Math.floor(k/10000)+1;return y>Y1?null:bdayIn(i,y)}
   return null}
 function occAt(i,k){
-  const r=itemRec(i);if(!r)return k===i.date;
+  const r=itemRec(i);
+  if(!r){if(isSpan(i))return k>=i.date&&k<=i.endDate&&!(i.skip&&i.skip.indexOf(k)>=0);return k===i.date}
   if(k<i.date||i.skip&&i.skip.indexOf(k)>=0)return false;
   if(i.recUntil&&k>i.recUntil)return false;
   if(r==="yearly"){const y=Math.floor(k/10000);return y>=Math.floor(i.date/10000)&&bdayIn(i,y)===k}
@@ -790,8 +845,14 @@ function occAt(i,k){
   if(r==="weekly"){const a=bsTs(i.date),b=bsTs(k);if(a===null||b===null)return false;const d=Math.round((b-a)/DAY);return d>=0&&d%7===0}
   if(r==="monthly"){const y0=Math.floor(i.date/10000),m0=Math.floor(i.date/100)%100,d0=i.date%100;const y=Math.floor(k/10000),m=Math.floor(k/100)%100;if(y*12+m<y0*12+m0)return false;const Ls=lens(y);return !!Ls&&k===dk(y,m,Math.min(d0,Ls[m-1]))}
   return false}
+function spanDates(i,fromK,toK){
+  const out=[],end=Math.min(itemEnd(i),toK);
+  if(fromK>toK||end<i.date||i.date>toK)return out;
+  let k=fromK>i.date?fromK:i.date,guard=0;
+  while(k<=end&&guard++<800){if(!(i.skip&&i.skip.indexOf(k)>=0))out.push(k);k=shiftBs(k,1)}
+  return out}
 function occList(i,fromK,toK){
-  const r=itemRec(i);if(!r)return (i.date>=fromK&&i.date<=toK)?[i.date]:[];
+  const r=itemRec(i);if(!r){if(isSpan(i))return spanDates(i,fromK,toK);return (i.date>=fromK&&i.date<=toK)?[i.date]:[]}
   const out=[];const end=Math.min(toK,i.recUntil||toK);if(end<i.date||fromK>toK)return out;
   let k=i.date,guard=0;
   if(r==="daily"||r==="weekly"){const step=r==="daily"?1:7;if(fromK>k){const a=bsTs(k),b=bsTs(fromK);if(a!==null&&b!==null){const n=Math.ceil((b-a)/(DAY*step));k=shiftBs(k,n*step);while(k<fromK&&guard++<5)k=shiftBs(k,step)}}}
@@ -801,8 +862,9 @@ function occList(i,fromK,toK){
 function reidx(){BD={};RECI=[];IT.forEach(i=>{(BD[i.date]=BD[i.date]||[]).push(i);if(itemRec(i))RECI.push(i)})}
 function itemsOn(k){
   const out=[],seen=new Set();
-  (BD[k]||[]).forEach(i=>{let go=true;if(itemRec(i)){if(i.skip&&i.skip.indexOf(k)>=0)go=false;else if(!occAt(i,k))go=false}if(go){out.push({i,occ:k});seen.add(i.id)}});
-  RECI.forEach(i=>{if(seen.has(i.id))return;if(occAt(i,k))out.push({i,occ:k})});
+  (BD[k]||[]).forEach(i=>{let go=true;if(i.skip&&i.skip.indexOf(k)>=0)go=false;else if(!occAt(i,k))go=false;if(go){out.push({i,occ:k});seen.add(i.id)}});
+  RECI.forEach(i=>{if(seen.has(i.id))return;if(occAt(i,k)){out.push({i,occ:k});seen.add(i.id)}});
+  IT.forEach(i=>{if(seen.has(i.id)||!isSpan(i))return;if(occAt(i,k)){out.push({i,occ:k});seen.add(i.id)}});
   return out}
 function oState(i,k){const v=OCC[i.id+"@"+k];if(v)return v;return (k===i.date&&i.done)?"d":""}
 function oSet(i,k,v){const kk=i.id+"@"+k;if(v)OCC[kk]=v;else delete OCC[kk];if(k===i.date&&(i.type==="task"||i.type==="shop")){i.done=v==="d";putIt(i).catch(()=>{})}sv("npc_occ",OCC)}
@@ -840,6 +902,7 @@ const putIt=o=>writeTx("items",st=>st.put(o));
 const delIt=id=>writeTx("items",st=>st.delete(id));
 const putKv=(k,v)=>writeTx("kv",st=>st.put({k,v}));
 async function addItem(o){
+  if(o&&o.endDate!==undefined&&o.endDate!==null){const k0=parseBs(bsStr(o.endDate));if(k0===null||k0<=o.date)delete o.endDate}
   if(DB){const id=await new Promise((ok,no)=>{try{const t=DB.transaction("items","readwrite");const r=t.objectStore("items").add(o);t.oncomplete=()=>ok(r.result);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)}catch(e){no(e)}});o.id=id}
   else{o.id=Date.now()+Math.random();toast(t("Storage unavailable — this entry is not saved past this session.","भण्डारण उपलब्ध छैन — यो प्रविष्टि यो सत्रभन्दा बाहिर सुरक्षित हुँदैन।"),"err",5000)}
   IT.push(o);return o;
@@ -868,7 +931,10 @@ function normalizeItem(i){
   if(i.type==="txn"){o.kind=i.kind==="income"?"income":"expense";o.amount=+i.amount;if(!(o.amount>0))return null;const c=cleanCat(i.cat);if(c)o.cat=c}
   if(i.type==="task"){o.time=String(i.time||"");o.tag=String(i.tag||"").slice(0,20);const r=+i.remind;if(r>0)o.remind=Math.min(60,r);o.done=!!i.done}
   if(i.type==="shop")o.done=!!i.done;
+  if(i.type==="event"){o.time=String(i.time||"");o.tag=String(i.tag||"").slice(0,20);const r=+i.remind;if(r>0)o.remind=Math.min(60,r)}
+  if(i.type==="leave"){const r=+i.remind;if(r>0)o.remind=Math.min(60,r)}
   if(i.type!=="bday"&&typeof i.rec==="string"&&REC_SET.has(i.rec)){o.rec=i.rec;const u=+i.recUntil;if(Number.isInteger(u)&&parseBs(bsStr(u))!==null&&u>=o.date)o.recUntil=u}
+  if(!o.rec&&i.endDate!==undefined&&i.endDate!==null){const e=Number(i.endDate);if(Number.isInteger(e)&&e>o.date&&parseBs(bsStr(e))!==null&&(bsTs(e)-bsTs(o.date))/DAY<=730)o.endDate=e}
   if(Array.isArray(i.skip)){const sk=i.skip.filter(k=>Number.isInteger(k)&&parseBs(bsStr(k))!==null).slice(0,120);if(sk.length)o.skip=sk}
   return o;
 }
@@ -899,9 +965,12 @@ function render(){
   for(let d=1;d<=len;d++){
     const dt=new Date(st+(d-1)*DAY),adDay=dt.getUTCDate(),dow=(w+d-1)%7,hn=hm[M*100+d],pm=PM[dk(Y,M,d)];
     const wk=isWeekend(dow,st+(d-1)*DAY);
-    const cl=["day",dow===6?"sat":dow===0?"sun":"",wk?"weekend":"",hn?"hol":"",(Y===today[0]&&M===today[1]&&d===today[2])?"today":"",(SEL[0]===Y&&SEL[1]===M&&SEL[2]===d)?"sel":""].filter(Boolean).join(" ");
+    const kk=dk(Y,M,d),itsD=itemsOn(kk);
+    const insp=itsD.some(x=>{const i=x.i;return (i.type==="event"||i.type==="leave")&&isSpan(i)&&i.date<kk&&kk<=i.endDate});
+    const spanh=itsD.some(x=>{const i=x.i;return (i.type==="event"||i.type==="leave")&&isSpan(i)&&i.date===kk});
+    const cl=["day",dow===6?"sat":dow===0?"sun":"",wk?"weekend":"",hn?"hol":"",(Y===today[0]&&M===today[1]&&d===today[2])?"today":"",(SEL[0]===Y&&SEL[1]===M&&SEL[2]===d)?"sel":"",insp?"insp":"",spanh?"spanh":""].filter(Boolean).join(" ");
     const tip=esc((pm&&pm.t?pm.t:"")+(pm&&pm.f?" · "+pm.f:"")+(hn?" · "+hn.join(", "):""));
-    h+=`<div class="${cl}" data-d="${d}" role="gridcell" tabindex="0" aria-label="${esc(bsPretty(dk(Y,M,d))+" · "+(hn?hn[0]:"")+(wk?" · "+t("weekend","साप्ताहिक बिदा"):""))}" title="${tip}"><b>${n(d)}</b><small>${adDay===1?AM[dt.getUTCMonth()]+" 1":adDay}</small>${pm&&pm.t?`<span class="tt">${esc(pm.t)}</span>`:""}${dots(Y,M,d)}${hn?`<i>${esc(hn[0].split(",")[0])}</i>`:wk?`<i>${t("Holiday","बिदा")}</i>`:""}</div>`;
+    h+=`<div class="${cl}" data-d="${d}" role="gridcell" tabindex="0" aria-label="${esc(bsPretty(dk(Y,M,d))+" · "+(hn?hn[0]:"")+(wk?" · "+t("weekend","साप्ताहिक बिदा"):""))}" title="${tip}"><b>${n(d)}</b><small>${adDay===1?AM[dt.getUTCMonth()]+" 1":adDay}</small>${pm&&pm.t?`<span class="tt">${esc(pm.t)}</span>`:""}${dots(Y,M,d)}${(()=>{const sp=itsD.filter(x=>{const i=x.i;return (i.type==="event"||i.type==="leave")&&i.date===kk&&(isSpan(i)||i.type==="leave")});return sp.length?`<span class="tchips">${sp.slice(0,2).map(x=>`<s style="background:${IC[x.i.type]}" title="${esc(x.i.text)}">${esc(x.i.text.slice(0,6))}</s>`).join("")}</span>`:""})()}${hn?`<i>${esc(hn[0].split(",")[0])}</i>`:wk?`<i>${t("Holiday","बिदा")}</i>`:(itsD.length?`<i style="color:var(--mu)">${esc((itsD[0].i.type==="txn"?(itsD[0].i.text||(itsD[0].i.kind==="income"?t("Income","आय"):t("Expense","खर्च"))):itsD[0].i.text).slice(0,10))}</i>`:"")}</div>`;
   }
   $("gr").innerHTML=h;
   $("ms").value=M;$("ys").value=Y;
@@ -921,7 +990,7 @@ function info(){
     (wk?`<div style="color:var(--rd)">${t("Weekend holiday","साप्ताहिक बिदा")} (${dow===6?t("Saturday","शनिबार"):t("Sunday","आइतबार")})</div>`:"")+
     (inc||ex?`<div class="sum">${t("Income","आय")} ${rs(inc)} · ${t("Expense","खर्च")} ${rs(ex)} · ${t("Balance","बाँकी")} ${rs(inc-ex)}</div>`:"")+
     `<div class="row no-print" style="margin-top:8px"><button id="infoPan" type="button">🕉 ${t("Full panchanga","पूरा पञ्चाङ्ग")}</button><button id="infoPrint" type="button">🖨 ${t("Print month","महिना प्रिन्ट")}</button><button id="infoShare" type="button">📤 ${t("Share day","दिन सेयर")}</button></div>`+
-    sec("txn",t("Income / Expense","आय / खर्च"))+sec("task",t("Reminder tasks & events","सम्झना काम र घटना"))+sec("note",t("Notes","नोट"))+sec("bday",t("Birthdays & Anniversaries","जन्मदिन र वार्षिकोत्सव"))+sec("shop",t("Shopping list","किनमेल सूची"))+
+    sec("txn",t("Income / Expense","आय / खर्च"))+sec("task",t("Reminder tasks & events","सम्झना काम र घटना"))+sec("event",t("Events (multi-day)","कार्यक्रम (बहुदिने)"))+sec("leave",t("Office leave","कार्यालय छुट्टी"))+sec("note",t("Notes","नोट"))+sec("bday",t("Birthdays & Anniversaries","जन्मदिन र वार्षिकोत्सव"))+sec("shop",t("Shopping list","किनमेल सूची"))+
     editForm();
   const tyEl=$("ty");if(tyEl){tyEl.value=EDIT&&EDIT.type==="txn"?(EDIT.kind==="income"?"income":"expense"):(EDIT?EDIT.type:LT);tyUi()}
   if(EDIT)fillEdit();
@@ -929,9 +998,10 @@ function info(){
 function editForm(){
   const e=EDIT,tt=$("tx")&&document.activeElement&&document.activeElement.id==="tx"?$("tx").value:null;
   const opts=(a,v,ne)=>a.map(x=>`<option value="${esc(x)}"${x===v?" selected":""}>${esc(np?(ne&&ne[x]||x):x)}</option>`).join("");
-  return `<div class="row" style="margin-top:12px"><select id="ty" aria-label="${t("Entry type","प्रविष्टि प्रकार")}"><option value="income">${t("Income","आय")}</option><option value="expense">${t("Expense","खर्च")}</option><option value="task">${t("Reminder task / event","सम्झना काम / घटना")}</option><option value="note">${t("Note","नोट")}</option><option value="bday">${t("Birthday / Anniversary","जन्मदिन / वार्षिकोत्सव")}</option><option value="shop">${t("Shopping item","किनमेल सामान")}</option></select><input id="at" type="number" step="any" min="0" placeholder="${t("Amount","रकम")}" aria-label="${t("Amount","रकम")}"><input id="tm" type="time" aria-label="${t("Time","समय")}"></div>`+
+  return `<div class="row" style="margin-top:12px"><select id="ty" aria-label="${t("Entry type","प्रविष्टि प्रकार")}"><option value="income">${t("Income","आय")}</option><option value="expense">${t("Expense","खर्च")}</option><option value="task">${t("Reminder task / event","सम्झना काम / घटना")}</option><option value="note">${t("Note","नोट")}</option><option value="bday">${t("Birthday / Anniversary","जन्मदिन / वार्षिकोत्सव")}</option><option value="shop">${t("Shopping item","किनमेल सामान")}</option><option value="event">${t("Event (multi-day)","कार्यक्रम (बहुदिने)")}</option><option value="leave">${t("Office leave","कार्यालय छुट्टी")}</option></select><input id="at" type="number" step="any" min="0" placeholder="${t("Amount","रकम")}" aria-label="${t("Amount","रकम")}"><input id="tm" type="time" aria-label="${t("Time","समय")}"></div>`+
   `<div class="row"><select id="cat" hidden aria-label="${t("Category","श्रेणी")}"><option value="">${t("Category…","श्रेणी…")}</option>${opts(CATS,"",CATNE)}</select><select id="tg" hidden aria-label="${t("Tag","ट्याग")}"><option value="">${t("Tag…","ट्याग…")}</option><option>Conference</option><option>Workshop</option><option>Meeting</option><option>Event</option><option>Personal</option></select><select id="rm" hidden aria-label="${t("Reminder","सम्झना")}"><option value="">${t("Remind: day of","सम्झना: दिनमै")}</option><option value="1">${t("1 day before","१ दिन अघि")}</option><option value="3">${t("3 days before","३ दिन अघि")}</option><option value="7">${t("1 week before","१ हप्ता अघि")}</option><option value="14">${t("2 weeks before","२ हप्ता अघि")}</option></select></div>`+
-  `<div class="row"><select id="rc" aria-label="${t("Repeat","दोहोर्याउने")}"><option value="">${t("No repeat","दोहोरिने छैन")}</option><option value="daily">${t("Daily","दैनिक")}</option><option value="weekly">${t("Weekly","साप्ताहिक")}</option><option value="monthly">${t("Monthly","मासिक")}</option><option value="yearly">${t("Yearly","वार्षिक")}</option></select><input id="rcU" class="grow" placeholder="${t("Repeat until (BS 2084-12-30, optional)","कहिलेसम्म (बि.सं. २०८४-१२-३०, वैकल्पिक)")}" aria-label="${t("Repeat until","कहिलेसम्म")}"></div>`+
+  `<div class="row"><input id="endD" class="grow" placeholder="${t("End BS date for multi-day (2083-01-07, optional)","बहुदिनेको अन्त्य बि.सं. मिति (२०८३-०१-०७, वैकल्पिक)")}" aria-label="${t("End date","अन्त्य मिति")}" hidden></div>
+  <div class="row"><select id="rc" aria-label="${t("Repeat","दोहोर्याउने")}"><option value="">${t("No repeat","दोहोरिने छैन")}</option><option value="daily">${t("Daily","दैनिक")}</option><option value="weekly">${t("Weekly","साप्ताहिक")}</option><option value="monthly">${t("Monthly","मासिक")}</option><option value="yearly">${t("Yearly","वार्षिक")}</option></select><input id="rcU" class="grow" placeholder="${t("Repeat until (BS 2084-12-30, optional)","कहिलेसम्म (बि.सं. २०८४-१२-३०, वैकल्पिक)")}" aria-label="${t("Repeat until","कहिलेसम्म")}"></div>`+
   `<div class="row"><input id="tx" class="grow" placeholder="${t("Description","विवरण")}" aria-label="${t("Description","विवरण")}"><button id="ad" class="p">${EDIT?t("Save changes","परिवर्तन सुरक्षित"):t("Add","थप")}</button>${EDIT?'<button id="adCancel" type="button">'+t("Cancel","रद्द")+"</button>":""}</div>`;
 }
 function fillEdit(){
@@ -939,18 +1009,20 @@ function fillEdit(){
   const set=(id,v)=>{const x=$(id);if(x&&v!=null)x.value=v};
   set("tx",e.text);set("at",e.amount||"");set("tm",e.time||"");set("cat",e.cat||"");set("tg",e.tag||"");set("rm",e.remind||"");
   set("rc",e.type==="bday"?"yearly":(e.rec||""));set("rcU",e.recUntil?bsStr(e.recUntil):"");
+  set("endD",isSpan(e)?bsStr(e.endDate):"");
   tyUi();
 }
 function tyUi(){
   const tyEl=$("ty");if(!tyEl)return;
   const v=tyEl.value;
   if($("at"))$("at").style.display=(v==="income"||v==="expense")?"":"none";
-  if($("tm"))$("tm").style.display=v==="task"?"":"none";
-  if($("tg"))$("tg").hidden=v!=="task";
-  if($("rm"))$("rm").hidden=v!=="task";
+  if($("tm"))$("tm").style.display=(v==="task"||v==="event")?"":"none";
+  if($("tg"))$("tg").hidden=!(v==="task"||v==="event");
+  if($("rm"))$("rm").hidden=!(v==="task"||v==="event");
   if($("cat"))$("cat").hidden=!(v==="income"||v==="expense");
   if($("rc"))$("rc").hidden=v==="bday";
   if($("rcU"))$("rcU").hidden=v==="bday"||!$("rc").value;
+  if($("endD"))$("endD").hidden=!(v==="event"||v==="leave");
 }
 function itemRow(i,occ,actions){
   const st=oState(i,occ),rec=itemRec(i);
@@ -959,9 +1031,13 @@ function itemRow(i,occ,actions){
   if(i.type==="txn")main=`<span style="color:${i.kind==="income"?"var(--ok)":"var(--rd)"}${st==="s"?";text-decoration:line-through;opacity:.55":""}">${i.kind==="income"?"+":"−"} ${rs(i.amount)}${i.text?" · "+esc(i.text):""}</span>${i.cat?chip(catName(i.cat)):""}`;
   else if(i.type==="note")main=`<span>${esc(i.text)}</span>`;
   else if(i.type==="bday")main=`<span>🎂 ${esc(i.text)} <em>${t("every year","हरेक वर्ष")}</em></span>`;
+  else if(i.type==="event")main=`<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${i.time?n(i.time)+" ":""}📌 ${esc(i.text)}</span>`;
+  else if(i.type==="leave")main=`<span>🏖 ${esc(i.text)||t("Office leave","कार्यालय छुट्टी")}</span>`;
   if(i.type==="task"||i.type==="shop")main=`<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input type="checkbox" data-tg="${i.id}" data-occ="${occ}" ${st==="d"?"checked":""} aria-label="${t("Mark done","सम्पन्न भयो")}" class="selchk"><span class="${st==="d"?"dn":st==="s"?"dn":""}">${i.time?n(i.time)+" ":""}${esc(i.text)}</span>${i.tag?chip(esc(i.tag)):""}</span>`;
-  if(i.type==="task"&&i.remind)main+=`<em>⏰ ${n(i.remind)}d</em>`;
-  const chips=[];if(rec&&i.type!=="bday")chips.push(`<span class="rc">↻ ${recLabel(rec)}</span>`);
+  if((i.type==="task"||i.type==="event")&&i.remind)main+=`<em>⏰ ${n(i.remind)}d</em>`;
+  const chips=[];
+  if((i.type==="event"||i.type==="leave")&&isSpan(i)){chips.push(`<span class="chip">↔ ${n(bsStr(i.date))} → ${n(bsStr(i.endDate))}</span>`);chips.push(spanChip(i))}
+  if(rec&&i.type!=="bday")chips.push(`<span class="rc">↻ ${recLabel(rec)}</span>`);
   if(occ!==i.date&&rec)chips.push(`<span class="chip">${t("from","देखि")} ${n(bsStr(i.date))}</span>`);
   if(st==="s")chips.push(`<span class="chip">${t("skipped","छोडिएको")}</span>`);
   const b=[];
@@ -1005,22 +1081,32 @@ $("info").onclick=async e=>{
   let recUntil=null;
   if(recV&&rcU){recUntil=parseBs(rcU);if(recUntil===null){toast(t("“Repeat until” must be a BS date like 2084-12-30","“कहिलेसम्म” बि.सं. मिति हुनुपर्छ जस्तै २०८४-१२-३०"),"err");return}if(recUntil<k){toast(t("Repeat-until date is before the entry date","दोहोरिने अन्तिम मिति पहिलेको मितिभन्दा अघि छ"),"err");return}}
   let o;
+  let endK=null;
+  if(ty==="event"||ty==="leave"){
+    const ed=$("endD")&&typeof $("endD").value==="string"?$("endD").value.trim():"";
+    if(ed){endK=parseBs(ed);if(endK===null){toast(t("End date must be BS like 2083-01-07","अन्त्य मिति बि.सं. जस्तै २०८३-०१-०७ हुनुपर्छ"),"err");return}if(endK<k){toast(t("End date is before the start date","अन्त्य मिति सुरु मितिभन्दा अघि छ"),"err");return}}
+  }
   if(ty==="income"||ty==="expense"){if(!(a>0)){toast(t("Enter an amount","रकम लेख्नुहोस्"),"err");return}o={date:k,type:"txn",kind:ty,amount:a,text:v};const c=$("cat")?$("cat").value:"";if(c)o.cat=c}
   else{
-    if(!v){toast(t("Enter a description","विवरण लेख्नुहोस्"),"err");return}
+    if(!v&&ty!=="leave"){toast(t("Enter a description","विवरण लेख्नुहोस्"),"err");return}
     o={date:k,type:ty,text:v};
     if(ty==="task"){o.time=$("tm").value;o.done=false;o.tag=$("tg").value||"";const r=+$("rm").value;if(r>0)o.remind=r}
+    if(ty==="event"){o.time=$("tm")?$("tm").value:"";o.tag=$("tg")?$("tg").value||"":"";const r=$("rm")?+$("rm").value:0;if(r>0)o.remind=r}
+    if(ty==="leave"&&!v)o.text=t("Office leave","कार्यालय छुट्टी");
     if(ty==="bday")o.rec="yearly";
     if(ty==="shop")o.done=false;
     if((ty==="task"&&o.time)||ty==="bday"||o.remind)if(window.Notification&&Notification.permission==="default")Notification.requestPermission().catch(()=>{});
+    if(endK&&endK>k&&!recV)o.endDate=endK;
   }
   if(recV&&ty!=="bday"){o.rec=recV;if(recUntil)o.recUntil=recUntil}
   if(EDIT){
-    const it=EDIT,oldType=it.type;delete it.rec;delete it.recUntil;if(it.type==="txn")delete it.cat;
+    const it=EDIT,oldType=it.type;delete it.rec;delete it.recUntil;if(it.type==="txn")delete it.cat;delete it.endDate;
     Object.assign(it,{type:o.type,text:o.text});
     if(o.type==="txn"){it.kind=o.kind;it.amount=o.amount;if(o.cat)it.cat=o.cat;delete it.time;delete it.tag;delete it.remind}
     if(o.type==="task"){it.time=o.time;it.tag=o.tag;it.remind=o.remind;if(oldType!=="task")it.done=false;delete it.kind;delete it.amount;delete it.cat}
-    if(o.type==="bday"){it.rec="yearly";delete it.kind;delete it.amount;delete it.cat;delete it.time;delete it.tag;delete it.remind}
+    if(o.type==="event"){it.time=o.time||"";it.tag=o.tag||"";if(o.remind)it.remind=o.remind;if(o.endDate)it.endDate=o.endDate;delete it.kind;delete it.amount;delete it.cat;delete it.done}
+    if(o.type==="leave"){if(o.endDate)it.endDate=o.endDate;delete it.kind;delete it.amount;delete it.cat;delete it.time;delete it.tag;delete it.remind;delete it.done}
+    if(o.type==="bday"){it.rec="yearly";delete it.kind;delete it.amount;delete it.cat;delete it.time;delete it.tag;delete it.remind;delete it.endDate}
     if(o.rec)it.rec=o.rec;if(o.recUntil)it.recUntil=o.recUntil;
     const nrm=normalizeItem(it)||it;await putIt(nrm).catch(()=>{});
     Object.keys(OCC).forEach(k=>{if(k.startsWith(it.id+"@"))delete OCC[k]});
@@ -1028,14 +1114,165 @@ $("info").onclick=async e=>{
   }
   await addItem(o);render();
 };
-$("gr").onclick=e=>{const c=e.target.closest(".day");if(c&&c.dataset.d){SEL=[Y,M,+c.dataset.d];render();syncDatePickerBoxes()}};
-$("gr").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){const c=e.target.closest(".day");if(c&&c.dataset.d){e.preventDefault();SEL=[Y,M,+c.dataset.d];render()}}};
+$("gr").onclick=e=>{const c=e.target.closest(".day");if(c&&c.dataset.d){SEL=[Y,M,+c.dataset.d];render();syncDatePickerBoxes();qdOpen(SEL)}};
+$("gr").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){const c=e.target.closest(".day");if(c&&c.dataset.d){e.preventDefault();SEL=[Y,M,+c.dataset.d];render();syncDatePickerBoxes();qdOpen(SEL)}}};
 function go(d){M+=d;if(M<1){M=12;Y--}if(M>12){M=1;Y++}if(Y<Y0){Y=Y0;M=1}if(Y>Y1){Y=Y1;M=12}render();syncDatePickerBoxes()}
 $("pv").onclick=()=>go(-1);$("nx").onclick=()=>go(1);
 $("td").onclick=()=>{today=calcToday();Y=today[0];M=today[1];SEL=[...today];render()};
 $("pickBtn").onclick=()=>{$("bsPick").hidden=!$("bsPick").hidden};
 $("ms").onchange=e=>{M=+e.target.value;render();syncDatePickerBoxes()};
 $("ys").onchange=e=>{Y=+e.target.value;render();syncDatePickerBoxes()};
+
+
+/* ---------- quick-entry dialog (tap a date in the grid) ---------- */
+const QD={open:false,type:"expense",start:null};
+const qdTypesList=()=>[["income","💵 "+t("Income","आय")],["expense","💸 "+t("Expense","खर्च")],["note","📝 "+t("Note","नोट")],["task","☑ "+t("Task","काम")],["event","📌 "+t("Heading / Event","शीर्षक / कार्यक्रम")],["leave","🏖 "+t("Office leave","कार्यालय छुट्टी")],["holiday","🎉 "+t("Custom holiday","आफ्नो बिदा")],["bday","🎂 "+t("Birthday","जन्मदिन")],["shop","🛒 "+t("Shopping","किनमेल")]];
+const QD_WIRE={income:"income",expense:"expense",note:"note",task:"task",event:"event",leave:"leave",holiday:"holiday",bday:"bday",shop:"shop"};
+const qdIsOpen=()=>!!(QD.open&&$("quickDlg")&&!$("quickDlg").hidden);
+function qdTypeLabel(ty){if(ty==="holiday")return np?"सार्वजनिक बिदा":"Holiday";return np&&TYPE_NE[ty]?TYPE_NE[ty]:ty}
+function qdOpen(selArr){
+  const y=(selArr||SEL)[0],m=(selArr||SEL)[1],d=(selArr||SEL)[2],k=dk(y,m,d);
+  if(parseBs(bsStr(k))===null)return;
+  QD.open=true;QD.start=k;
+  if(!QD_WIRE[QD.type])QD.type="expense";
+  QD.type=QD_WIRE[QD.type]||"expense";
+  const pk=dk(y,m,d),pm=PM[pk],hn=hmap(y)[m*100+d]||[];
+  $("qdDate").innerHTML=`<b>${n(bsStr(k))}</b> BS · ${esc(bsPretty(k))} · ${esc(adPretty(bsTs(k)))} AD${pm&&pm.t?" · "+esc(pm.t):""}${hn.length?" · 🔴 "+esc(hn.join(", ")):""}`;
+  qdRender();
+  $("quickDlg").hidden=false;
+  document.body.style.overflow="hidden";
+  const f=$("qdBody")&&$("qdBody").querySelector("input,select,textarea");
+  if(f&&f.focus)try{f.focus()}catch(e){}
+}
+function qdClose(){$("quickDlg").hidden=true;document.body.style.overflow="";QD.open=false}
+function qdSetType(ty){QD.type=QD_WIRE[ty]||ty;qdRender();const f=$("qdBody")&&$("qdBody").querySelector("input,select,textarea");if(f&&f.focus)try{f.focus()}catch(e){}}
+function qdRender(){
+  if(!$("quickDlg"))return;
+  const k=QD.start||dk(...SEL),y=Math.floor(k/10000),m=Math.floor(k/100)%100,d=k%100,ty=QD.type;
+  $("qdTypes").innerHTML=qdTypesList().map(([v,lb])=>`<button type="button" data-qdtype="${v}" class="${v===ty?"on":""}${v==="holiday"?" qdhol":""}" aria-pressed="${v===ty}">${lb}</button>`).join("");
+  let h="";
+  if(ty==="income"||ty==="expense"){
+    h+=`<div class="qdfield"><label for="qdAmt">${t("Amount (Rs)","रकम (रू)")}</label><input id="qdAmt" type="number" step="any" min="0" inputmode="decimal" placeholder="${t("Amount","रकम")}"></div>`+
+       `<div class="qdfield"><label for="qdCat">${t("Category","श्रेणी")}</label><select id="qdCat"><option value="">${t("Category…","श्रेणी…")}</option>${CATS.map(c=>`<option value="${esc(c)}">${esc(catName(c))}</option>`).join("")}</select></div>`+
+       `<div class="qdfield"><label for="qdTxt">${t("Description","विवरण")}</label><input id="qdTxt" placeholder="${t("Description (optional)","विवरण (वैकल्पिक)")}"></div>`+
+       `<div class="qdfield"><label for="qdRec">${t("Repeat","दोहोर्याउने")}</label><select id="qdRec"><option value="">${t("No repeat","दोहरिने छैन")}</option><option value="daily">${t("Daily","दैनिक")}</option><option value="weekly">${t("Weekly","साप्ताहिक")}</option><option value="monthly">${t("Monthly","मासिक")}</option><option value="yearly">${t("Yearly","वार्षिक")}</option></select></div>`;
+  }else if(ty==="note"){
+    h+=`<div class="qdfield"><label for="qdTxt">${t("Note","नोट")}</label><textarea id="qdTxt" rows="3" placeholder="${t("Write a note…","नोट लेख्नुहोस्…")}"></textarea></div>`;
+  }else if(ty==="task"){
+    h+=`<div class="qdfield"><label for="qdTxt">${t("Task","काम")}</label><input id="qdTxt" placeholder="${t("What to do?","के गर्ने?")}"></div>`+
+       `<div class="qdrow"><div class="qdfield" style="flex:1"><label for="qdTm">${t("Time","समय")}</label><input id="qdTm" type="time"></div><div class="qdfield" style="flex:1"><label for="qdRm">${t("Remind","सम्झना")}</label><select id="qdRm"><option value="">${t("Day of","दिनमै")}</option><option value="1">${t("1 day before","१ दिन अघि")}</option><option value="3">${t("3 days before","३ दिन अघि")}</option><option value="7">${t("1 week before","१ हप्ता अघि")}</option></select></div></div>`+
+       `<div class="qdfield"><label for="qdTag">${t("Tag","ट्याग")}</label><select id="qdTag"><option value="">${t("Tag…","ट्याग…")}</option><option>Conference</option><option>Workshop</option><option>Meeting</option><option>Event</option><option>Personal</option></select></div>`+
+       `<div class="qdfield"><label for="qdRec">${t("Repeat","दोहोर्याउने")}</label><select id="qdRec"><option value="">${t("No repeat","दोहरिने छैन")}</option><option value="daily">${t("Daily","दैनिक")}</option><option value="weekly">${t("Weekly","साप्ताहिक")}</option><option value="monthly">${t("Monthly","मासिक")}</option><option value="yearly">${t("Yearly","वार्षिक")}</option></select></div>`;
+  }else if(ty==="event"){
+    h+=`<div class="qdfield"><label for="qdTxt">${t("Event name","कार्यक्रमको नाम")}</label><input id="qdTxt" placeholder="${t("e.g. 3-day workshop","जस्तै: ३ दिने कार्यशाला")}"></div>`+
+       `<div class="qdn" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="qdfield"><label for="qdDays">${t("Length (days)","अवधि (दिन)")}</label><input id="qdDays" type="number" min="1" max="60" step="1" value="1" inputmode="numeric"></div><div class="qdfield"><label>${t("From → To","सुरु → अन्त्य")}</label><div id="qdEndOut" class="hint" style="margin-top:8px"></div></div></div>`+
+       `<div class="qdrow"><div class="qdfield" style="flex:1"><label for="qdTm">${t("Time","समय")}</label><input id="qdTm" type="time"></div><div class="qdfield" style="flex:1"><label for="qdRm">${t("Remind","सम्झना")}</label><select id="qdRm"><option value="">${t("Day of","दिनमै")}</option><option value="1">${t("1 day before","१ दिन अघि")}</option><option value="3">${t("3 days before","३ दिन अघि")}</option><option value="7">${t("1 week before","१ हप्ता अघि")}</option></select></div></div>`+
+       `<div class="qdfield"><label for="qdTag">${t("Tag","ट्याग")}</label><select id="qdTag"><option value="">${t("Tag…","ट्याग…")}</option><option>Conference</option><option>Workshop</option><option>Office</option><option>Event</option><option>Personal</option></select></div>`;
+  }else if(ty==="leave"){
+    h+=`<div class="qdfield"><label for="qdTxt">${t("Leave note (optional)","छुट्टी नोट (वैकल्पिक)")}</label><input id="qdTxt" placeholder="${t("e.g. Annual leave, sick leave, office trip","जस्तै: वार्षिक बिदा, बिरामी बिदा, कार्यालय भ्रमण")}"></div>`+
+       `<div class="qdn" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="qdfield"><label for="qdDays">${t("Leave days","छुट्टी दिन")}</label><input id="qdDays" type="number" min="1" max="60" step="1" value="1" inputmode="numeric"></div><div class="qdfield"><label>${t("From → To","सुरु → अन्त्य")}</label><div id="qdEndOut" class="hint" style="margin-top:8px"></div></div></div>`+
+       `<div class="hint">${t("Marked office leave is shown in teal on the calendar and is deducted as leave days in Workdays & Payroll (weekends and public holidays are not counted).","चिन्हित कार्यालय छुट्टी क्यालेन्डरमा हरियो-निलो रङमा देखिन्छ र कार्य दिन/तलब गणनामा बिदा दिनका रूपमा घटाइन्छ (साप्ताहिक बिदा र सार्वजनिक बिदा गनिँदैन)।")}</div>`;
+  }else if(ty==="holiday"){
+    const cur=(H[y]||[]).filter(x=>x.m===m&&x.d===d),syh2=syh(y).filter(x=>x.m===m&&x.d===d),defH=(Array.isArray(H[y])?[]:defs(y)).filter(x=>x.m===m&&x.d===d);
+    const all=hmap(y)[m*100+d]||[];
+    h+=`<div class="qdfield"><label for="qdTxt">${t("Holiday name","बिदाको नाम")}</label><input id="qdTxt" placeholder="${t("e.g. Office holiday, Local festival","जस्तै: कार्यालय बिदा, स्थानीय चाड")}"></div>`+
+       (all.length?`<div class="hint">${t("Already on this date","यो मितिमा पहिले नै")}: <b>${esc(all.join(", "))}</b></div>`:"")+
+       (cur.length?`<div class="qdfield"><label>${t("Your custom holidays on this date","यो मितिमा तपाईंका बिदा")}</label>${cur.map((x,i)=>`<div class="qdrow" style="margin-top:4px"><span class="grow">${esc(x.n)}</span><button type="button" class="x" data-qdunhol="${i}">✕ ${t("Remove","हटाउनुहोस्")}</button></div>`).join("")}</div>`:"")+
+       `<div class="hint">${t("Custom holidays appear on the calendar with a red border and are excluded from working days in the payroll calculator.","आफ्ना बिदा क्यालेन्डरमा रातो किनारासहित देखिन्छन् र तलब क्यालकुलेटरको कार्य दिनबाट घट्छन्।")}</div>`+
+       (syh2.length||defH.length?`<div class="hint">${t("Built-in / synced holidays on this date cannot be removed here; use the Holidays tab to reset the year.","यो मितिका पूर्वनिर्धारित/सिंक बिदा यहाँबाट हटाउन मिल्दैन; बिदा ट्याबबाट वर्ष रिसेट गर्नुहोस्।")}</div>`:"");
+  }else if(ty==="bday"){
+    h+=`<div class="qdfield"><label for="qdTxt">${t("Name","नाम")}</label><input id="qdTxt" placeholder="${t("Birthday / anniversary name","जन्मदिन / वार्षिकोत्सवको नाम")}"></div><div class="hint">${t("Repeats every year.","हरेक वर्ष दोहोरिन्छ।")}</div>`;
+  }else if(ty==="shop"){
+    h+=`<div class="qdfield"><label for="qdTxt">${t("Item","सामान")}</label><input id="qdTxt" placeholder="${t("What to buy?","के किन्ने?")}"></div>`;
+  }
+  h+=`<div class="qd-actions"><button type="button" id="qdSave" class="p">${t("Save","सुरक्षित")}</button><button type="button" id="qdCancel">${t("Cancel","रद्द")}</button></div>`;
+  const dayIts=itemsOn(k);
+  if(dayIts.length){
+    h+=`<h3 style="margin-top:14px">${t("On this day","यो दिनमा")} (${n(dayIts.length)})</h3><ul id="qdList">`+dayIts.map(({i,occ})=>{
+      let lb="";
+      if(i.type==="txn")lb=`<span style="color:${i.kind==="income"?"var(--ok)":"var(--rd)"}">${i.kind==="income"?"+":"−"} ${rs(i.amount)}${i.text?" · "+esc(i.text):""}</span>`;
+      else if(i.type==="event")lb=`📌 ${esc(i.text)}`;
+      else if(i.type==="leave")lb=`🏖 ${esc(i.text)||t("Office leave","कार्यालय छुट्टी")}`;
+      else if(i.type==="note")lb=`📝 ${esc(i.text)}`;
+      else if(i.type==="bday")lb=`🎂 ${esc(i.text)}`;
+      else if(i.type==="shop")lb=`🛒 ${esc(i.text)}`;
+      else lb=`${esc(i.text)}`;
+      const rg=(i.type==="event"||i.type==="leave")&&isSpan(i)?` <span class="chip">↔ ${n(bsStr(i.date))} → ${n(bsStr(i.endDate))}</span>`:"";
+      return `<li><span>${lb}${rg} <span class="chip">${esc(qdTypeLabel(i.type))}</span></span><span class="itembtns"><button type="button" class="x" data-qdedit="${i.id}" title="${t("Edit","सम्पादन")}" aria-label="${t("Edit","सम्पादन")}">✏</button><button type="button" class="x" data-qddel="${i.id}" title="${t("Delete","मेट्नुहोस्")}" aria-label="${t("Delete","मेट्नुहोस्")}">✕</button></span></li>`;
+    }).join("")+`</ul>`;
+  }
+  $("qdBody").innerHTML=h;
+  const out=$("qdEndOut");
+  const upd=()=>{
+    const dn=Math.max(1,Math.min(60,parseInt($("qdDays").value)||1)),ek=shiftBs(k,dn-1),ea=bsTs(ek);
+    if(out)out.innerHTML=`<b>${n(bsStr(k))}</b> → <b>${n(bsStr(ek))}</b>${ea!==null?` <span style="color:var(--mu)">(${esc(adPretty(ea))} AD)</span>`:""}`;
+  };
+  if($("qdDays")){$("qdDays").oninput=upd;$("qdDays").onchange=upd;upd()}
+}
+async function qdSave(){
+  const k=QD.start||dk(...SEL),y=Math.floor(k/10000),m=Math.floor(k/100)%100,d=k%100,ty=QD.type;
+  const val=id=>{const e=$(id);return e&&typeof e.value==="string"?e.value.trim():""};
+  if(ty==="holiday"){
+    const nm=val("qdTxt");if(!nm){toast(t("Enter a holiday name","बिदाको नाम लेख्नुहोस्"),"err");return}
+    const cur=(Array.isArray(H[y])?H[y]:defs(y)).map(x=>({...x}));
+    if(!cur.some(x=>x.m===m&&x.d===d&&x.n===nm))cur.push({m,d,n:nm.slice(0,200)});
+    H[y]=cur;await putKv("npc_hol",H).catch(()=>{});
+    render();toast(t("Custom holiday added: ","आफ्नो बिदा थपियो: ")+nm);
+    qdRender();return;
+  }
+  let o=null;
+  const txt=val("qdTxt"),rec=val("qdRec");
+  if(ty==="income"||ty==="expense"){
+    const amt=parseFloat(val("qdAmt"));if(!(amt>0)){toast(t("Enter an amount","रकम लेख्नुहोस्"),"err");return}
+    o={date:k,type:"txn",kind:ty,amount:amt,text:txt};const c=val("qdCat");if(c)o.cat=c;if(rec)o.rec=rec;
+  }else if(ty==="note"){
+    if(!txt){toast(t("Write a note first","पहिले नोट लेख्नुहोस्"),"err");return}o={date:k,type:"note",text:txt};if(rec)o.rec=rec;
+  }else if(ty==="task"){
+    if(!txt){toast(t("Enter a description","विवरण लेख्नुहोस्"),"err");return}o={date:k,type:"task",text:txt,time:val("qdTm"),done:false,tag:val("qdTag")};const r=+val("qdRm");if(r>0)o.remind=r;if(rec)o.rec=rec;
+    if(o.time||o.remind)if(window.Notification&&Notification.permission==="default")Notification.requestPermission().catch(()=>{});
+  }else if(ty==="event"){
+    if(!txt){toast(t("Enter an event name","कार्यक्रमको नाम लेख्नुहोस्"),"err");return}
+    const dn=Math.max(1,Math.min(60,parseInt(val("qdDays"))||1)),endK=shiftBs(k,dn-1);
+    o={date:k,type:"event",text:txt,time:val("qdTm"),tag:val("qdTag")};if(dn>1&&endK>k)o.endDate=endK;const r=+val("qdRm");if(r>0)o.remind=r;
+    if(o.remind)if(window.Notification&&Notification.permission==="default")Notification.requestPermission().catch(()=>{});
+  }else if(ty==="leave"){
+    const dn=Math.max(1,Math.min(60,parseInt(val("qdDays"))||1)),endK=shiftBs(k,dn-1);
+    o={date:k,type:"leave",text:txt||t("Office leave","कार्यालय छुट्टी")};if(dn>1&&endK>k)o.endDate=endK;
+  }else if(ty==="bday"){
+    if(!txt){toast(t("Enter a name","नाम लेख्नुहोस्"),"err");return}o={date:k,type:"bday",text:txt,rec:"yearly"};
+  }else if(ty==="shop"){
+    if(!txt){toast(t("Enter an item","सामान लेख्नुहोस्"),"err");return}o={date:k,type:"shop",text:txt,done:false};
+  }
+  if(!o)return;
+  await addItem(o);
+  render();syncDatePickerBoxes();
+  const dn=spanDays(o);
+  toast(t("Saved on ","सुरक्षित भयो: ")+bsStr(k)+(dn>1?` (${n(dn)} ${t("days","दिन")})`:""));
+  qdRender();
+}
+if($("quickDlg")){
+  $("quickDlg").onclick=e=>{
+    if(e.target===$("quickDlg")||e.target.id==="qdClose"){qdClose();return}
+    const tb=e.target.closest("[data-qdtype]");
+    if(tb){qdSetType(tb.dataset.qdtype);return}
+    const un=e.target.closest("[data-qdunhol]");
+    if(un){
+      const k=QD.start,y=Math.floor(k/10000),m=Math.floor(k/100)%100,d=k%100,cur=(H[y]||[]).filter(x=>x.m===m&&x.d===d);
+      const idx=+un.dataset.qdunhol,tgt=cur[idx];if(!tgt)return;
+      const all=(Array.isArray(H[y])?H[y]:defs(y)).map(x=>({...x}));
+      const at=all.findIndex(x=>x.m===m&&x.d===d&&x.n===tgt.n);
+      if(at>=0)all.splice(at,1);
+      H[y]=all;putKv("npc_hol",H).catch(()=>{});render();toast(t("Custom holiday removed","आफ्नो बिदा हटाइयो"));qdRender();return;
+    }
+    if(e.target.id==="qdSave"){qdSave();return}
+    if(e.target.id==="qdCancel"){qdClose();return}
+    const ed=e.target.closest("[data-qdedit]");
+    if(ed){const it=IT.find(i=>String(i.id)===ed.dataset.qdedit);if(it){qdClose();EDIT=it;info();if($("tx")&&$("tx").scrollIntoView)$("tx").scrollIntoView({behavior:"smooth",block:"center"})}return}
+    const dl2=e.target.closest("[data-qddel]");
+    if(dl2){const id=String(dl2.dataset.qddel);removeItems([id]).then(()=>{if(qdIsOpen())qdRender()});return}
+  };
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&qdIsOpen())qdClose()});
+}
 
 /* ---------- reusable BS/AD picker helpers ---------- */
 function fillBsSelects(selY,selM,selD,y,m,d,todayFirst){
@@ -1292,16 +1529,22 @@ function holSetFor(a,b){
   for(let y=Math.max(Y0,b0[0]);y<=Math.min(Y1,b1[0]);y++)ah(y).forEach(h=>{const Ls=lens(y);if(!Ls)return;const ts=bs2ad(y,h.m,Math.min(h.d,Ls[h.m-1]));if(ts!==null&&ts>=lo&&ts<=hi)s.add(ts)});
   return s;
 }
+function leaveSetFor(a,b){
+  const o=new Set(),lo=Math.min(a,b),hi=Math.max(a,b);
+  const b0=ad2bs(lo),b1=ad2bs(hi);if(!b0||!b1)return o;
+  const lk=leaveSetBetween(dk(...b0),dk(...b1));
+  lk.forEach(k=>{const ts=bsTs(k);if(ts!==null&&ts>=lo&&ts<=hi)o.add(ts)});
+  return o}
 function countWork(a,b){
-  const t0=Math.min(a,b),t1=Math.max(a,b),hs=holSetFor(t0,t1);
-  let wd=0,we=0,ho=0,span=0;
+  const t0=Math.min(a,b),t1=Math.max(a,b),hs=holSetFor(t0,t1),ls=leaveSetFor(t0,t1);
+  let wd=0,we=0,ho=0,lv=0,span=0;
   for(let ts=t0;ts<=t1;ts+=DAY){
-    span++;const dow=weekdayOf(ts),h=hs.has(ts);
+    span++;const dow=weekdayOf(ts),h=hs.has(ts),isW=isWeekend(dow,ts),l=!h&&!isW&&ls.has(ts);
     if(h)ho++;
-    if(isWeekend(dow,ts))we++;
-    else if(!h)wd++;
+    if(isW)we++;
+    else if(!h){if(l)lv++;wd++}
   }
-  return {wd,we,ho,span};
+  return {wd,we,ho,span,leave:lv,net:wd-lv};
 }
 function addWorkDays(ts,count,dir){
   let left=Math.abs(count||0),cur=ts,guard=0;
@@ -1316,17 +1559,20 @@ function nextWorkDay(ts){
 }
 function workCalc(){
   const {a,b}=workRange();
-  if(a===null||b===null){$("wOut").innerHTML=`<div class="main err">${t("Choose valid start and end dates","मान्य सुरु र अन्त्य मिति छान्नुहोस्")}</div>`;$("wStats").innerHTML="";return}
-  const r=countWork(a,b),leave=Math.max(0,parseInt($("wLeave").value)||0),ext=Math.max(1,parseInt($("wExt").value)||5);
+  if(a===null||b===null){$("wOut").innerHTML=`<div class="main err">${t("Choose valid start and end dates","मान्य सुरु र अन्त्य मिति छान्नुहोस्")}</div>`;$("wStats").innerHTML="";if($("wLevList"))$("wLevList").innerHTML="";return}
+  const r=countWork(a,b),leaveM=Math.max(0,parseInt($("wLeave").value)||0),leave=leaveM+r.leave,ext=Math.max(1,parseInt($("wExt").value)||5);
   const pay=Math.max(0,r.wd-leave);
   const as_=$("wOut");
   const fmt=(ts)=>{const bb=ad2bs(ts);return bb?bsPretty(dk(...bb))+" ("+adPretty(ts)+" AD)":adPretty(ts)+" AD"};
   as_.innerHTML=`<div class="main">${n(r.wd)} ${t("working days","कार्य दिन")}</div> <div class="sub2">${fmt(a)} → ${fmt(b)} · ${n(r.span)} ${t("calendar days","क्यालेन्डर दिन")}</div>`+
-    `<div class="sub2">${t("After ","पछि ")}${n(leave)} ${t("leave day(s)","बिदा दिन")}: <b>${n(pay)} ${t("payroll days","तलब दिन")}</b></div>`;
-  $("wStats").innerHTML=[[r.wd,t("Working days","कार्य दिन"),"ok-txt"],[r.we,t("Weekend days","साप्ताहिक बिदा"),""],[r.ho,t("Public holidays","सार्वजनिक बिदा"),""],[r.span,t("Total days","कुल दिन"),""],[pay,t("Payroll days","तलब दिन"),"ok-txt"],[r.span?Math.round(pay/r.span*100):0,"% "+t("working","कार्य"),""]].map(([v,l,cls])=>`<div class="stat"><div class="v ${cls}">${n(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
+    `<div class="sub2">${t("After ","पछि ")}${n(leave)} ${t("leave day(s)","बिदा दिन")}${r.leave?` (${n(r.leave)} ${t("from marked office leave","चिन्हित कार्यालय छुट्टीबाट")} + ${n(leaveM)} ${t("manual","हाते")})`:""}: <b>${n(pay)} ${t("payroll days","तलब दिन")}</b></div>`;
+  $("wStats").innerHTML=[[r.wd,t("Working days","कार्य दिन"),"ok-txt"],[r.we,t("Weekend days","साप्ताहिक बिदा"),""],[r.ho,t("Public holidays","सार्वजनिक बिदा"),""],[r.leave,t("Office leave","कार्यालय छुट्टी"),""],[r.span,t("Total days","कुल दिन"),""],[pay,t("Payroll days","तलब दिन"),"ok-txt"],[r.span?Math.round(pay/r.span*100):0,"% "+t("working","कार्य"),""]].map(([v,l,cls])=>`<div class="stat"><div class="v ${cls}">${n(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
+  const lvEl=$("wLevList");
+  if(lvEl){const lo2=Math.min(a,b),hi2=Math.max(a,b),lvs=IT.filter(i=>{if(i.type!=="leave")return false;const s=bsTs(i.date),e=bsTs(itemEnd(i));return s!==null&&e!==null&&e>=lo2&&s<=hi2});
+    lvEl.innerHTML=lvs.length?`🏖 ${t("Marked office leave","चिन्हित कार्यालय छुट्टी")}: `+lvs.map(i=>`<b>${esc(i.text||t("Leave","छुट्टी"))}</b> (${n(bsStr(i.date))}${isSpan(i)?" → "+n(bsStr(i.endDate)):""})`).join(" · ")+` — ${n(r.leave)} ${t("working day(s) deducted from payroll","कार्य दिन तलबबाट घटाइयो")}`:""}
   const ext0=addWorkDays(b,ext,1),nx=nextWorkDay(a),prev=addWorkDays(a,ext,-1);
   $("wExtra").innerHTML=`⏱ ${t("Deadline extended by ","म्याद बढाउँदा ")}${n(ext)} ${t("working days","कार्य दिन")} ${t("from the end date","अन्त्य मितिबाट")}: <b>${fmt(ext0)}</b><br>➡ ${t("Next working day after start","सुरु मितिपछिको पहिलो कार्य दिन")}: <b>${fmt(nx)}</b><br>⬅ ${t("Back","पछाडि")} ${n(ext)} ${t("working days from start","कार्य दिन")}: <b>${fmt(prev)}</b>`;
-  window._wdLast={wd:r.wd,we:r.we,ho:r.ho,span:r.span,pay,leave,ext,a,b};
+  window._wdLast={wd:r.wd,we:r.we,ho:r.ho,span:r.span,pay,leave,leaveMarked:r.leave,leaveManual:leaveM,ext,a,b};
 }
 function initWorkdays(){
   if(WDINIT)return;WDINIT=true;
@@ -1341,7 +1587,7 @@ function initWorkdays(){
   $("wCalc").onclick=workCalc;
   $("wToday").onclick=()=>{today=calcToday();$("wFromY").value=today[0];$("wFromM").value=today[1];fillDaySelect("wFromD",today[0],today[1],today[2]);$("wFromAD").value=adStr(dk(...today));workCalc()};
   $("wNext").onclick=()=>{const {a}=workRange();if(a===null){toast(t("Choose a valid start date","मान्य सुरु मिति छान्नुहोस्"),"err");return}const ts=nextWorkDay(a),bb=ad2bs(ts);$("wExtra").innerHTML=`➡ ${t("Next working day after start","सुरु मितिपछिको पहिलो कार्य दिन")}: <b>${bb?bsPretty(dk(...bb))+" ("+adPretty(ts)+" AD)":adPretty(ts)+" AD"}</b>`};
-  $("wCopy").onclick=()=>{const r=window._wdLast;if(!r){toast(t("Calculate first","पहिले गणना गर्नुहोस्"));return}copyText(`${r.wd} working days (${r.we} weekend, ${r.ho} holiday, ${r.span} total; payroll ${r.pay} after ${r.leave} leave) · ${bsStr(dk(...(ad2bs(r.a)||today)))} → ${bsStr(dk(...(ad2bs(r.b)||today)))} BS`,t("Result copied","नतिजा कपी भयो"))};
+  $("wCopy").onclick=()=>{const r=window._wdLast;if(!r){toast(t("Calculate first","पहिले गणना गर्नुहोस्"));return}copyText(`${r.wd} working days (${r.we} weekend, ${r.ho} holiday, ${r.span} total; payroll ${r.pay} after ${r.leave} leave${r.leaveMarked?` incl. ${r.leaveMarked} marked office leave`:""}) · ${bsStr(dk(...(ad2bs(r.a)||today)))} → ${bsStr(dk(...(ad2bs(r.b)||today)))} BS`,t("Result copied","नतिजा कपी भयो"))};
   workCalc();
 }
 
@@ -1485,7 +1731,7 @@ function filterItems(f){
     if(f.status==="recurring"&&!itemRec(i))return false;
     if((f.from!==null&&f.from!==undefined)||(f.to!==null&&f.to!==undefined)){
       const lo=f.from!==null&&f.from!==undefined?f.from:Y0*10000+101,hi=f.to!==null&&f.to!==undefined?f.to:Y1*10000+1232;
-      if(itemRec(i)){if(!occList(i,lo,hi).length)return false}
+      if(itemRec(i)||isSpan(i)){if(!occList(i,lo,hi).length)return false}
       else if(i.date<lo||i.date>hi)return false;
     }
     if(f.mn!==null){if(i.type!=="txn"||!(i.amount>=f.mn))return false}
@@ -1509,7 +1755,7 @@ function applyFilter(){
     const sel=CHK.has(String(i.id))?" checked":"";
     const lbl=i.type==="txn"?`<span style="color:${i.kind==="income"?"var(--ok)":"var(--rd)"}">${i.kind==="income"?"+":"−"} ${rs(i.amount)}${i.text?" · "+esc(i.text):""}</span>${i.cat?`<span class="chip">${esc(catName(i.cat))}</span>`:""}`:`<span class="${i.done?"dn":""}">${esc(i.text)}</span>${i.tag?`<span class="chip">${esc(i.tag)}</span>`:""}`;
     const rec=itemRec(i);
-    return `<li data-id="${i.id}"><input type="checkbox" class="selchk" data-sel="${i.id}"${sel} aria-label="${t("Select","छान्नुहोस्")}"><span style="flex:1;cursor:pointer" data-go="${i.date}">${lbl} ${rec&&i.type!=="bday"?`<span class="rc">↻ ${recLabel(rec)}</span>`:""}</span><em>${n(bsStr(i.date))} · ${np&&TYPE_NE[i.type]?TYPE_NE[i.type]:i.type}</em><span class="itembtns"><button class="x" data-edit="${i.id}" aria-label="${t("Edit","सम्पादन")}" title="${t("Edit","सम्पादन")}">✏</button><button class="x" data-del="${i.id}" aria-label="${t("Delete","मेट्नुहोस्")}" title="${t("Delete","मेट्नुहोस्")}">✕</button></span></li>`;
+    return `<li data-id="${i.id}"><input type="checkbox" class="selchk" data-sel="${i.id}"${sel} aria-label="${t("Select","छान्नुहोस्")}"><span style="flex:1;cursor:pointer" data-go="${i.date}">${lbl} ${rec&&i.type!=="bday"?`<span class="rc">↻ ${recLabel(rec)}</span>`:""}</span><em>${isSpan(i)?n(bsStr(i.date))+" → "+n(bsStr(i.endDate)):n(bsStr(i.date))} · ${np&&TYPE_NE[i.type]?TYPE_NE[i.type]:i.type}</em><span class="itembtns"><button class="x" data-edit="${i.id}" aria-label="${t("Edit","सम्पादन")}" title="${t("Edit","सम्पादन")}">✏</button><button class="x" data-del="${i.id}" aria-label="${t("Delete","मेट्नुहोस्")}" title="${t("Delete","मेट्नुहोस्")}">✕</button></span></li>`;
   }).join("")}</ul>${VIS.length>300?`<div class="hint">${t("Showing first 300 entries","पहिलो ३०० प्रविष्टि देखाइएको")}</div>`:""}`:`<div class="hint">${t("No entries match these filters.","यी फिल्टरसँग कुनै प्रविष्टि मेल खाँदैन।")}</div>`;
   const dt=$("bulkTo");if(dt&&!dt.value)dt.value=adStr(dk(...today));
 }
@@ -1597,8 +1843,8 @@ $("hadd").onclick=async()=>{
 $("hrs").onclick=async()=>{delete H[Y];await putKv("npc_hol",H).catch(()=>{});render()};
 
 /* ---------- upcoming agenda ---------- */
-const UP_IC={hol:"#c4262e",bday:"#e75480",task:"#e0a020",rem:"#3a7bd5"},UP_LB={hol:"Holiday",bday:"🎂 Birthday",task:"Task",rem:"⏰ Reminder"};
-const UPNE={hol:"बिदा",bday:"🎂 जन्मदिन",task:"काम",rem:"⏰ सम्झना"};
+const UP_IC={hol:"#c4262e",bday:"#e75480",task:"#e0a020",rem:"#3a7bd5",event:"#f57c00",leave:"#00897b"},UP_LB={hol:"Holiday",bday:"🎂 Birthday",task:"Task",rem:"⏰ Reminder",event:"Event",leave:"Leave"};
+const UPNE={hol:"बिदा",bday:"🎂 जन्मदिन",task:"काम",rem:"⏰ सम्झना",event:"कार्यक्रम",leave:"छुट्टी"};
 function agendaList(fromK,toK,max){
   const o=[],ey=Math.min(Math.floor(toK/10000)+0,Y1);
   for(let y=Math.floor(fromK/10000);y<=ey;y++)allHolSafe(y).forEach(h=>{const Ls=lens(y);if(!Ls)return;const k=dk(y,h.m,Math.min(h.d,Ls[h.m-1]));if(k>=fromK&&k<=toK)o.push({k,t:"hol",x:h.n})});
@@ -1606,12 +1852,18 @@ function agendaList(fromK,toK,max){
     if(i.type==="bday"){for(let y=Math.floor(fromK/10000);y<=Math.min(Math.floor(toK/10000),Y1);y++){const k=bdayIn(i,y);if(k&&k>=fromK&&k<=toK){o.push({k,t:"bday",x:i.text});break}}return}
     const rec=itemRec(i);
     if(rec){
-      occList(i,fromK,toK).forEach(k=>{if(i.type==="task"&&oState(i,k)==="d")return;o.push({k,t:i.type==="txn"?"rem":"task",x:i.text,tag:i.tag,rem:rec&&i.type==="task"?"↻":""})});
+      occList(i,fromK,toK).forEach(k=>{if(i.type==="task"&&oState(i,k)==="d")return;o.push({k,t:i.type==="txn"?"rem":(i.type==="event"||i.type==="leave")?i.type:"task",x:i.text,tag:i.tag,rem:rec&&i.type==="task"?"↻":""})});
       return;
     }
     if(i.type==="task"&&!i.done){
       if(i.date>=fromK&&i.date<=toK)o.push({k:i.date,t:"task",x:i.text,tag:i.tag});
       if(i.remind){const rk=shiftBs(i.date,-i.remind);if(rk>=fromK&&rk<=toK&&rk<i.date)o.push({k:rk,t:"rem",x:i.text})}
+    }
+    if(i.type==="event"||i.type==="leave"){
+      const a2=Math.max(i.date,fromK),b2=Math.min(itemEnd(i),toK);
+      if(a2<=b2){o.push({k:a2,t:i.type,x:i.text+(isSpan(i)?" ("+spanDays(i)+" "+t("days","दिन")+", → "+bsStr(i.endDate)+")":""),tag:i.tag});
+        if(i.remind){const rk=shiftBs(i.date,-i.remind);if(rk>=fromK&&rk<=toK&&rk<i.date)o.push({k:rk,t:"rem",x:i.text})}}
+      else if(i.remind){const rk=shiftBs(i.date,-i.remind);if(rk>=fromK&&rk<=toK&&rk<i.date)o.push({k:rk,t:"rem",x:i.text})}
     }
   });
   o.sort((a,b)=>a.k-b.k||a.t.localeCompare(b.t));
@@ -1683,6 +1935,10 @@ function checkReminders(forCatchUp){
       if(occ===k&&i.remind&&!FIRED.has(i.id+"@"+occ+"@evt")&&(!i.time||i.time<=hm||forCatchUp)){
         if(fireNotif(i,i.id+"@"+occ+"@evt",t("📌 Today","📌 आज"),(i.text||"")+(i.time?" "+i.time:""),occ))changed=true;
       }
+    }
+    if(i.type==="event"){
+      const rd=shiftBs(i.date,-(i.remind||0));
+      if(i.remind&&rd===k){const key=i.id+"@"+i.date+"@"+rd+"@ev";if(!FIRED.has(key)){if(fireNotif(i,key,"📌 "+t("Event","कार्यक्रम"),(i.text||"")+(isSpan(i)?" ("+spanDays(i)+" "+t("days","दिन")+")":"")+(i.time?" "+i.time:""),i.date))changed=true}}
     }
     if(i.type==="bday"){
       const occ=bdayIn(i,b[0]);
@@ -1797,6 +2053,8 @@ function dayShareText(k){
   its.filter(x=>x.i.type==="note").forEach(x=>L.push("  📝 "+x.i.text));
   its.filter(x=>x.i.type==="bday").forEach(x=>L.push("  🎂 "+x.i.text));
   its.filter(x=>x.i.type==="shop").forEach(x=>L.push("  🛒 "+x.i.text));
+  its.filter(x=>x.i.type==="event").forEach(x=>L.push("  📌 "+x.i.text+(x.i.time?" "+x.i.time:"")+(isSpan(x.i)?" (↔ "+bsStr(x.i.date)+" → "+bsStr(x.i.endDate)+")":"")));
+  its.filter(x=>x.i.type==="leave").forEach(x=>L.push("  🏖 "+t("Office leave","कार्यालय छुट्टी")+(x.i.text?" · "+x.i.text:"")+(isSpan(x.i)?" (↔ "+bsStr(x.i.date)+" → "+bsStr(x.i.endDate)+")":"")));
   if(its.length===0&&!(pm&&(pm.t||pm.f))&&!hn.length)L.push(t("(no entries)","(कुनै प्रविष्टि छैन)"));
   L.push("— Nepali Calendar BS 2000–2199");
   return L.join("\n");
@@ -1895,7 +2153,16 @@ function buildICS(o){
         else{const yy=Math.min(Y1,Math.floor(i.date/10000)+5);until=icsDate((bs2ad(yy,12,lens(yy)[11])||ts)+DAY)}
         rr="FREQ="+rec.toUpperCase()+(rec==="daily"||rec==="weekly"||rec==="monthly"?";INTERVAL=1":"")+";UNTIL="+until;
       }
-      ev("item-"+i.id,"☐ "+i.text,(i.tag?"Tag: "+i.tag+"\n":"")+(i.time?"Time: "+i.time+"\n":"")+"BS "+bsStr(i.date)+(rec?"\nRecurring "+rec+(i.recUntil?" until "+bsStr(i.recUntil):""):"")+(i.done?"\n(done)":""),ts,rr,null,i.remind);
+      const endT=isSpan(i)?bsTs(i.endDate):null;
+      ev("item-"+i.id,"☐ "+i.text,(i.tag?"Tag: "+i.tag+"\n":"")+(i.time?"Time: "+i.time+"\n":"")+"BS "+bsStr(i.date)+(isSpan(i)?" → "+bsStr(i.endDate):"")+(rec?"\nRecurring "+rec+(i.recUntil?" until "+bsStr(i.recUntil):""):"")+(i.done?"\n(done)":""),ts,rr,endT!==null?endT+DAY:null,i.remind);
+    }
+    if(i.type==="event"&&o.event){
+      const endT=isSpan(i)?bsTs(i.endDate):null;
+      ev("item-"+i.id,"📌 "+i.text,(i.tag?"Tag: "+i.tag+"\n":"")+(i.time?"Time: "+i.time+"\n":"")+"BS "+bsStr(i.date)+(isSpan(i)?" → "+bsStr(i.endDate)+" ("+spanDays(i)+" days)":""),ts,null,endT!==null?endT+DAY:null,i.remind);
+    }
+    if(i.type==="leave"&&o.event){
+      const endT=isSpan(i)?bsTs(i.endDate):null;
+      ev("item-"+i.id,"🏖 "+t("Office leave","कार्यालय छुट्टी")+(i.text?" · "+i.text:""),"BS "+bsStr(i.date)+(isSpan(i)?" → "+bsStr(i.endDate):""),ts,null,endT!==null?endT+DAY:null,i.remind);
     }
     if(i.type==="bday"&&o.bday)ev("item-"+i.id,"🎂 "+i.text,"Birthday / Anniversary · BS "+bsStr(i.date),ts,"FREQ=YEARLY");
     if(i.type==="txn"&&o.txn)ev("item-"+i.id,(i.kind==="income"?"+":"−")+i.kind+" Rs "+i.amount+(i.cat?" · "+catName(i.cat):"")+(i.text?" — "+i.text:""),"BS "+bsStr(i.date),ts,null);
@@ -1906,8 +2173,8 @@ function buildICS(o){
   return L.map(icsFold).join("\r\n")+"\r\n";
 }
 $("icsGo").onclick=()=>{
-  const o={name:"Nepali Calendar",task:$("icsTask").checked,bday:$("icsBday").checked,hol:$("icsHol").checked,txn:$("icsTxn").checked,note:$("icsNote").checked,shop:$("icsShop").checked,hy:+($("icsYear")?$("icsYear").value:today[0])};
-  if(!o.task&&!o.bday&&!o.hol&&!o.txn&&!o.note&&!o.shop){toast(t("Tick at least one type to export","निर्यात गर्न कम्तीमा एक प्रकार छान्नुहोस्"),"err");return}
+  const o={name:"Nepali Calendar",task:$("icsTask").checked,bday:$("icsBday").checked,hol:$("icsHol").checked,txn:$("icsTxn").checked,note:$("icsNote").checked,shop:$("icsShop").checked,event:$("icsEvent")?$("icsEvent").checked:false,hy:+($("icsYear")?$("icsYear").value:today[0])};
+  if(!o.task&&!o.bday&&!o.hol&&!o.txn&&!o.note&&!o.shop&&!o.event){toast(t("Tick at least one type to export","निर्यात गर्न कम्तीमा एक प्रकार छान्नुहोस्"),"err");return}
   const ics=buildICS(o);
   const count=(ics.match(/BEGIN:VEVENT/g)||[]).length;
   if(!count){toast(t("Nothing to export for the selected options","छानिएका विकल्पमा निर्यात गर्ने केही छैन"),"err");return}
@@ -1958,7 +2225,7 @@ async function dl(name,blob){
   if(DLC){try{await DLC.save({filename:name,data:blob});return}catch(e){if(!e||e.code!=="declined")toast(t("Could not save the file","फाइल सुरक्षित गर्न सकिएन"),"err");return}}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
 }
-const sig=i=>[i.date,i.type,i.kind||"",i.amount||"",i.text,i.time||"",i.tag||"",i.remind||"",i.done?1:0].join("|");
+const sig=i=>[i.date,i.type,i.kind||"",i.amount||"",i.text,i.time||"",i.tag||"",i.remind||"",i.done?1:0,i.endDate||"",i.rec||""].join("|");
 async function merge(items){
   const have=new Set(IT.map(sig));let c=0;
   for(const x of items){
@@ -1968,7 +2235,7 @@ async function merge(items){
   }
   return c;
 }
-$("xj").onclick=()=>dl("nepali-calendar-backup.json",new Blob([JSON.stringify({app:"npcal",version:3,exportedAt:new Date().toISOString(),range:{bs:[Y0,Y1]},items:IT,holidays:H,lengths:OV,srcLengths:SL,panchang:Object.values(PM)},null,1)],{type:"application/json"}));
+$("xj").onclick=()=>dl("nepali-calendar-backup.json",new Blob([JSON.stringify({app:"npcal",version:4,exportedAt:new Date().toISOString(),range:{bs:[Y0,Y1]},items:IT,holidays:H,lengths:OV,srcLengths:SL,panchang:Object.values(PM)},null,1)],{type:"application/json"}));
 $("ij").onchange=async e=>{
   const f=e.target.files[0];if(!f)return;let pc=0;
   try{
@@ -1990,6 +2257,8 @@ $("xx").onclick=()=>{
   add("Notes","note",i=>({Note:i.text}));
   add("Birthdays","bday",i=>({Name:i.text}));
   add("Shopping","shop",i=>({Item:i.text,Done:i.done?"Yes":"No"}));
+  add("Events","event",i=>({Event:i.text,Time:i.time||"",Tag:i.tag||"",EndBS:isSpan(i)?bsStr(i.endDate):"",Remind:i.remind||""}));
+  add("OfficeLeave","leave",i=>({Note:i.text,EndBS:isSpan(i)?bsStr(i.endDate):""}));
   const hs=[];Object.keys(H).forEach(y=>(H[y]||[]).forEach(h=>hs.push({"BS Year":+y,Month:h.m,Day:h.d,Name:h.n})));
   const ls=[];Object.keys(OV).forEach(y=>ls.push({Year:+y,Lengths:OV[y].join(",")}));if(ls.length)W.book_append_sheet(wb,W.json_to_sheet(ls),"Lengths");
   W.book_append_sheet(wb,W.json_to_sheet(hs),"Holidays");
@@ -2006,6 +2275,8 @@ $("ix").onchange=async e=>{
     rows("Notes").forEach(r=>{const k=parseBs(r["BS Date"]);if(k&&r.Note)items.push({date:k,type:"note",text:String(r.Note)})});
     rows("Birthdays").forEach(r=>{const k=parseBs(r["BS Date"]);if(k&&r.Name)items.push({date:k,type:"bday",text:String(r.Name)})});
     rows("Shopping").forEach(r=>{const k=parseBs(r["BS Date"]);if(k&&r.Item)items.push({date:k,type:"shop",text:String(r.Item),done:r.Done==="Yes"})});
+    rows("Events").forEach(r=>{const k=parseBs(r["BS Date"]);if(k&&r.Event){const it={date:k,type:"event",text:String(r.Event),time:String(r.Time||""),tag:String(r.Tag||""),remind:+r.Remind||0};const e=parseBs(r.EndBS||"");if(e&&e>k)it.endDate=e;items.push(it)}});
+    rows("OfficeLeave").forEach(r=>{const k=parseBs(r["BS Date"]);if(k){const it={date:k,type:"leave",text:String(r.Note||"Office leave")};const e=parseBs(r.EndBS||"");if(e&&e>k)it.endDate=e;items.push(it)}});
     const c=await merge(items);let hc=0,lc=0;
     rows("Lengths").forEach(r=>{const y=+r.Year,v=String(r.Lengths||"").split(",").map(x=>parseInt(x,10));if(y>=Y0&&y<=Y1&&okLens(v)){OV[y]=v;lc++}});
     if(lc)await putKv("npc_len",OV).catch(()=>{});
@@ -2145,8 +2416,8 @@ $("srs").onclick=async()=>{delete OV[SY];await putKv("npc_len",OV).catch(()=>{})
 /* ---------- preferences & init ---------- */
 if($("setTodayBar")){$("setTodayBar").checked=SHOWBAR;$("setTodayBar").onchange=async e=>{SHOWBAR=e.target.checked;try{localStorage.setItem("npc_tb",JSON.stringify(SHOWBAR))}catch(x){}await putKv("npc_tb",SHOWBAR).catch(()=>{});syncTodayBar()}}
 $("themeBtn").onclick=()=>{theme=theme==="auto"?"dark":theme==="dark"?"light":"auto";try{localStorage.setItem("npc_theme",JSON.stringify(theme))}catch(e){}applyTheme();toast(t("Theme: ","थिम: ")+(np?({auto:"स्वतः",dark:"डार्क",light:"लाइट"}[theme]):theme))};
-$("langBtn").onclick=()=>{np=!np;try{localStorage.setItem("npc_np",JSON.stringify(np))}catch(e){}fill();applyLang();render();if(convInit)initConverterRefresh();if(BUDINIT)renderBudgets();if(tab==="planner")renderPlanner();if(tab==="panchanga")initPan(true);if(tab==="reports")renderReports();if(tab==="workdays")workCalc();if(tab==="settings"){fillSet();renderNotifHist()}if(tab==="backup"){renderDataSummary();updateShareHint()}if(tab==="holidays")hol();toast(np?"नेपाली लेबल":"English labels")};
-$("numBtn").onclick=()=>{dg=!dg;try{localStorage.setItem("npc_dg",JSON.stringify(dg))}catch(e){}fill();render();if(convInit)initConverterRefresh();if(tab==="planner")renderPlanner();if(tab==="budgets")renderBudgets();if(tab==="reports")renderReports();if(tab==="workdays")workCalc();if(tab==="panchanga")initPan(true);if(tab==="settings")fillSet();toast(dg?"नेपाली अंक":"English digits")};
+$("langBtn").onclick=()=>{np=!np;try{localStorage.setItem("npc_np",JSON.stringify(np))}catch(e){}fill();applyLang();render();if(convInit)initConverterRefresh();if(BUDINIT)renderBudgets();if(tab==="planner")renderPlanner();if(tab==="panchanga")initPan(true);if(tab==="reports")renderReports();if(tab==="workdays")workCalc();if(tab==="settings"){fillSet();renderNotifHist()}if(tab==="backup"){renderDataSummary();updateShareHint()}if(tab==="holidays")hol();if(qdIsOpen())qdRender();toast(np?"नेपाली लेबल":"English labels")};
+$("numBtn").onclick=()=>{dg=!dg;try{localStorage.setItem("npc_dg",JSON.stringify(dg))}catch(e){}fill();render();if(convInit)initConverterRefresh();if(tab==="planner")renderPlanner();if(tab==="budgets")renderBudgets();if(tab==="reports")renderReports();if(tab==="workdays")workCalc();if(tab==="panchanga")initPan(true);if(tab==="settings")fillSet();if(qdIsOpen())qdRender();toast(dg?"नेपाली अंक":"English digits")};
 function initConverterRefresh(){fillBsSelects("cvBY","cvBM","cvBD",+$("cvBY").value,+$("cvBM").value,+$("cvBD").value);fillBsSelects("dobBY","dobBM","dobBD",+$("dobBY").value,+$("dobBM").value,+$("dobBD").value);fillBsSelects("asBY","asBM","asBD",+$("asBY").value,+$("asBM").value,+$("asBD").value);fillBsSelects("wdBY","wdBM","wdBD",+$("wdBY").value,+$("wdBM").value,+$("wdBD").value);$("dobAD").value=$("dobAD").value||"1990-01-01";$("asAD").value=$("asAD").value||adStr(dk(...today));}
 function applyLang(){
   document.documentElement.lang=np?"ne":"en";
@@ -2192,8 +2463,8 @@ if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.se
   upd();setInterval(upd,60000);
 })();
 
-window.NPCal={Y0,Y1,S,MN,WDEN,WDNE,lens,sum,bs2ad,ad2bs,calcToday,shiftBs,bdayIn,isWeekend,parseBs,parseAdInput,adStr,adPretty,bsPretty,bsStr,dk,sc2ad:null,computeAge,normalizeItem,cleanHList,okLens,parseMonth,sig,bs2adFor:bs2ad,occAt,occList,nextOcc,itemRec,itemsOn,cleanCat,budgetAlerts,countWork,buildICS,dayShareText,astroDay,sunTimes,applyLang};
-window.NPCal.app={get today(){return today},get Y(){return Y},get M(){return M},get SEL(){return SEL},get IT(){return IT},get H(){return H},get OV(){return OV},get PM(){return PM},get BUD(){return BUD},get OCC(){return OCC},get NOTIF(){return NOTIF},get SNOOZE(){return SNOOZE},get VIS(){return VIS},get EDIT(){return EDIT},render,renderPlanner,renderBudgets,renderReports,renderNotifHist,setTab,initConverter,initBudgets,initPan,initWorkdays,fillSet,fillBsSelects,fillDaySelect,up,upn,hol,info,applyFilter,filterItems,filterState,workCalc,panShow,printMonth,buildICS,dayShareText,checkReminders,fireNotif,snooze,dueList,shareText,sharePng,applyLang,converterState:()=>({convMode,dobMode,asMode})};
+window.NPCal={Y0,Y1,S,MN,WDEN,WDNE,lens,sum,bs2ad,ad2bs,calcToday,shiftBs,bdayIn,isWeekend,parseBs,parseAdInput,adStr,adPretty,bsPretty,bsStr,dk,sc2ad:null,computeAge,normalizeItem,cleanHList,okLens,parseMonth,sig,bs2adFor:bs2ad,occAt,occList,nextOcc,itemRec,itemsOn,cleanCat,budgetAlerts,countWork,buildICS,dayShareText,astroDay,sunTimes,applyLang,spanDays,itemEnd,isSpan,holSetBetween,leaveSetBetween};
+window.NPCal.app={get today(){return today},get Y(){return Y},get M(){return M},get SEL(){return SEL},get IT(){return IT},get H(){return H},get OV(){return OV},get PM(){return PM},get BUD(){return BUD},get OCC(){return OCC},get NOTIF(){return NOTIF},get SNOOZE(){return SNOOZE},get VIS(){return VIS},get EDIT(){return EDIT},render,renderPlanner,renderBudgets,renderReports,renderNotifHist,setTab,initConverter,initBudgets,initPan,initWorkdays,fillSet,fillBsSelects,fillDaySelect,up,upn,hol,info,applyFilter,filterItems,filterState,workCalc,panShow,printMonth,buildICS,dayShareText,checkReminders,fireNotif,snooze,dueList,shareText,sharePng,applyLang,qdOpen,qdClose,qdRender,qdSave,get QD(){return QD},holSetBetween,leaveSetBetween,spanDays,itemEnd,isSpan,converterState:()=>({convMode,dobMode,asMode})};
 init().then(()=>{
   today=calcToday();Y=Math.min(Y1,Math.max(Y0,today[0]));M=today[1];SEL=[...today];
   fill();applyLang();render();syncDatePickerBoxes();renderNotifHist();tick();syncStatus();renderDataSummary();autoSync();
