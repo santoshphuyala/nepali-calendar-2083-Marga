@@ -139,6 +139,29 @@ input[type=number]{width:92px}
 .dayagenda .da em{display:block;font-style:normal;color:var(--mu);font-size:11px;margin-top:1px}
 .dayagenda .dact{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
 .field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+/* privacy / PIN lock */
+.pinmask{display:inline-block;letter-spacing:1px;color:var(--mu);font-weight:700;user-select:none}
+.pinlock{display:flex;flex-direction:column;gap:8px;align-items:stretch;background:var(--sf2);border:1px dashed var(--bd);border-radius:12px;padding:10px 12px;margin:8px 0}
+.pinlock .pl-t{font-size:13px;font-weight:650}
+.pinlock .pl-s{font-size:12px;color:var(--mu);line-height:1.45}
+.pinlock .pl-b{display:flex;gap:6px;flex-wrap:wrap}
+.pinlock .pl-b button{flex:1 1 auto;min-height:40px;font-size:13px;padding:6px 10px}
+.pinlock .pl-b button.p{background:var(--ac2);color:#fff;border-color:var(--ac2);font-weight:600}
+.pinbox{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:8px 0;display:flex;flex-direction:column;gap:6px}
+.pinbox .pb-h{font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pinbox .pb-h button{padding:3px 8px;font-size:12px;min-height:30px;border-radius:9px}
+.pindots{display:flex;gap:8px;justify-content:center;margin:12px 0 4px}
+.pindots i{width:14px;height:14px;border-radius:50%;background:var(--bd);display:block}
+.pindots i.on{background:var(--ac2);box-shadow:0 0 0 2px var(--ac2) inset}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.pad button{min-height:52px;font-size:20px;font-weight:700;border-radius:14px}
+.pad button.pdok{background:var(--ac2);color:#fff;border-color:var(--ac2)}
+.pad button.pdclr{font-size:13px;font-weight:600}
+.pinerr{color:var(--rd);font-size:12.5px;font-weight:600;text-align:center;min-height:1.2em}
+.pinwarn{background:rgba(196,38,46,.08);border:1px solid var(--rd);color:var(--rd);border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.5;margin-top:8px}
+.pinwarn.bl{background:var(--sf2);border-color:var(--bd);color:var(--mu)}
+.privacy-note{font-size:11.5px;color:var(--mu);line-height:1.5;margin-top:6px}
+.pinbtn-on{color:var(--ac);font-weight:700}
 .field label{font-size:12px;color:var(--mu);font-weight:600}
 .field input,.field select{width:100%;min-width:0}
 .date-row{display:grid;grid-template-columns:1fr .72fr .72fr;gap:8px}
@@ -214,6 +237,7 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
 }
 @media print{
   .tabs,.topbar,.no-print,.seg,#toasts,.toastwrap,.todaybar,#notifBanner,.qdwrap{display:none!important}
+  .pinwrap{display:none!important}
   main{max-width:none;padding:0}
   .card{box-shadow:none;break-inside:avoid}
   .print-only{display:block!important}
@@ -278,6 +302,7 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
   <div class="topbar">
     <h1><span id="appTitle">नेपाली पात्रो</span> <span id="appSub" style="color:var(--mu);font-weight:500;font-size:13px">Nepali Calendar</span></h1>
     <div style="display:flex;gap:4px">
+      <button id="pinBtn" class="iconbtn" aria-label="Privacy lock" data-arien="Privacy lock" data-arine="गोपनीयता लक" title="Privacy lock" data-tien="Privacy lock" data-tine="गोपनीयता लक">🔒</button>
       <button id="themeBtn" class="iconbtn" aria-label="Toggle dark mode" data-arien="Toggle dark mode" data-arine="डार्क मोड टगल" title="Dark mode" data-tien="Dark mode" data-tine="डार्क मोड">◐</button>
       <button id="langBtn" class="iconbtn" aria-label="Switch Nepali or English" data-arien="Switch Nepali or English" data-arine="नेपाली वा अंग्रेजी बदल्नुहोस्" title="नेपाली / EN" data-en="ने/EN" data-ne="ने/EN">ने/EN</button>
       <button id="numBtn" class="iconbtn" aria-label="Switch Nepali or English digits" data-arien="Switch Nepali or English digits" data-arine="नेपाली वा अंग्रेजी अंक बदल्नुहोस्" title="१२३ / 123" data-en="१२३" data-ne="१२३">१२३</button>
@@ -687,6 +712,10 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
       <div class="cardhead" style="margin-top:10px"><h3 style="margin:0" data-en="Notification history" data-ne="सूचना इतिहास">Notification history</h3><button id="notifClear" class="x no-print" data-en="Clear" data-ne="खाली गर्नुहोस्">Clear</button></div>
       <div id="notifList"></div>
     </div>
+    <div class="card" id="privCard">
+      <h2 data-en="🔒 Privacy lock — hide financial data" data-ne="🔒 गोपनीयता लक — आर्थिक विवरण लुकाउनुहोस्">🔒 Privacy lock — hide financial data</h2>
+      <div id="privBox"></div>
+    </div>
     <div class="card">
       <h2 data-en="Display" data-ne="देखाउने">Display</h2>
       <label class="hint" style="display:flex;gap:8px;align-items:center;margin-top:0"><input type="checkbox" id="setTodayBar" checked> Show today’s date bar at the top</label>
@@ -710,6 +739,12 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
     <div class="qdsub" id="qdDate"></div>
     <div class="qdtypes" id="qdTypes" role="tablist" aria-label="Entry type" data-arien="Entry type" data-arine="प्रविष्टि प्रकार"></div>
     <div id="qdBody"></div>
+  </div>
+</div>
+<div class="qdwrap pinwrap" id="pinDlg" role="dialog" aria-modal="true" aria-labelledby="pinTitle" hidden>
+  <div class="qd" style="max-width:420px">
+    <div class="qdhead"><h2 id="pinTitle">🔒</h2><button type="button" class="x" id="pinClose" aria-label="Close" data-arien="Close" data-arine="बन्द गर्नुहोस्" title="Close" data-tien="Close" data-tine="बन्द गर्नुहोस्">✕</button></div>
+    <div id="pinBody"></div>
   </div>
 </div>
 
@@ -911,6 +946,191 @@ function occList(i,fromK,toK){
   while(k&&k<=end&&guard++<3000){if(k>=fromK&&k<=toK&&!(i.skip&&i.skip.indexOf(k)>=0))out.push(k);const nk=nextOcc(i,k);if(!nk||nk<=k)break;k=nk}
   return out}
 function reidx(){BD={};RECI=[];IT.forEach(i=>{(BD[i.date]=BD[i.date]||[]).push(i);if(itemRec(i))RECI.push(i)})}
+/* ---------- privacy / PIN lock: optionally mask income, expense and notes ---------- */
+const PIN_ITER=400;
+const PIN={conf:null,unlocked:false,open:false,mode:"enter",buf:"",first:"",err:"",tries:0,until:0,next:""};
+function pinSha(msg){
+  const pr=[];for(let x=2;pr.length<64;x++){let ok=true;for(let d2=2;d2*d2<=x;d2++)if(x%d2===0){ok=false;break}if(ok)pr.push(x)}
+  const K=pr.map(q=>Math.floor((Math.cbrt(q)%1)*4294967296)>>>0);
+  const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const b=[];for(let i=0;i<msg.length;i++){const c=msg.charCodeAt(i);if(c<128)b.push(c);else if(c<2048)b.push(192|c>>6,128|c&63);else b.push(224|c>>12,128|(c>>6)&63,128|c&63)}
+  const bits=b.length*8;b.push(128);while(b.length%64!==56)b.push(0);b.push(0,0,0,0,(bits>>>24)&255,(bits>>>16)&255,(bits>>>8)&255,bits&255);
+  const w=new Array(64);
+  for(let o=0;o<b.length;o+=64){
+    for(let i=0;i<16;i++)w[i]=((b[o+i*4]<<24)|(b[o+i*4+1]<<16)|(b[o+i*4+2]<<8)|b[o+i*4+3])>>>0;
+    for(let i=16;i<64;i++){const s0=((w[i-15]>>>7)|(w[i-15]<<25))^((w[i-15]>>>18)|(w[i-15]<<14))^(w[i-15]>>>3);const s1=((w[i-2]>>>17)|(w[i-2]<<15))^((w[i-2]>>>19)|(w[i-2]<<13))^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0}
+    let a=H[0],bb=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(let i=0;i<64;i++){
+      const S1=((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7));
+      const ch=(e&f)^(~e&g);
+      const t1=(h+S1+ch+K[i]+w[i])>>>0;
+      const S0=((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10));
+      const maj=(a&bb)^(a&c)^(bb&c);
+      const t2=(S0+maj)>>>0;
+      h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=bb;bb=a;a=(t1+t2)>>>0;
+    }
+    H[0]=(H[0]+a)>>>0;H[1]=(H[1]+bb)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0;
+  }
+  return H.map(x=>("00000000"+x.toString(16)).slice(-8)).join("");
+}
+function pinLoad(){
+  let c=null;
+  try{c=JSON.parse(localStorage.getItem("npc_pin")||"null")}catch(e){}
+  if(!c||typeof c!=="object"||typeof c.hash!=="string"||!c.hash){PIN.conf=null;PIN.unlocked=false;return}
+  PIN.conf={hash:c.hash,salt:String(c.salt||"npcal"),len:Math.min(8,Math.max(4,parseInt(c.len,10)||4)),hideIncome:c.hideIncome!==false,hideNote:c.hideNote!==false,autolock:c.autolock!==false};
+  PIN.unlocked=!PIN.conf.autolock;
+}
+function pinSave(){
+  if(!PIN.conf)return;
+  try{localStorage.setItem("npc_pin",JSON.stringify(PIN.conf))}catch(e){}
+}
+function pinClear(){
+  PIN.conf=null;PIN.unlocked=false;
+  try{localStorage.removeItem("npc_pin")}catch(e){}
+}
+function pinSetHash(pw){
+  const old=PIN.conf,sal=Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+  let h=sal+"::"+pw;
+  for(let i=0;i<PIN_ITER;i++)h=pinSha(h);
+  PIN.conf={hash:h,salt:sal,len:pw.length,hideIncome:old?old.hideIncome:true,hideNote:old?old.hideNote:true,autolock:old?old.autolock:true};
+}
+function pinCheck(pw){
+  if(!PIN.conf)return false;
+  let h=PIN.conf.salt+"::"+pw;
+  for(let i=0;i<PIN_ITER;i++)h=pinSha(h);
+  return h===PIN.conf.hash;
+}
+function pinHid(ty){return !!(PIN.conf&&!PIN.unlocked&&((ty==="txn"&&PIN.conf.hideIncome)||(ty==="note"&&PIN.conf.hideNote)))}
+function pinHiddenAny(){return !!(PIN.conf&&!PIN.unlocked&&(PIN.conf.hideIncome||PIN.conf.hideNote))}
+function pinFinLocked(){return !!(PIN.conf&&!PIN.unlocked&&PIN.conf.hideIncome)}
+function pinNoteLocked(){return !!(PIN.conf&&!PIN.unlocked&&PIN.conf.hideNote)}
+const pinFinLine=()=>"🔒 "+t("Income / Expense hidden by privacy lock","आय / खर्च गोपनीयता लकले लुकाइएको");
+const pinFinShort=()=>"🔒 "+t("Income / Expense hidden","आय / खर्च लुकाइएको");
+function pinVis(k){return itemsOn(k).filter(x=>!pinHid(x.i.type))}
+function pinLockedRow(what,count){
+  return `<div class="pinlock"><span class="pl-t">🔒 ${esc(what)} ${t("hidden","लुकाइएको")}${count?` (${n(count)})`:""}</span><span class="pl-s">${t("Unlock with your PIN to view.","हेर्न PIN ले खोल्नुहोस्।")}</span><div class="pl-b"><button type="button" class="p" data-pinunlock="1">🔓 ${t("Unlock","खोल्नुहोस्")}</button></div></div>`;
+}
+function pinViewLock(what){
+  return `<div class="pinlock" style="margin-top:0"><span class="pl-t">🔒 ${esc(what)} · ${t("hidden","लुकाइएको")}</span><span class="pl-s">${t("Financial data is hidden by the privacy lock. Unlock with your PIN to view reports, budgets and spending.","गोपनीयता लकले आर्थिक विवरण लुकाएको छ। प्रतिवेदन, बजेट र खर्च हेर्न PIN ले खोल्नुहोस्।")}</span><div class="pl-b"><button type="button" class="p" data-pinunlock="1">🔓 ${t("Unlock","खोल्नुहोस्")}</button></div></div>`;
+}
+function pinBtnPaint(){
+  const b=$("pinBtn");if(!b)return;
+  const locked=!!(PIN.conf&&!PIN.unlocked);
+  b.textContent=locked?"🔒":"🔓";
+  b.classList.toggle("pinbtn-on",locked);
+  const lb=!PIN.conf?t("Set privacy PIN","गोपनीयता PIN राख्नुहोस्"):locked?t("Unlock (PIN required)","खोल्नुहोस् (PIN चाहिन्छ)"):t("Lock now","अहिले लक गर्नुहोस्");
+  b.title=lb;b.setAttribute("aria-label",lb);
+}
+function pinRefresh(){
+  if(PIN.conf&&EDIT&&pinHid(EDIT.type))EDIT=null;
+  pinBtnPaint();
+  try{render()}catch(e){}
+  try{renderPriv()}catch(e){}
+  try{if(tab==="planner")renderPlanner()}catch(e){}
+  try{if(tab==="budgets"&&BUDINIT)renderBudgets();if(tab==="reports")renderReports();if(tab==="panchanga")initPan(true);if(tab==="backup")renderDataSummary()}catch(e){}
+  try{if(qdIsOpen())qdRender()}catch(e){}
+  try{pinFilterOpts()}catch(e){}
+}
+function pinLock(){
+  if(!PIN.conf)return;
+  PIN.unlocked=false;
+  pinRefresh();
+  toast(t("Locked — financial data hidden","लक भयो — आर्थिक विवरण लुकेको छ"));
+}
+function pinOpen(mode,next){
+  if(!$("pinDlg"))return;
+  PIN.open=true;PIN.mode=mode||"enter";PIN.buf="";PIN.first="";PIN.err="";PIN.next=next||"";
+  pinRender();
+  $("pinDlg").hidden=false;
+  document.body.style.overflow="hidden";
+}
+function pinClose(){
+  PIN.open=false;
+  if($("pinDlg"))$("pinDlg").hidden=true;
+  if(!qdIsOpen())document.body.style.overflow="";
+}
+function pinRender(){
+  if(!$("pinBody"))return;
+  const m=PIN.mode,locked=Date.now()<PIN.until;
+  if($("pinTitle"))$("pinTitle").textContent=m==="enter"?"🔒 "+t("Enter PIN","PIN लेख्नुहोस्"):m==="current"?"🔒 "+t("Enter current PIN","हालको PIN लेख्नुहोस्"):m==="confirm"?"🔒 "+t("Confirm PIN","PIN पक्का गर्नुहोस्"):"🔒 "+t("Set a PIN","PIN राख्नुहोस्");
+  const sub=m==="enter"?t("The privacy lock hides income, expense and notes.","गोपनीयता लकले आय, खर्च र नोट लुकाउँछ।"):m==="current"?t("Enter your current PIN to continue.","अगाडि बढ्न हालको PIN लेख्नुहोस्।"):m==="confirm"?t("Enter the same PIN again.","उही PIN फेरि लेख्नुहोस्।"):t("Choose 4 to 6 digits, then press ✓. You will enter it twice.","४ देखि ६ अंक छानेर ✓ थिच्नुहोस्। दुई पटक लेख्नुहुनेछ।");
+  const dots=Math.max((m==="enter"||m==="current")&&PIN.conf&&PIN.conf.len?PIN.conf.len:4,PIN.buf.length);
+  const padKeys=["1","2","3","4","5","6","7","8","9","clr","0","ok"];
+  $("pinBody").innerHTML=`<div class="hint" style="text-align:center;margin-top:0">${esc(sub)}</div>`+
+    `<div class="pindots" aria-hidden="true">${Array.from({length:dots},(_,i)=>`<i class="${i<PIN.buf.length?"on":""}"></i>`).join("")}</div>`+
+    `<div class="pinerr" role="alert">${esc(PIN.err)}</div>`+
+    `<div class="pad">${padKeys.map(k2=>k2==="clr"?`<button type="button" class="pdclr" data-pinkey="clr">${t("Clear","मेट्नुहोस्")}</button>`:k2==="ok"?`<button type="button" class="pdok" data-pinkey="ok" aria-label="${t("Confirm","पक्का")}">✓</button>`:`<button type="button" data-pinkey="${k2}">${n(k2)}</button>`).join("")}</div>`+
+    `<div class="row" style="margin-top:8px"><button type="button" id="pinCancel">${t("Cancel","रद्द")}</button></div>`;
+}
+function pinSubmit(){
+  const m=PIN.mode,b=PIN.buf;
+  if(Date.now()<PIN.until){pinRender();return}
+  if(m==="set"){
+    if(!/^[0-9]{4,6}$/.test(b)){PIN.err=t("PIN must be 4 to 6 digits","PIN ४ देखि ६ अंकको हुनुपर्छ");PIN.buf="";pinRender();return}
+    PIN.first=b;PIN.buf="";PIN.mode="confirm";PIN.err="";pinRender();return;
+  }
+  if(m==="confirm"){
+    if(b!==PIN.first){PIN.mode="set";PIN.first="";PIN.buf="";PIN.err=t("PINs did not match. Try again.","PIN मिलेन। फेरि प्रयास गर्नुहोस्।");pinRender();return}
+    pinSetHash(b);pinSave();
+    PIN.unlocked=false;PIN.open=false;if($("pinDlg"))$("pinDlg").hidden=true;if(!qdIsOpen())document.body.style.overflow="";
+    toast(t("PIN set — income/expense and notes are hidden.","PIN राखियो — आय/खर्च र नोट लुके।"));
+    pinRefresh();return;
+  }
+  if(m==="current"){
+    if(pinCheck(b)){
+      PIN.buf="";PIN.err="";PIN.tries=0;
+      if(PIN.next==="remove"){
+        pinClear();PIN.open=false;if($("pinDlg"))$("pinDlg").hidden=true;if(!qdIsOpen())document.body.style.overflow="";
+        toast(t("PIN removed — nothing is hidden now.","PIN हटाइयो — अब केही लुक्दैन।"));
+        pinRefresh();return;
+      }
+      PIN.mode="set";PIN.first="";pinRender();return;
+    }
+    PIN.tries++;PIN.buf="";
+    if(PIN.tries>=5){PIN.until=Date.now()+30000;PIN.tries=0;PIN.err=t("Too many wrong attempts. Wait 30 seconds.","धेरै गलत प्रयास। ३० सेकेन्ड पर्खनुहोस्।")}
+    else PIN.err=t("Wrong PIN. Attempts left: ","गलत PIN। बाँकी प्रयास: ")+(5-PIN.tries);
+    pinRender();return;
+  }
+  if(pinCheck(b)){
+    PIN.unlocked=true;PIN.tries=0;PIN.buf="";PIN.err="";PIN.open=false;
+    if($("pinDlg"))$("pinDlg").hidden=true;if(!qdIsOpen())document.body.style.overflow="";
+    toast(t("Unlocked","खुल्यो"));pinRefresh();return;
+  }
+  PIN.tries++;PIN.buf="";
+  if(PIN.tries>=5){PIN.until=Date.now()+30000;PIN.tries=0;PIN.err=t("Too many wrong attempts. Wait 30 seconds.","धेरै गलत प्रयास। ३० सेकेन्ड पर्खनुहोस्।")}
+  else PIN.err=t("Wrong PIN. Attempts left: ","गलत PIN। बाँकी प्रयास: ")+(5-PIN.tries);
+  pinRender();
+}
+function pinKey(k){
+  if(!PIN.open)return;
+  if(Date.now()<PIN.until){PIN.err=t("Too many attempts. Wait ","धेरै गलत प्रयास। पर्खनुहोस्: ")+Math.ceil((PIN.until-Date.now())/1000)+"s";pinRender();return}
+  if(k==="del"){PIN.buf=PIN.buf.slice(0,-1);PIN.err="";pinRender();return}
+  if(k==="clr"){PIN.buf="";PIN.err="";pinRender();return}
+  if(k==="ok"){pinSubmit();return}
+  if(!/^[0-9]$/.test(k))return;
+  const fixedLen=(PIN.mode==="enter"||PIN.mode==="current")&&PIN.conf&&PIN.conf.len?PIN.conf.len:PIN.mode==="confirm"&&PIN.first?PIN.first.length:0;
+  const max=fixedLen||6;
+  if(PIN.buf.length<max)PIN.buf+=k;
+  PIN.err="";
+  if(fixedLen&&PIN.buf.length===fixedLen){pinRender();pinSubmit();return}
+  pinRender();
+}
+function renderPriv(){
+  const el=$("privBox");if(!el)return;
+  if(!PIN.conf){
+    el.innerHTML=`<p class="hint" style="margin-top:0">${t("Set a PIN to hide income, expense and notes from the calendar, planner, reports, budgets, search and exports. Optional — nothing is hidden until you set it.","आय, खर्च र नोट क्यालेन्डर, योजना, प्रतिवेदन, बजेट, खोज र निर्यातबाट लुकाउन PIN राख्नुहोस्। वैकल्पिक — PIN नराखेसम्म केही लुक्दैन।")}</p><div class="row"><button type="button" class="p" data-pinact="set">🔒 ${t("Set PIN","PIN राख्नुहोस्")}</button></div>`;
+    return;
+  }
+  const locked=!PIN.unlocked,dis=locked?" disabled":"";
+  el.innerHTML=`<div class="pinbox"><div class="pb-h"><span class="${locked?"over-txt":"ok-txt"}">${locked?"🔒 "+t("Locked","लक छ"):"🔓 "+t("Unlocked","खुला छ")}</span><span class="badge">${t("PIN on","PIN सक्रिय")}</span></div>`+
+    `<label class="hint" style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" data-pinchk="hideIncome" ${PIN.conf.hideIncome?"checked":""}${dis}> ${t("Hide income / expense","आय / खर्च लुकाउनुहोस्")}</label>`+
+    `<label class="hint" style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" data-pinchk="hideNote" ${PIN.conf.hideNote?"checked":""}${dis}> ${t("Hide notes","नोट लुकाउनुहोस्")}</label>`+
+    `<label class="hint" style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" data-pinchk="autolock" ${PIN.conf.autolock?"checked":""}${dis}> ${t("Lock automatically when the app opens","एप खुल्दा स्वतः लक गर्नुहोस्")}</label>`+
+    (locked?`<div class="hint" style="margin:0">${t("Unlock first to change these options.","यी विकल्प बदल्न पहिले खोल्नुहोस्।")}</div>`:"")+
+    `<div class="row" style="margin-top:4px">${locked?`<button type="button" class="p grow" data-pinact="unlock">🔓 ${t("Unlock","खोल्नुहोस्")}</button>`:`<button type="button" class="p grow" data-pinact="lock">🔒 ${t("Lock now","अहिले लक गर्नुहोस्")}</button>`}<button type="button" data-pinact="change">${t("Change PIN","PIN बदल्नुहोस्")}</button><button type="button" class="x" data-pinact="remove">${t("Remove","हटाउनुहोस्")}</button></div></div>`+
+    `<div class="privacy-note">${t("The PIN is stored as a salted hash on this device only. While locked, hidden entries are masked on screen and left out of search, printing, sharing and exports; the stored data itself is not encrypted.","PIN यही यन्त्रमा साल्टसहित ह्यासका रूपमा रहन्छ। लक हुँदा लुकाइएका प्रविष्टि स्क्रिनमा मास्क हुन्छन् र खोज, प्रिन्ट, सेयर र निर्यातबाट हट्छन्; भण्डारण गरिएको डेटा इन्क्रिप्ट हुँदैन।")}</div>`;
+}
+
 function itemsOn(k){
   const out=[],seen=new Set();
   (BD[k]||[]).forEach(i=>{let go=true;if(i.skip&&i.skip.indexOf(k)>=0)go=false;else if(!occAt(i,k))go=false;if(go){out.push({i,occ:k});seen.add(i.id)}});
@@ -989,10 +1209,11 @@ function normalizeItem(i){
   if(Array.isArray(i.skip)){const sk=i.skip.filter(k=>Number.isInteger(k)&&parseBs(bsStr(k))!==null).slice(0,120);if(sk.length)o.skip=sk}
   return o;
 }
-function dots(y,m,d){const k=dk(y,m,d),its=itemsOn(k).map(x=>x.i),ts=new Set(its.map(i=>i.type)),b=its.some(i=>i.type==="bday");
+function dots(y,m,d){const k=dk(y,m,d),its=pinVis(k).map(x=>x.i),ts=new Set(its.map(i=>i.type)),b=its.some(i=>i.type==="bday");
   return (ts.size||b)?`<span class="dots">${b?'<span class="bd">🎂</span>':""}${[...ts].map(x=>`<s style="background:${IC[x]}"></s>`).join("")}</span>`:""}
 function monthSum(){
   const Ls=lens(Y),el=$("sm");if(!Ls||!el)return;
+  if(pinFinLocked()){el.innerHTML=`<span class="pinmask">🔒 ${t("Income / Expense hidden by privacy lock","आय / खर्च गोपनीयता लकले लुकाइएको")}</span>`;return}
   const {exp,inc}=catSpend(Y,M);let a=0,b=0;Object.values(inc).forEach(v=>a+=v);Object.values(exp).forEach(v=>b+=v);
   if(!a&&!b){el.textContent="";return}
   const al=budgetAlerts(exp);
@@ -1046,6 +1267,7 @@ function cvSet(v){
 function cvWeekStart(k){const ts=bsTs(k);if(ts===null)return dk(...today);return shiftBs(k,-weekdayOf(ts))}
 function cvAdRange(s,e){if(s===null||e===null)return "";const d1=new Date(s),d2=new Date(e);return AM[d1.getUTCMonth()]+" "+d1.getUTCFullYear()+" – "+AM[d2.getUTCMonth()]+" "+d2.getUTCFullYear()}
 function cvSumRange(a,b){
+  if(pinFinLocked())return {inc:0,ex:0};
   let inc=0,ex=0;let k=a,g=0;
   while(k<=b&&g++<800){
     itemsOn(k).forEach(({i,occ})=>{if(i.type==="txn"&&oState(i,occ)!=="s"){if(i.kind==="income")inc+=i.amount;else ex+=i.amount}});
@@ -1082,7 +1304,8 @@ function renderCalYear(Ls){
   $("ti").textContent=n(y)+" "+t("BS","बि.सं.");
   $("su").textContent=cvAdRange(s,e)+" AD · "+n(sum(Ls))+" "+t("days","दिन");
   const tot=cvSumRange(dk(y,1,1),dk(y,12,Ls[11])),smEl=$("sm");
-  if(smEl)smEl.innerHTML=(tot.inc||tot.ex)?`${t("Income","आय")} ${rs(tot.inc)} · ${t("Expense","खर्च")} ${rs(tot.ex)} · ${t("Balance","बाँकी")} ${rs(tot.inc-tot.ex)}`:"";
+  if(smEl&&pinFinLocked())smEl.innerHTML=`<span class="pinmask">🔒 ${t("Income / Expense hidden by privacy lock","आय / खर्च गोपनीयता लकले लुकाइएको")}</span>`;
+  else if(smEl)smEl.innerHTML=(tot.inc||tot.ex)?`${t("Income","आय")} ${rs(tot.inc)} · ${t("Expense","खर्च")} ${rs(tot.ex)} · ${t("Balance","बाँकी")} ${rs(tot.inc-tot.ex)}`:"";
   let h="";
   for(let m=1;m<=12;m++){
     const len=Ls[m-1],mst=bs2ad(y,m,1),w0=weekdayOf(mst);
@@ -1092,7 +1315,7 @@ function renderCalYear(Ls){
     for(let d=1;d<=len;d++){
       const k=dk(y,m,d),ts=mst+(d-1)*DAY,dow=(w0+d-1)%7,wk=isWeekend(dow,ts),hn=hm[m*100+d];
       if(hn)hol++;
-      const cnt=itemsOn(k).length;if(cnt)evn++;
+      const cnt=pinVis(k).length;if(cnt)evn++;
       if(k===tk)hasToday=true;if(k===selK)hasSel=true;
       const cl=["md",wk?"wk":"",hn?"hol":"",cnt?"has":"",k===tk?"today":"",k===selK?"sel":""].filter(Boolean).join(" ");
       cells+=`<span class="${cl}" data-cd="${k}" title="${esc(bsPretty(k)+" · "+(np?WDNE[dow]:WDEN[dow])+(hn?" · "+hn[0]:""))}">${n(d)}</span>`;
@@ -1111,11 +1334,12 @@ function renderCalWeek(Ls){
   $("ti").textContent=t("Week","हप्ता")+" · "+n(bsStr(ws))+" – "+n(bsStr(we));
   $("su").textContent=(s!==null&&e!==null?adPretty(s)+" – "+adPretty(e)+" AD · ":"")+n(ds.length)+" "+t("days","दिन");
   const tot=cvSumRange(ws,we),smEl=$("sm");
-  if(smEl)smEl.innerHTML=(tot.inc||tot.ex)?`${t("Income","आय")} ${rs(tot.inc)} · ${t("Expense","खर्च")} ${rs(tot.ex)} · ${t("Balance","बाँकी")} ${rs(tot.inc-tot.ex)}`:"";
+  if(smEl&&pinFinLocked())smEl.innerHTML=`<span class="pinmask">🔒 ${t("Income / Expense hidden by privacy lock","आय / खर्च गोपनीयता लकले लुकाइएको")}</span>`;
+  else if(smEl)smEl.innerHTML=(tot.inc||tot.ex)?`${t("Income","आय")} ${rs(tot.inc)} · ${t("Expense","खर्च")} ${rs(tot.ex)} · ${t("Balance","बाँकी")} ${rs(tot.inc-tot.ex)}`:"";
   $("wh").innerHTML=WDEN.map((x,i)=>{const k=ds[i],wkk=k!==undefined&&isWeekend(i,bsTs(k));return `<div class="wd${wkk?" wk":""}"${np?' lang="ne"':""}>${np?WDNE[i]:x}</div>`}).join("");
   let h="";
   ds.forEach(k=>{
-    const [yy,mm,dd]=kparts(k),ts=bsTs(k),dow=weekdayOf(ts),wk=isWeekend(dow,ts),hn=hmap(yy)[mm*100+dd]||[],its=itemsOn(k);
+    const [yy,mm,dd]=kparts(k),ts=bsTs(k),dow=weekdayOf(ts),wk=isWeekend(dow,ts),hn=hmap(yy)[mm*100+dd]||[],its=pinVis(k);
     const insp=its.some(x=>{const i=x.i;return (i.type==="event"||i.type==="leave")&&isSpan(i)&&i.date<k&&k<=i.endDate});
     const cl=["day","wkcell",dow===6?"sat":dow===0?"sun":"",wk?"weekend":"",hn.length?"hol":"",k===tk?"today":"",k===selK?"sel":"",insp?"insp":""].filter(Boolean).join(" ");
     const dt=new Date(ts);
@@ -1130,13 +1354,14 @@ function renderCalWeek(Ls){
   const gr=$("gr");gr.className="calendar weekgrid";gr.innerHTML=h;
 }
 function renderCalDay(Ls){
-  const [y,m,d]=SEL,k=dk(y,m,d),ts=bsTs(k),dt=new Date(ts),pm=PM[k],hn=hmap(y)[m*100+d]||[],dow=weekdayOf(ts),wk=isWeekend(dow,ts),its=itemsOn(k);
+  const [y,m,d]=SEL,k=dk(y,m,d),ts=bsTs(k),dt=new Date(ts),pm=PM[k],hn=hmap(y)[m*100+d]||[],dow=weekdayOf(ts),wk=isWeekend(dow,ts),allIts=itemsOn(k),its=allIts.filter(x=>!pinHid(x.i.type)),hidN=allIts.length-its.length;
   $("ti").textContent=n(d)+" "+MN[m-1][L()]+" "+n(y)+" "+t("BS","बि.सं.");
   $("su").textContent=(np?WDNE[dow]+" · ":"")+WDEN[dow]+", "+dt.getUTCDate()+" "+AM[dt.getUTCMonth()]+" "+dt.getUTCFullYear()+" AD";
   const smEl=$("sm");if(smEl)smEl.innerHTML="";
   const tot=cvSumRange(k,k);
   const lines=[];
   if(tot.inc||tot.ex)lines.push(`<b>${t("Income","आय")} ${rs(tot.inc)} · ${t("Expense","खर्च")} ${rs(tot.ex)} · ${t("Balance","बाँकी")} ${rs(tot.inc-tot.ex)}</b>`);
+  else if(pinFinLocked())lines.push(`<span class="pinmask">${pinFinLine()}</span>`);
   if(hn.length)lines.push(`<span style="color:var(--rd);font-weight:700">🎉 ${hn.map(esc).join(" · ")}</span>`);
   else if(wk)lines.push(`<span style="color:var(--rd)">${t("Weekend holiday","साप्ताहिक बिदा")} (${dow===6?t("Saturday","शनिबार"):t("Sunday","आइतबार")})</span>`);
   if(pm&&pm.t)lines.push(`${t("Tithi","तिथि")}: <b>${esc(pm.t)}</b>${pm.f?" · "+esc(pm.f):""}`);
@@ -1154,9 +1379,12 @@ function renderCalDay(Ls){
       if(st==="s")meta.push(t("skipped","छोडिएको"));
       h+=`<button type="button" class="da" data-dedit="${i.id}"><s style="background:${IC[i.type]}"></s><div><b class="${st==="d"||st==="s"?"dn":""}">${esc(cvShort({i,occ}))}</b><em>${meta.join(" · ")}</em></div></button>`;
     });
+  }else if(hidN){
+    h+=pinLockedRow(t("Income / Expense and notes","आय / खर्च र नोट"),hidN);
   }else{
     h+=`<div class="hint" style="margin:0;text-align:left">${t("Nothing saved on this date yet.","यो मितिमा अहिलेसम्म केही छैन।")}</div>`;
   }
+  if(its.length&&hidN)h+=pinLockedRow(t("Income / Expense and notes","आय / खर्च र नोट"),hidN);
   h+=`<div class="dact"><button type="button" class="p" id="calDayAdd">➕ ${t("Quick add","छिटो थप्नुहोस्")}</button>${pm&&pm.t?`<button type="button" id="calDayPan">🕉 ${t("Panchanga","पञ्चाङ्ग")}</button>`:""}</div></div>`;
   const gr=$("gr");gr.className="calendar daygrid";gr.innerHTML=h;
 }
@@ -1173,12 +1401,12 @@ function renderCalMonth(Ls){
   for(let d=1;d<=len;d++){
     const dt=new Date(st+(d-1)*DAY),adDay=dt.getUTCDate(),dow=(w+d-1)%7,hn=hm[M*100+d],pm=PM[dk(Y,M,d)];
     const wk=isWeekend(dow,st+(d-1)*DAY);
-    const kk=dk(Y,M,d),itsD=itemsOn(kk);
+    const kk=dk(Y,M,d);const rawD=itemsOn(kk),itsD=rawD.filter(x=>!pinHid(x.i.type)),hidD=rawD.length-itsD.length;
     const insp=itsD.some(x=>{const i=x.i;return (i.type==="event"||i.type==="leave")&&isSpan(i)&&i.date<kk&&kk<=i.endDate});
     const spanh=itsD.some(x=>{const i=x.i;return (i.type==="event"||i.type==="leave")&&isSpan(i)&&i.date===kk});
     const cl=["day",dow===6?"sat":dow===0?"sun":"",wk?"weekend":"",hn?"hol":"",(Y===today[0]&&M===today[1]&&d===today[2])?"today":"",(SEL[0]===Y&&SEL[1]===M&&SEL[2]===d)?"sel":"",insp?"insp":"",spanh?"spanh":""].filter(Boolean).join(" ");
     const tip=esc((pm&&pm.t?pm.t:"")+(pm&&pm.f?" · "+pm.f:"")+(hn?" · "+hn.join(", "):""));
-    h+=`<div class="${cl}" data-d="${d}" role="gridcell" tabindex="0" aria-label="${esc(bsPretty(dk(Y,M,d))+" · "+(hn?hn[0]:"")+(wk?" · "+t("weekend","साप्ताहिक बिदा"):""))}" title="${tip}"><b>${n(d)}</b><small>${adDay===1?AM[dt.getUTCMonth()]+" 1":adDay}</small>${pm&&pm.t?`<span class="tt">${esc(pm.t)}</span>`:""}${dots(Y,M,d)}${(()=>{const sp=itsD.filter(x=>{const i=x.i;return (i.type==="event"||i.type==="leave")&&i.date===kk&&(isSpan(i)||i.type==="leave")});return sp.length?`<span class="tchips">${sp.slice(0,2).map(x=>`<s style="background:${IC[x.i.type]}" title="${esc(x.i.text)}">${esc(x.i.text.slice(0,6))}</s>`).join("")}</span>`:""})()}${hn?`<i>${esc(hn[0].split(",")[0])}</i>`:wk?`<i>${t("Holiday","बिदा")}</i>`:(itsD.length?`<i style="color:var(--mu)">${esc((itsD[0].i.type==="txn"?(itsD[0].i.text||(itsD[0].i.kind==="income"?t("Income","आय"):t("Expense","खर्च"))):itsD[0].i.text).slice(0,10))}</i>`:"")}</div>`;
+    h+=`<div class="${cl}" data-d="${d}" role="gridcell" tabindex="0" aria-label="${esc(bsPretty(dk(Y,M,d))+" · "+(hn?hn[0]:"")+(wk?" · "+t("weekend","साप्ताहिक बिदा"):""))}" title="${tip}"><b>${n(d)}</b><small>${adDay===1?AM[dt.getUTCMonth()]+" 1":adDay}</small>${pm&&pm.t?`<span class="tt">${esc(pm.t)}</span>`:""}${dots(Y,M,d)}${(()=>{const sp=itsD.filter(x=>{const i=x.i;return (i.type==="event"||i.type==="leave")&&i.date===kk&&(isSpan(i)||i.type==="leave")});return sp.length?`<span class="tchips">${sp.slice(0,2).map(x=>`<s style="background:${IC[x.i.type]}" title="${esc(x.i.text)}">${esc(x.i.text.slice(0,6))}</s>`).join("")}</span>`:""})()}${hn?`<i>${esc(hn[0].split(",")[0])}</i>`:wk?`<i>${t("Holiday","बिदा")}</i>`:(itsD.length?`<i style="color:var(--mu)">${esc((itsD[0].i.type==="txn"?(itsD[0].i.text||(itsD[0].i.kind==="income"?t("Income","आय"):t("Expense","खर्च"))):itsD[0].i.text).slice(0,10))}</i>`:hidD?`<i style="color:var(--mu)">🔒 ${t("hidden","लुकाइएको")}</i>`:"")}</div>`;
   }
   $("gr").innerHTML=h;
 }
@@ -1201,7 +1429,8 @@ function render(){
 function info(){
   const [y,m,d]=SEL,k=dk(y,m,d),pm=PM[k],ts=bs2ad(y,m,d),hn=hmap(y)[m*100+d]||[],dow=weekdayOf(ts),its=itemsOn(k);
   const inc=its.filter(x=>x.i.kind==="income"&&oState(x.i,x.occ)!=="s").reduce((a,x)=>a+(+x.i.amount||0),0),ex=its.filter(x=>x.i.kind==="expense"&&oState(x.i,x.occ)!=="s").reduce((a,x)=>a+(+x.i.amount||0),0);
-  const sec=(ty,tt)=>{const a=its.filter(x=>x.i.type===ty);return a.length?`<h3>${tt}</h3><ul>${a.map(x=>itemRow(x.i,x.occ,true)).join("")}</ul>`:""};
+  const hidT=its.some(x=>pinHid(x.i.type)),visIts=its.filter(x=>!pinHid(x.i.type)),hidN=its.length-visIts.length;
+  const sec=(ty,tt)=>{if(pinHid(ty))return "";const a=visIts.filter(x=>x.i.type===ty);return a.length?`<h3>${tt}</h3><ul>${a.map(x=>itemRow(x.i,x.occ,true)).join("")}</ul>`:""};
   const wk=isWeekend(dow,ts);
   const el=$("info");if(!el)return;
   el.innerHTML=`<h2>${n(d)} ${MN[m-1][L()]} ${n(y)} ${t("BS","बि.सं.")}</h2><div>${np?WDNE[dow]+" · ":""}${WDEN[dow]}, ${new Date(ts).getUTCDate()} ${AM[new Date(ts).getUTCMonth()]} ${new Date(ts).getUTCFullYear()} AD</div>`+
@@ -1209,17 +1438,24 @@ function info(){
     (hn.length?`<div style="color:var(--rd);font-weight:700">${hn.map(esc).join(" · ")}</div>`:"")+
     (pm&&pm.f&&!hn.includes(pm.f)?`<div style="color:var(--mu)">${esc(pm.f)}</div>`:"")+
     (wk?`<div style="color:var(--rd)">${t("Weekend holiday","साप्ताहिक बिदा")} (${dow===6?t("Saturday","शनिबार"):t("Sunday","आइतबार")})</div>`:"")+
-    (inc||ex?`<div class="sum">${t("Income","आय")} ${rs(inc)} · ${t("Expense","खर्च")} ${rs(ex)} · ${t("Balance","बाँकी")} ${rs(inc-ex)}</div>`:"")+
+    (pinFinLocked()?`<div class="sum pinmask">${pinFinLine()}</div>`:(inc||ex?`<div class="sum">${t("Income","आय")} ${rs(inc)} · ${t("Expense","खर्च")} ${rs(ex)} · ${t("Balance","बाँकी")} ${rs(inc-ex)}</div>`:""))+
     `<div class="row no-print" style="margin-top:8px"><button id="infoPan" type="button">🕉 ${t("Full panchanga","पूरा पञ्चाङ्ग")}</button><button id="infoPrint" type="button">🖨 ${t("Print month","महिना प्रिन्ट")}</button><button id="infoShare" type="button">📤 ${t("Share day","दिन सेयर")}</button></div>`+
+    (hidN&&!EDIT?pinLockedRow(t("Income / Expense and notes","आय / खर्च र नोट"),hidN):"")+
     sec("txn",t("Income / Expense","आय / खर्च"))+sec("task",t("Reminder tasks & events","सम्झना काम र घटना"))+sec("event",t("Events (multi-day)","कार्यक्रम (बहुदिने)"))+sec("leave",t("Office leave","कार्यालय छुट्टी"))+sec("note",t("Notes","नोट"))+sec("bday",t("Birthdays & Anniversaries","जन्मदिन र वार्षिकोत्सव"))+sec("shop",t("Shopping list","किनमेल सूची"))+
-    editForm();
-  const tyEl=$("ty");if(tyEl){tyEl.value=EDIT&&EDIT.type==="txn"?(EDIT.kind==="income"?"income":"expense"):(EDIT?EDIT.type:LT);tyUi()}
+    (EDIT&&pinHid(EDIT.type)?pinLockedRow(t("This entry","यो प्रविष्टि"),1):editForm());
+  const tyEl=$("ty");if(tyEl){let tv=EDIT&&EDIT.type==="txn"?(EDIT.kind==="income"?"income":"expense"):(EDIT?EDIT.type:LT);if(![...tyEl.options].some(o=>o.value===tv))tv=tyEl.options[0]?tyEl.options[0].value:"task";tyEl.value=tv;tyUi()}
   if(EDIT)fillEdit();
 }
 function editForm(){
   const e=EDIT,tt=$("tx")&&document.activeElement&&document.activeElement.id==="tx"?$("tx").value:null;
   const opts=(a,v,ne)=>a.map(x=>`<option value="${esc(x)}"${x===v?" selected":""}>${esc(np?(ne&&ne[x]||x):x)}</option>`).join("");
-  return `<div class="row" style="margin-top:12px"><select id="ty" aria-label="${t("Entry type","प्रविष्टि प्रकार")}"><option value="income">${t("Income","आय")}</option><option value="expense">${t("Expense","खर्च")}</option><option value="task">${t("Reminder task / event","सम्झना काम / घटना")}</option><option value="note">${t("Note","नोट")}</option><option value="bday">${t("Birthday / Anniversary","जन्मदिन / वार्षिकोत्सव")}</option><option value="shop">${t("Shopping item","किनमेल सामान")}</option><option value="event">${t("Event (multi-day)","कार्यक्रम (बहुदिने)")}</option><option value="leave">${t("Office leave","कार्यालय छुट्टी")}</option></select><input id="at" type="number" step="any" min="0" placeholder="${t("Amount","रकम")}" aria-label="${t("Amount","रकम")}"><input id="tm" type="time" aria-label="${t("Time","समय")}"></div>`+
+  const tyOpts=[];
+  if(!pinFinLocked())tyOpts.push('<option value="income">'+t("Income","आय")+'</option><option value="expense">'+t("Expense","खर्च")+'</option>');
+  tyOpts.push('<option value="task">'+t("Reminder task / event","सम्झना काम / घटना")+'</option>');
+  if(!pinNoteLocked())tyOpts.push('<option value="note">'+t("Note","नोट")+'</option>');
+  tyOpts.push('<option value="bday">'+t("Birthday / Anniversary","जन्मदिन / वार्षिकोत्सव")+'</option><option value="shop">'+t("Shopping item","किनमेल सामान")+'</option><option value="event">'+t("Event (multi-day)","कार्यक्रम (बहुदिने)")+'</option><option value="leave">'+t("Office leave","कार्यालय छुट्टी")+'</option>');
+  return (pinHiddenAny()?pinLockedRow(t("Income / Expense and notes","आय / खर्च र नोट"),0):"")+
+  `<div class="row" style="margin-top:12px"><select id="ty" aria-label="${t("Entry type","प्रविष्टि प्रकार")}">${tyOpts.join("")}</select><input id="at" type="number" step="any" min="0" placeholder="${t("Amount","रकम")}" aria-label="${t("Amount","रकम")}"><input id="tm" type="time" aria-label="${t("Time","समय")}"></div>`+
   `<div class="row"><select id="cat" hidden aria-label="${t("Category","श्रेणी")}"><option value="">${t("Category…","श्रेणी…")}</option>${opts(CATS,"",CATNE)}</select><select id="tg" hidden aria-label="${t("Tag","ट्याग")}"><option value="">${t("Tag…","ट्याग…")}</option><option>Conference</option><option>Workshop</option><option>Meeting</option><option>Event</option><option>Personal</option></select><select id="rm" hidden aria-label="${t("Reminder","सम्झना")}"><option value="">${t("Remind: day of","सम्झना: दिनमै")}</option><option value="1">${t("1 day before","१ दिन अघि")}</option><option value="3">${t("3 days before","३ दिन अघि")}</option><option value="7">${t("1 week before","१ हप्ता अघि")}</option><option value="14">${t("2 weeks before","२ हप्ता अघि")}</option></select></div>`+
   `<div class="row"><input id="endD" class="grow" placeholder="${t("End BS date for multi-day (2083-01-07, optional)","बहुदिनेको अन्त्य बि.सं. मिति (२०८३-०१-०७, वैकल्पिक)")}" aria-label="${t("End date","अन्त्य मिति")}" hidden></div>
   <div class="row"><select id="rc" aria-label="${t("Repeat","दोहोर्याउने")}"><option value="">${t("No repeat","दोहोरिने छैन")}</option><option value="daily">${t("Daily","दैनिक")}</option><option value="weekly">${t("Weekly","साप्ताहिक")}</option><option value="monthly">${t("Monthly","मासिक")}</option><option value="yearly">${t("Yearly","वार्षिक")}</option></select><input id="rcU" class="grow" placeholder="${t("Repeat until (BS 2084-12-30, optional)","कहिलेसम्म (बि.सं. २०८४-१२-३०, वैकल्पिक)")}" aria-label="${t("Repeat until","कहिलेसम्म")}"></div>`+
@@ -1246,6 +1482,7 @@ function tyUi(){
   if($("endD"))$("endD").hidden=!(v==="event"||v==="leave");
 }
 function itemRow(i,occ,actions){
+  if(pinHid(i.type))return `<li data-id="${i.id}" data-occ="${occ}"><span style="flex:1;min-width:0" class="pinmask">🔒 ${esc(qdTypeLabel(i.type))} ${t("hidden","लुकाइएको")}</span><span class="itembtns"><button type="button" class="x" data-pinunlock="1" title="${t("Unlock","खोल्नुहोस्")}" aria-label="${t("Unlock","खोल्नुहोस्")}">🔓</button></span></li>`;
   const st=oState(i,occ),rec=itemRec(i);
   const chip=(s,style)=>`<span class="chip"${style||""}>${s}</span>`;
   let main="";
@@ -1277,6 +1514,7 @@ $("info").onchange=e=>{
 };
 $("info").onclick=async e=>{
   const x=e.target;
+  if(x.closest&&x.closest("[data-pinunlock]")){pinOpen("enter");return}
   if(x.id==="infoPan"){panShow(SEL);setTab("panchanga");return}
   if(x.id==="infoPrint"){printMonth();return}
   if(x.id==="infoShare"){shareText();return}
@@ -1287,10 +1525,11 @@ $("info").onclick=async e=>{
     delete OCC[it.id+"@"+occ];putIt(it).catch(()=>{});sv("npc_occ",OCC);render();return;
   }
   if(x.dataset.edit){
-    const it=IT.find(i=>String(i.id)===x.dataset.edit);if(it){EDIT=it;info();if($("tx")&&$("tx").scrollIntoView)$("tx").scrollIntoView({behavior:"smooth",block:"center"})}return;
+    const it=IT.find(i=>String(i.id)===x.dataset.edit);if(it){if(pinHid(it.type)){toast(t("Unlock the privacy lock first","पहिले गोपनीयता लक खोल्नुहोस्"),"err");return}EDIT=it;info();if($("tx")&&$("tx").scrollIntoView)$("tx").scrollIntoView({behavior:"smooth",block:"center"})}return;
   }
   if(x.dataset.del){
-    const id=+x.dataset.del;IT=IT.filter(i=>i.id!==id);
+    const id=+x.dataset.del;const dit=IT.find(i=>i.id===id);if(dit&&pinHid(dit.type)){toast(t("Unlock the privacy lock first","पहिले गोपनीयता लक खोल्नुहोस्"),"err");return}
+    IT=IT.filter(i=>i.id!==id);
     Object.keys(OCC).forEach(k=>{if(k.startsWith(id+"@"))delete OCC[k]});
     try{await delIt(id)}catch(z){}
     if(EDIT&&String(EDIT.id)===String(id))EDIT=null;
@@ -1298,6 +1537,7 @@ $("info").onclick=async e=>{
   }
   if(x.id!=="ad")return;
   const ty=$("ty").value,v=$("tx").value.trim(),a=parseFloat($("at").value),k=dk(...SEL);
+  if((pinHid("txn")&&(ty==="income"||ty==="expense"))||(pinHid("note")&&ty==="note")){toast(t("Unlock the privacy lock first","पहिले गोपनीयता लक खोल्नुहोस्"),"err");return}
   const recOpt=$("rc");const recV=recOpt&&typeof recOpt.value==="string"?recOpt.value:"";const recU=$("rcU");const rcU=recU&&typeof recU.value==="string"?recU.value.trim():"";
   let recUntil=null;
   if(recV&&rcU){recUntil=parseBs(rcU);if(recUntil===null){toast(t("“Repeat until” must be a BS date like 2084-12-30","“कहिलेसम्म” बि.सं. मिति हुनुपर्छ जस्तै २०८४-१२-३०"),"err");return}if(recUntil<k){toast(t("Repeat-until date is before the entry date","दोहोरिने अन्तिम मिति पहिलेको मितिभन्दा अघि छ"),"err");return}}
@@ -1338,12 +1578,13 @@ $("info").onclick=async e=>{
 $("calSeg").onclick=e=>{const b=e.target.closest("[data-cv]");if(b)cvSet(b.dataset.cv)};
 $("gr").onclick=e=>{
   const x=e.target;
+  if(x.closest&&x.closest("[data-pinunlock]")){pinOpen("enter");return}
   if(x.id==="calDayAdd"||x.closest("#calDayAdd")){qdOpen(SEL);return}
   if(x.id==="calDayPan"||x.closest("#calDayPan")){panShow(SEL);setTab("panchanga");return}
   const de=x.closest("[data-dedit]");
   if(de){
     const it=IT.find(i=>String(i.id)===de.dataset.dedit);
-    if(it){EDIT=it;info();if($("tx")&&$("tx").scrollIntoView)$("tx").scrollIntoView({behavior:"smooth",block:"center"})}
+    if(it){if(pinHid(it.type)){toast(t("Unlock the privacy lock first","पहिले गोपनीयता लक खोल्नुहोस्"),"err");return}EDIT=it;info();if($("tx")&&$("tx").scrollIntoView)$("tx").scrollIntoView({behavior:"smooth",block:"center"})}
     return;
   }
   const cd=x.closest("[data-cd]");
@@ -1377,7 +1618,7 @@ $("ys").onchange=e=>{cvInit();Y=+e.target.value;if(CV==="week"||CV==="day"){SEL=
 
 /* ---------- quick-entry dialog (tap a date in the grid) ---------- */
 const QD={open:false,type:"expense",start:null};
-const qdTypesList=()=>[["income","💵 "+t("Income","आय")],["expense","💸 "+t("Expense","खर्च")],["note","📝 "+t("Note","नोट")],["task","☑ "+t("Task","काम")],["event","📌 "+t("Heading / Event","शीर्षक / कार्यक्रम")],["leave","🏖 "+t("Office leave","कार्यालय छुट्टी")],["holiday","🎉 "+t("Custom holiday","आफ्नो बिदा")],["bday","🎂 "+t("Birthday","जन्मदिन")],["shop","🛒 "+t("Shopping","किनमेल")]];
+const qdTypesList=()=>[["income","💵 "+t("Income","आय")],["expense","💸 "+t("Expense","खर्च")],["note","📝 "+t("Note","नोट")],["task","☑ "+t("Task","काम")],["event","📌 "+t("Heading / Event","शीर्षक / कार्यक्रम")],["leave","🏖 "+t("Office leave","कार्यालय छुट्टी")],["holiday","🎉 "+t("Custom holiday","आफ्नो बिदा")],["bday","🎂 "+t("Birthday","जन्मदिन")],["shop","🛒 "+t("Shopping","किनमेल")]].filter(([v])=>!(pinHid("txn")&&(v==="income"||v==="expense"))&&!(pinHid("note")&&v==="note"));
 const QD_WIRE={income:"income",expense:"expense",note:"note",task:"task",event:"event",leave:"leave",holiday:"holiday",bday:"bday",shop:"shop"};
 const qdIsOpen=()=>!!(QD.open&&$("quickDlg")&&!$("quickDlg").hidden);
 function qdTypeLabel(ty){if(ty==="holiday")return np?"सार्वजनिक बिदा":"Holiday";return np&&TYPE_NE[ty]?TYPE_NE[ty]:ty}
@@ -1387,6 +1628,8 @@ function qdOpen(selArr){
   QD.open=true;QD.start=k;
   if(!QD_WIRE[QD.type])QD.type="expense";
   QD.type=QD_WIRE[QD.type]||"expense";
+  if(pinHid("txn")&&(QD.type==="income"||QD.type==="expense"))QD.type="task";
+  if(pinHid("note")&&QD.type==="note")QD.type="task";
   const pk=dk(y,m,d),pm=PM[pk],hn=hmap(y)[m*100+d]||[];
   $("qdDate").innerHTML=`<b>${n(bsStr(k))}</b> BS · ${esc(bsPretty(k))} · ${esc(adPretty(bsTs(k)))} AD${pm&&pm.t?" · "+esc(pm.t):""}${hn.length?" · 🔴 "+esc(hn.join(", ")):""}`;
   qdRender();
@@ -1400,8 +1643,10 @@ function qdSetType(ty){QD.type=QD_WIRE[ty]||ty;qdRender();const f=$("qdBody")&&$
 function qdRender(){
   if(!$("quickDlg"))return;
   const k=QD.start||dk(...SEL),y=Math.floor(k/10000),m=Math.floor(k/100)%100,d=k%100,ty=QD.type;
-  $("qdTypes").innerHTML=qdTypesList().map(([v,lb])=>`<button type="button" data-qdtype="${v}" class="${v===ty?"on":""}${v==="holiday"?" qdhol":""}" aria-pressed="${v===ty}">${lb}</button>`).join("");
+  const qTypes=qdTypesList();
+  $("qdTypes").innerHTML=qTypes.map(([v,lb])=>`<button type="button" data-qdtype="${v}" class="${v===ty?"on":""}${v==="holiday"?" qdhol":""}" aria-pressed="${v===ty}">${lb}</button>`).join("");
   let h="";
+  if(pinHiddenAny())h+=pinLockedRow(t("Income / Expense and notes","आय / खर्च र नोट"),0);
   if(ty==="income"||ty==="expense"){
     h+=`<div class="qdfield"><label for="qdAmt">${t("Amount (Rs)","रकम (रू)")}</label><input id="qdAmt" type="number" step="any" min="0" inputmode="decimal" placeholder="${t("Amount","रकम")}"></div>`+
        `<div class="qdfield"><label for="qdCat">${t("Category","श्रेणी")}</label><select id="qdCat"><option value="">${t("Category…","श्रेणी…")}</option>${CATS.map(c=>`<option value="${esc(c)}">${esc(catName(c))}</option>`).join("")}</select></div>`+
@@ -1437,7 +1682,7 @@ function qdRender(){
     h+=`<div class="qdfield"><label for="qdTxt">${t("Item","सामान")}</label><input id="qdTxt" placeholder="${t("What to buy?","के किन्ने?")}"></div>`;
   }
   h+=`<div class="qd-actions"><button type="button" id="qdSave" class="p">${t("Save","सुरक्षित")}</button><button type="button" id="qdCancel">${t("Cancel","रद्द")}</button></div>`;
-  const dayIts=itemsOn(k);
+  const dayItsAll=itemsOn(k),dayIts=dayItsAll.filter(x=>!pinHid(x.i.type)),dayHidN=dayItsAll.length-dayIts.length;
   if(dayIts.length){
     h+=`<h3 style="margin-top:14px">${t("On this day","यो दिनमा")} (${n(dayIts.length)})</h3><ul id="qdList">`+dayIts.map(({i,occ})=>{
       let lb="";
@@ -1452,6 +1697,7 @@ function qdRender(){
       return `<li><span>${lb}${rg} <span class="chip">${esc(qdTypeLabel(i.type))}</span></span><span class="itembtns"><button type="button" class="x" data-qdedit="${i.id}" title="${t("Edit","सम्पादन")}" aria-label="${t("Edit","सम्पादन")}">✏</button><button type="button" class="x" data-qddel="${i.id}" title="${t("Delete","मेट्नुहोस्")}" aria-label="${t("Delete","मेट्नुहोस्")}">✕</button></span></li>`;
     }).join("")+`</ul>`;
   }
+  if(dayHidN)h+=pinLockedRow(t("Income / Expense and notes","आय / खर्च र नोट"),dayHidN);
   $("qdBody").innerHTML=h;
   const out=$("qdEndOut");
   const upd=()=>{
@@ -1462,6 +1708,7 @@ function qdRender(){
 }
 async function qdSave(){
   const k=QD.start||dk(...SEL),y=Math.floor(k/10000),m=Math.floor(k/100)%100,d=k%100,ty=QD.type;
+  if((pinHid("txn")&&(ty==="income"||ty==="expense"))||(pinHid("note")&&ty==="note")){toast(t("Unlock the privacy lock first","पहिले गोपनीयता लक खोल्नुहोस्"),"err");return}
   const val=id=>{const e=$(id);return e&&typeof e.value==="string"?e.value.trim():""};
   if(ty==="holiday"){
     const nm=val("qdTxt");if(!nm){toast(t("Enter a holiday name","बिदाको नाम लेख्नुहोस्"),"err");return}
@@ -1517,8 +1764,9 @@ if($("quickDlg")){
     }
     if(e.target.id==="qdSave"){qdSave();return}
     if(e.target.id==="qdCancel"){qdClose();return}
+    if(e.target.closest&&e.target.closest("[data-pinunlock]")){qdClose();pinOpen("enter");return}
     const ed=e.target.closest("[data-qdedit]");
-    if(ed){const it=IT.find(i=>String(i.id)===ed.dataset.qdedit);if(it){qdClose();EDIT=it;info();if($("tx")&&$("tx").scrollIntoView)$("tx").scrollIntoView({behavior:"smooth",block:"center"})}return}
+    if(ed){const it=IT.find(i=>String(i.id)===ed.dataset.qdedit);if(it){if(pinHid(it.type)){toast(t("Unlock the privacy lock first","पहिले गोपनीयता लक खोल्नुहोस्"),"err");return}qdClose();EDIT=it;info();if($("tx")&&$("tx").scrollIntoView)$("tx").scrollIntoView({behavior:"smooth",block:"center"})}return}
     const dl2=e.target.closest("[data-qddel]");
     if(dl2){const id=String(dl2.dataset.qddel);removeItems([id]).then(()=>{if(qdIsOpen())qdRender()});return}
   };
@@ -1565,7 +1813,7 @@ function setTab(v){
   if(v==="budgets")initBudgets();
   if(v==="reports")renderReports();
   if(v==="sync")syncStatus();
-  if(v==="settings"){if(!lens(SY))SY=Y;fillSet();renderNotifHist()}
+  if(v==="settings"){if(!lens(SY))SY=Y;fillSet();renderNotifHist();renderPriv()}
   if(v==="backup"){renderDataSummary();if(!$("icsYear").options.length){let o="";for(let y=Y0;y<=Y1;y++)o+=`<option value="${y}">${n(y)}</option>`;$("icsYear").innerHTML=o;$("icsYear").value=Y}updateShareHint()}
   window.scrollTo({top:0,behavior:"instant"});
 }
@@ -1745,7 +1993,9 @@ function panShow(selArr){
   const rows=[];
   hn.forEach(x=>rows.push(`<li><span>🔴 ${esc(x)}</span><em>${t("holiday","बिदा")}</em></li>`));
   if(pm&&pm.f&&!hn.includes(pm.f))rows.push(`<li><span>🎉 ${esc(pm.f)}</span><em>${t("festival","चाड")}</em></li>`);
-  itemsOn(k).forEach(({i})=>{let tx2="";if(i.type==="txn")tx2=(i.kind==="income"?"+ ":"− ")+rs(i.amount)+(i.text?" · "+i.text:"");else tx2=i.text;rows.push(`<li><span>${esc(tx2)}</span><em>${np&&TYPE_NE[i.type]?TYPE_NE[i.type]:i.type}</em></li>`)});
+  const panIts=itemsOn(k),panVis=panIts.filter(x=>!pinHid(x.i.type));
+  panVis.forEach(({i})=>{let tx2="";if(i.type==="txn")tx2=(i.kind==="income"?"+ ":"− ")+rs(i.amount)+(i.text?" · "+i.text:"");else tx2=i.text;rows.push(`<li><span>${esc(tx2)}</span><em>${np&&TYPE_NE[i.type]?TYPE_NE[i.type]:i.type}</em></li>`)});
+  if(panIts.length>panVis.length)rows.push(`<li><span class="pinmask">🔒 ${t("Income / Expense and notes hidden by privacy lock","आय / खर्च र नोट गोपनीयता लकले लुकेको छ")}</span><em></em></li>`);
   const el=$("panHol");if(el)el.innerHTML=rows.length?`<ul>${rows.join("")}</ul>`:`<div class="hint">${t("Nothing recorded for this day.","यो दिनमा केही अभिलेख छैन।")}</div>`;
 }
 function panStep(delta){
@@ -1849,6 +2099,7 @@ function barChart(vals,labels){
 }
 function renderReports(){
   const el=$("reportOut");if(!el)return;
+  if(pinFinLocked()){el.innerHTML=pinViewLock(t("Reports","प्रतिवेदन"));return}
   if(!RPYEAR){
     const {exp,inc}=catSpend(Y,M);
     const Ls=lens(Y),daily=new Array(Ls[M-1]+1).fill(0);
@@ -1857,7 +2108,7 @@ function renderReports(){
     const cats=Object.entries(exp).sort((p,q)=>q[1]-p[1]);
     const maxCat=cats.length?cats[0][1]:1;
     const al=budgetAlerts(exp);
-    const rec=RECI.filter(i=>occList(i,dk(Y,M,1),dk(Y,M,Ls[M-1])).length>0);
+    const rec=RECI.filter(i=>!pinHid(i.type)&&occList(i,dk(Y,M,1),dk(Y,M,Ls[M-1])).length>0);
     el.innerHTML=`<div class="bigresult" style="margin-top:0;text-align:left"><div class="main">${esc(MN[M-1][L()])} ${n(Y)} ${t("BS","बि.सं.")}</div><div class="sub2">${t("Income","आय")} ${rs(a)} · ${t("Expense","खर्च")} ${rs(b)} · ${t("Balance","बाँकी")} ${rs(a-b)}</div>${al.length?`<div class="over-txt" style="margin-top:6px">${al.map(esc).join(" · ")}</div>`:""}</div>`+
       `<div class="grid3" style="margin-top:10px">${[[a,t("Income","आय"),"ok-txt"],[b,t("Expense","खर्च"),"over-txt"],[a-b>=0?a-b:0,t("Balance","बाँकी"),""]].map(([v,l,c])=>`<div class="stat"><div class="v ${c}">${rs(v)}</div><div class="l">${l}</div></div>`).join("")}</div>`+
       `<h3>${t("Daily expenses","दैनिक खर्च")}</h3>`+barChart(daily.slice(1),Array.from({length:daily.length-1},(_,i)=>String(i+1)))+
@@ -1897,6 +2148,7 @@ function initBudgets(){
   by.onchange=bm.onchange=()=>renderBudgets();
   $("budCat").onchange=()=>{const c=$("budCat").value;$("budAmt").value=BUD[c]||""};
   $("budSave").onclick=async()=>{
+    if(pinFinLocked()){toast(t("Unlock the privacy lock first","पहिले गोपनीयता लक खोल्नुहोस्"),"err");return}
     const c=$("budCat").value,v=parseFloat($("budAmt").value);
     if(!(v>=0)){toast(t("Enter a budget amount","बजेट रकम लेख्नुहोस्"),"err");return}
     if(v===0)delete BUD[c];else BUD[c]=v;
@@ -1907,6 +2159,7 @@ function initBudgets(){
 }
 function renderBudgets(){
   if(!$("budList"))return;
+  if(pinFinLocked()){$("budList").innerHTML=pinViewLock(t("Budgets","बजेट"));if($("budHint"))$("budHint").textContent="";if($("budUsage"))$("budUsage").innerHTML="";return}
   const y=+($("budYear")?$("budYear").value:Y),m=+($("budMonth")?$("budMonth").value:M);
   const {exp,inc}=catSpend(y,m);
   const cats=[...new Set([...Object.keys(BUD),...Object.keys(exp),...CAT_EXP])];
@@ -1926,7 +2179,8 @@ function renderBudgets(){
   const bc=$("budCat");if(bc&&BUD[bc.value])$("budAmt").value=BUD[bc.value];else if(bc)$("budAmt").value="";
 }
 $("budList").onclick=async e=>{
-  const c=e.target.dataset.bdel;if(c===undefined)return;
+  if(e.target.closest&&e.target.closest("[data-pinunlock]")){pinOpen("enter");return}
+  const c=e.target.dataset.bdel;if(c===undefined)return;if(pinFinLocked()){toast(t("Unlock the privacy lock first","पहिले गोपनीयता लक खोल्नुहोस्"),"err");return}
   delete BUD[c];await putKv("npc_bud",BUD).catch(()=>{});try{localStorage.setItem("npc_bud",JSON.stringify(BUD))}catch(x){}renderBudgets();render();toast(t("Budget removed","बजेट हटाइयो"));
 };
 
@@ -1951,8 +2205,8 @@ $("todayBar").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();
 /* ---------- planner tab ---------- */
 function renderPlanner(){
   fillBsSelects("jdY","jdM","jdD",Y,M,Math.min(SEL[2],lens(Y)[M-1]));
-  const k=dk(...SEL),its=itemsOn(k);
-  $("planOut").innerHTML=`<div class="main">${bsPretty(k)}</div> <div class="sub2">${adPretty(bs2ad(...SEL))} AD · ${n(its.length)} ${t("saved entries","प्रविष्टिहरू")}</div>`;
+  const k=dk(...SEL),allIts=itemsOn(k),its=allIts.filter(x=>!pinHid(x.i.type));
+  $("planOut").innerHTML=`<div class="main">${bsPretty(k)}</div> <div class="sub2">${adPretty(bs2ad(...SEL))} AD · ${n(its.length)} ${t("saved entries","प्रविष्टिहरू")}${allIts.length>its.length?" · 🔒 "+n(allIts.length-its.length)+" "+t("hidden","लुकाइएको"):""}</div>`;
   const fc=$("fltCat"),ft=$("fltTag");
   if(fc)fc.innerHTML=`<option value="">${t("All categories","सबै श्रेणी")}</option>`+CATS.map(c=>`<option value="${esc(c)}">${esc(catName(c))}</option>`).join("");
   if(ft){const tags=[...new Set(IT.map(i=>i.tag).filter(Boolean))].sort();ft.innerHTML=`<option value="">${t("All tags","सबै ट्याग")}</option>`+tags.map(x=>`<option>${esc(x)}</option>`).join("")}
@@ -1961,7 +2215,8 @@ function renderPlanner(){
 $("plannerGo").onclick=()=>{setTab("calendar");window.scrollTo({top:document.getElementById("info").offsetTop-10,behavior:"smooth"})};
 $("plannerToday").onclick=()=>{today=calcToday();Y=today[0];M=today[1];SEL=[...today];renderPlanner();setTab("calendar")};
 $("q").oninput=()=>{const v=$("q").value.trim().toLowerCase();if(v.length<2){$("qs").hidden=true;return}
-  const r=IT.filter(i=>String(i.text||"").toLowerCase().includes(v)||(i.type==="txn"&&String(i.amount).includes(v))||(i.cat&&catName(i.cat).toLowerCase().includes(v))).slice(0,30);
+  if(pinFinLocked()&&/^[0-9०-९.,]+$/.test(v)&&!v.includes("-")){const r0=IT.filter(i=>!pinHid(i.type)&&String(i.text||"").toLowerCase().includes(v)).slice(0,30);$("ql").innerHTML=(r0.length?r0.map(i=>`<li data-go="${i.date}" style="cursor:pointer"><span>${esc(i.text)}</span><em>${n(bsStr(i.date))} · ${TYPE_NE[i.type]&&np?TYPE_NE[i.type]:i.type}</em></li>`).join(""):`<li><span>${t("No matches (amounts hidden by privacy lock)","कुनै मेल छैन (रकम गोपनीयता लकले लुकेको)")}</span></li>`)+`<li><span class="pinmask">🔒 ${t("Amount search is disabled while locked","लक हुँदा रकमबाट खोज बन्द छ")}</span></li>`;$("qs").hidden=false;return}
+  const r=IT.filter(i=>!pinHid(i.type)).filter(i=>String(i.text||"").toLowerCase().includes(v)||(i.type==="txn"&&String(i.amount).includes(v))||(i.cat&&catName(i.cat).toLowerCase().includes(v))).slice(0,30);
   $("ql").innerHTML=r.length?r.map(i=>`<li data-go="${i.date}" style="cursor:pointer"><span>${i.type==="txn"?(i.kind==="income"?"+":"−")+" "+rs(i.amount)+(i.text?" · "+esc(i.text):""):esc(i.text)}</span><em>${n(bsStr(i.date))} · ${TYPE_NE[i.type]&&np?TYPE_NE[i.type]:i.type}</em></li>`).join(""):`<li><span>${t("No matches","कुनै मेल छैन")}</span></li>`;
   $("qs").hidden=false};
 $("ql").onclick=e=>{const li=e.target.closest("li");if(li&&li.dataset.go){const k=+li.dataset.go;Y=Math.floor(k/10000);M=Math.floor(k/100)%100;SEL=[Y,M,k%100];$("q").value="";$("qs").hidden=true;setTab("calendar");render()}};
@@ -1976,6 +2231,7 @@ function filterState(){
 }
 function filterItems(f){
   return IT.filter(i=>{
+    if(pinHid(i.type))return false;
     if(f.type&&i.type!==f.type)return false;
     if(f.status==="pending"&&!((i.type==="task"||i.type==="shop")&&!i.done))return false;
     if(f.status==="done"&&!((i.type==="task"||i.type==="shop")&&i.done))return false;
@@ -1995,13 +2251,15 @@ function filterItems(f){
 }
 function applyFilter(){
   const f=filterState();
+  pinFilterOpts();
   if(f.fromBad||f.toBad){toast(t("Dates must be BS like 2083-01-01","मिति बि.सं. जस्तै २०८३-०१-०१ हुनुपर्छ"),"err");return}
   if(f.from&&f.to&&f.from>f.to){toast(t("From date is after To date","सुरु मिति अन्त्य मितिभन्दा पछि छ"),"err");return}
   VIS=filterItems(f);
   CHK=new Set([...CHK].filter(id=>VIS.some(i=>String(i.id)===String(id))));
   if($("selAll"))$("selAll").checked=false;
   const el=$("allItems");if(!el)return;
-  const cnt=$("filterCount");if(cnt)cnt.textContent=n(VIS.length)+" / "+n(IT.length)+" "+t("entries","प्रविष्टि");
+  const visTotal=pinHiddenAny()?IT.filter(i=>!pinHid(i.type)).length:IT.length;
+  const cnt=$("filterCount");if(cnt)cnt.textContent=n(VIS.length)+" / "+n(visTotal)+" "+t("entries","प्रविष्टि")+(pinHiddenAny()?" · 🔒 "+n(IT.length-visTotal)+" "+t("hidden","लुकाइएको"):"");
   el.innerHTML=VIS.length?`<ul>${VIS.slice(0,300).map(i=>{
     const sel=CHK.has(String(i.id))?" checked":"";
     const lbl=i.type==="txn"?`<span style="color:${i.kind==="income"?"var(--ok)":"var(--rd)"}">${i.kind==="income"?"+":"−"} ${rs(i.amount)}${i.text?" · "+esc(i.text):""}</span>${i.cat?`<span class="chip">${esc(catName(i.cat))}</span>`:""}`:`<span class="${i.done?"dn":""}">${esc(i.text)}</span>${i.tag?`<span class="chip">${esc(i.tag)}</span>`:""}`;
@@ -2012,14 +2270,20 @@ function applyFilter(){
 }
 $("applyFilter").onclick=applyFilter;
 $("clearFilter").onclick=()=>{["q","fltType","fltStatus","fltFrom","fltTo","fltMin","fltMax","fltCat","fltTag"].forEach(id=>{if($(id))$(id).value=""});$("qs").hidden=true;applyFilter()};
+function pinFilterOpts(){
+  const ft=$("fltType");if(!ft)return;
+  [...ft.options].forEach(o=>{if((o.value==="txn"||o.value==="note"))o.hidden=pinHid(o.value);if(o.hidden&&ft.value===o.value)ft.value=""});
+  const mn=$("fltMin"),mx=$("fltMax");
+  if(mn&&mx){mn.disabled=mx.disabled=pinFinLocked();if(pinFinLocked()){mn.value="";mx.value=""}}
+}
 ["fltType","fltStatus","fltCat","fltTag"].forEach(id=>{const e=$(id);if(e)e.onchange=applyFilter});
 $("selAll").onchange=e=>{if(e.target.checked)VIS.slice(0,300).forEach(i=>CHK.add(String(i.id)));else VIS.forEach(i=>CHK.delete(String(i.id)));applyFilter()};
 $("allItems").onchange=e=>{const id=e.target.dataset.sel;if(id===undefined)return;if(e.target.checked)CHK.add(String(id));else CHK.delete(String(id))};
 $("allItems").onclick=async e=>{
   const b=e.target.closest("button");
   if(b){
-    if(b.dataset.edit){const it=IT.find(i=>String(i.id)===b.dataset.edit);if(it){EDIT=it;const k=it.date;Y=Math.floor(k/10000);M=Math.floor(k/100)%100;SEL=[Y,M,k%100];setTab("calendar");render();if($("tx")&&$("tx").scrollIntoView)$("tx").scrollIntoView({behavior:"smooth",block:"center"})}return}
-    if(b.dataset.del){const id=b.dataset.del;await removeItems([id]);return}
+    if(b.dataset.edit){const it=IT.find(i=>String(i.id)===b.dataset.edit);if(it){if(pinHid(it.type)){toast(t("Unlock the privacy lock first","पहिले गोपनीयता लक खोल्नुहोस्"),"err");return}EDIT=it;const k=it.date;Y=Math.floor(k/10000);M=Math.floor(k/100)%100;SEL=[Y,M,k%100];setTab("calendar");render();if($("tx")&&$("tx").scrollIntoView)$("tx").scrollIntoView({behavior:"smooth",block:"center"})}return}
+    if(b.dataset.del){const dit=IT.find(i=>String(i.id)===b.dataset.del);if(dit&&pinHid(dit.type)){toast(t("Unlock the privacy lock first","पहिले गोपनीयता लक खोल्नुहोस्"),"err");return}const id=b.dataset.del;await removeItems([id]);return}
     return;
   }
   const go=e.target.closest("[data-go]");
@@ -2035,7 +2299,7 @@ async function removeItems(ids){
 }
 function selItems(){
   if(!CHK.size){toast(t("Select entries first (tick the checkboxes).","पहिले प्रविष्टि छान्नुहोस्।"));return null}
-  return IT.filter(i=>CHK.has(String(i.id)));
+  return IT.filter(i=>CHK.has(String(i.id))&&!pinHid(i.type));
 }
 $("bulkDone").onclick=async()=>{
   const a=selItems();if(!a)return;let c=0;
@@ -2100,6 +2364,7 @@ function agendaList(fromK,toK,max){
   const o=[],ey=Math.min(Math.floor(toK/10000)+0,Y1);
   for(let y=Math.floor(fromK/10000);y<=ey;y++)allHolSafe(y).forEach(h=>{const Ls=lens(y);if(!Ls)return;const k=dk(y,h.m,Math.min(h.d,Ls[h.m-1]));if(k>=fromK&&k<=toK)o.push({k,t:"hol",x:h.n})});
   IT.forEach(i=>{
+    if(pinHid(i.type))return;
     if(i.type==="bday"){for(let y=Math.floor(fromK/10000);y<=Math.min(Math.floor(toK/10000),Y1);y++){const k=bdayIn(i,y);if(k&&k>=fromK&&k<=toK){o.push({k,t:"bday",x:i.text});break}}return}
     const rec=itemRec(i);
     if(rec){
@@ -2294,14 +2559,16 @@ function dayShareText(k){
   if(pm&&pm.f)L.push("🎉 "+pm.f);
   if(hn.length)L.push("🔴 "+t("Holiday","बिदा")+": "+hn.join(", "));
   if(wk)L.push(t("Weekend","साप्ताहिक बिदा")+" ("+t(dow===6?"Saturday":"Sunday",dow===6?"शनिबार":"आइतबार")+")");
-  const txn=its.filter(x=>x.i.type==="txn"&&oState(x.i,x.occ)!=="s");
+  const txn=pinFinLocked()?[]:its.filter(x=>x.i.type==="txn"&&oState(x.i,x.occ)!=="s");
   if(txn.length){
     const inc=txn.filter(x=>x.i.kind==="income").reduce((a,x)=>a+x.i.amount,0),ex=txn.filter(x=>x.i.kind==="expense").reduce((a,x)=>a+x.i.amount,0);
     L.push("💰 "+t("Income","आय")+" "+rs(inc)+" · "+t("Expense","खर्च")+" "+rs(ex));
     txn.forEach(x=>L.push("  "+(x.i.kind==="income"?"+ ":"− ")+rs(x.i.amount)+(x.i.text?" "+x.i.text:"")+(x.i.cat?" ["+catName(x.i.cat)+"]":"")));
   }
+  if(pinFinLocked())L.push("🔒 "+t("Income / Expense hidden by privacy lock","आय / खर्च गोपनीयता लकले लुकाइएको"));
   its.filter(x=>x.i.type==="task").forEach(x=>L.push("  ☐ "+x.i.text+(x.i.time?" "+x.i.time:"")+(oState(x.i,x.occ)==="d"?" ✓":"")));
-  its.filter(x=>x.i.type==="note").forEach(x=>L.push("  📝 "+x.i.text));
+  if(!pinNoteLocked())its.filter(x=>x.i.type==="note").forEach(x=>L.push("  📝 "+x.i.text));
+  if(pinNoteLocked())L.push("🔒 "+t("Notes hidden by privacy lock","नोट गोपनीयता लकले लुकाइएको"));
   its.filter(x=>x.i.type==="bday").forEach(x=>L.push("  🎂 "+x.i.text));
   its.filter(x=>x.i.type==="shop").forEach(x=>L.push("  🛒 "+x.i.text));
   its.filter(x=>x.i.type==="event").forEach(x=>L.push("  📌 "+x.i.text+(x.i.time?" "+x.i.time:"")+(isSpan(x.i)?" (↔ "+bsStr(x.i.date)+" → "+bsStr(x.i.endDate)+")":"")));
@@ -2333,14 +2600,16 @@ function sharePng(){
     if(pm&&pm.t)lines.push({s:t("Tithi: ","तिथि: ")+pm.t,c:"#333",b:0});
     if(pm&&pm.f)lines.push({s:pm.f,c:"#333",b:0});
     if(hn.length)lines.push({s:t("Holiday: ","बिदा: ")+hn.join(", "),c:"#b3202a",b:1});
-    const txn=its.filter(x=>x.i.type==="txn"&&oState(x.i,x.occ)!=="s");
+    const txn=pinFinLocked()?[]:its.filter(x=>x.i.type==="txn"&&oState(x.i,x.occ)!=="s");
     if(txn.length){
       const inc=txn.filter(x=>x.i.kind==="income").reduce((a,x)=>a+x.i.amount,0),ex=txn.filter(x=>x.i.kind==="expense").reduce((a,x)=>a+x.i.amount,0);
       lines.push({s:t("Income ","आय ")+rs(inc)+" · "+t("Expense ","खर्च ")+rs(ex),c:"#333",b:1});
       txn.forEach(x=>lines.push({s:"  "+(x.i.kind==="income"?"+ ":"− ")+rs(x.i.amount)+(x.i.text?" "+x.i.text:"")+(x.i.cat?" ["+x.i.cat+"]":""),c:x.i.kind==="income"?"#237a4b":"#c4262e",b:0,max:3}));
     }
+    if(pinFinLocked())lines.push({s:"🔒 "+t("Income / Expense hidden by privacy lock","आय / खर्च गोपनीयता लकले लुकाइएको"),c:"#555",b:1});
     its.filter(x=>x.i.type==="task").forEach(x=>lines.push({s:"☐ "+x.i.text+(x.i.time?" "+x.i.time:"")+(oState(x.i,x.occ)==="d"?" ✓":""),c:x.done?"#777":"#222",b:0,max:3}));
-    its.filter(x=>x.i.type==="note").forEach(x=>lines.push({s:"📝 "+x.i.text,c:"#222",b:0,max:3}));
+    if(!pinNoteLocked())its.filter(x=>x.i.type==="note").forEach(x=>lines.push({s:"📝 "+x.i.text,c:"#222",b:0,max:3}));
+    if(pinNoteLocked())lines.push({s:"🔒 "+t("Notes hidden by privacy lock","नोट गोपनीयता लकले लुकाइएको"),c:"#555",b:1});
     its.filter(x=>x.i.type==="bday").forEach(x=>lines.push({s:"🎂 "+x.i.text,c:"#222",b:0,max:3}));
     its.filter(x=>x.i.type==="shop").forEach(x=>lines.push({s:"🛒 "+x.i.text,c:"#222",b:0,max:2}));
     if(!lines.length)lines.push({s:t("(no entries)","(कुनै प्रविष्टि छैन)"),c:"#555",b:0});
@@ -2395,6 +2664,7 @@ function buildICS(o){
   }
   IT.forEach(i=>{
     const ts=bsTs(i.date);if(ts===null)return;
+    if(pinHid(i.type))return;
     const rec=itemRec(i);
     if(i.type==="task"&&o.task){
       let rr=null;
@@ -2427,6 +2697,7 @@ $("icsGo").onclick=()=>{
   const o={name:"Nepali Calendar",task:$("icsTask").checked,bday:$("icsBday").checked,hol:$("icsHol").checked,txn:$("icsTxn").checked,note:$("icsNote").checked,shop:$("icsShop").checked,event:$("icsEvent")?$("icsEvent").checked:false,hy:+($("icsYear")?$("icsYear").value:today[0])};
   if(!o.task&&!o.bday&&!o.hol&&!o.txn&&!o.note&&!o.shop&&!o.event){toast(t("Tick at least one type to export","निर्यात गर्न कम्तीमा एक प्रकार छान्नुहोस्"),"err");return}
   const ics=buildICS(o);
+  if(pinHiddenAny())toast(t("Locked income/expense and notes are not included","लक गरिएका आय/खर्च र नोट समावेश गरिएका छैनन्"),undefined,4000);
   const count=(ics.match(/BEGIN:VEVENT/g)||[]).length;
   if(!count){toast(t("Nothing to export for the selected options","छानिएका विकल्पमा निर्यात गर्ने केही छैन"),"err");return}
   dl("nepali-calendar.ics",new Blob([ics],{type:"text/calendar;charset=utf-8"}));
@@ -2454,7 +2725,7 @@ function printMonth(y,m){
   for(let i=0;i<w;i++)cells.push(pad3());
   for(let d=1;d<=len;d++){
     const ts=st+(d-1)*DAY,dt=new Date(ts),dow=(w+d-1)%7,wk=isWeekend(dow,ts),hn=hm[m*100+d]||[],pm=PM[dk(y,m,d)],its=itemsOn(dk(y,m,d));
-    const evs=its.map(x=>{
+    const evs=its.filter(x=>!pinHid(x.i.type)).map(x=>{
       const i=x.i;let s="";
       if(i.type==="txn")s=(i.kind==="income"?"+":"−")+i.amount+(i.text?" "+i.text:"");
       else s=(i.type==="task"&&oState(i,d)==="d"?"✓ ":"")+i.text;
@@ -2486,7 +2757,11 @@ async function merge(items){
   }
   return c;
 }
-$("xj").onclick=()=>dl("nepali-calendar-backup.json",new Blob([JSON.stringify({app:"npcal",version:4,exportedAt:new Date().toISOString(),range:{bs:[Y0,Y1]},items:IT,holidays:H,lengths:OV,srcLengths:SL,panchang:Object.values(PM)},null,1)],{type:"application/json"}));
+$("xj").onclick=()=>{
+  const items=pinHiddenAny()?IT.filter(i=>!pinHid(i.type)):IT;
+  dl("nepali-calendar-backup.json",new Blob([JSON.stringify({app:"npcal",version:4,exportedAt:new Date().toISOString(),range:{bs:[Y0,Y1]},items,holidays:H,lengths:OV,srcLengths:SL,panchang:Object.values(PM)},null,1)],{type:"application/json"}));
+  if(pinHiddenAny())toast(t("Locked income/expense and notes were left out of the backup","लक गरिएका आय/खर्च र नोट ब्याकअपमा समावेश गरिएन"),undefined,4000);
+};
 $("ij").onchange=async e=>{
   const f=e.target.files[0];if(!f)return;let pc=0;
   try{
@@ -2501,7 +2776,8 @@ $("ij").onchange=async e=>{
 };
 $("xx").onclick=()=>{
   if(!window.XLSX){toast(t("Excel library not loaded (xlsx.full.min.js missing). Use JSON export instead.","Excel लाइब्रेरी लोड भएन (xlsx.full.min.js छैन)। JSON निर्यात प्रयोग गर्नुहोस्।"),"err",5000);return}
-  const W=XLSX.utils,wb=W.book_new(),so=[...IT].sort((a,b)=>a.date-b.date),dd=i=>({"BS Date":bsStr(i.date),"AD Date":adStr(i.date)});
+  const W=XLSX.utils,wb=W.book_new(),so=(pinHiddenAny()?IT.filter(i=>!pinHid(i.type)):IT).slice().sort((a,b)=>a.date-b.date),dd=i=>({"BS Date":bsStr(i.date),"AD Date":adStr(i.date)});
+  if(pinHiddenAny())toast(t("Locked income/expense and notes were left out of the export","लक गरिएका आय/खर्च र नोट निर्यातमा समावेश गरिएन"),undefined,4000);
   const add=(nm,ty,f)=>W.book_append_sheet(wb,W.json_to_sheet(so.filter(i=>i.type===ty).map(i=>({...dd(i),...f(i)}))),nm);
   add("Transactions","txn",i=>({Type:i.kind,Description:i.text,Amount:i.amount}));
   add("Tasks","task",i=>({Task:i.text,Time:i.time||"",Tag:i.tag||"",Remind:i.remind||"",Done:i.done?"Yes":"No"}));
@@ -2547,7 +2823,9 @@ function renderDataSummary(){
   const el=$("dataSummary");if(!el)return;
   const by={};IT.forEach(i=>by[i.type]=(by[i.type]||0)+1);
   const TY=ty=>np&&TYPE_NE[ty]?TYPE_NE[ty]:ty;
-  el.innerHTML=`${t("Items","प्रविष्टि")}: <b>${n(IT.length)}</b> (${Object.keys(IC).map(ty=>`${TY(ty)}: ${n(by[ty]||0)}`).join(" · ")})<br>${t("Custom holiday years","आफ्ना बिदा वर्ष")}: <b>${n(Object.keys(H).length)}</b> · ${t("Custom month-length years","आफ्ना महिना लम्बाइ वर्ष")}: <b>${n(Object.keys(OV).length)}</b><br>${t("Synced panchanga days","सिंक पञ्चाङ्ग दिन")}: <b>${n(Object.keys(PM).length)}</b> · ${t("Last sync","पछिल्लो सिंक")}: <b>${SYNC.at?esc(new Date(SYNC.at).toLocaleString()):t("never","कहिल्यै")}</b>`;
+  const shown=Object.keys(IC).filter(ty=>!pinHid(ty));
+  const hidCnt=IT.length-(pinHiddenAny()?IT.filter(i=>!pinHid(i.type)).length:IT.length);
+  el.innerHTML=`${t("Items","प्रविष्टि")}: <b>${n(IT.length-(pinHiddenAny()?hidCnt:0))}</b> (${shown.map(ty=>`${TY(ty)}: ${n(by[ty]||0)}`).join(" · ")})${hidCnt?` · 🔒 ${n(hidCnt)} ${t("hidden","लुकाइएको")}`:""}<br>${t("Custom holiday years","आफ्ना बिदा वर्ष")}: <b>${n(Object.keys(H).length)}</b> · ${t("Custom month-length years","आफ्ना महिना लम्बाइ वर्ष")}: <b>${n(Object.keys(OV).length)}</b><br>${t("Synced panchanga days","सिंक पञ्चाङ्ग दिन")}: <b>${n(Object.keys(PM).length)}</b> · ${t("Last sync","पछिल्लो सिंक")}: <b>${SYNC.at?esc(new Date(SYNC.at).toLocaleString()):t("never","कहिल्यै")}</b>`;
 }
 
 /* ---------- online sync ---------- */
@@ -2664,11 +2942,55 @@ $("ssv").onclick=async()=>{
 };
 $("srs").onclick=async()=>{delete OV[SY];await putKv("npc_len",OV).catch(()=>{});fillSet();render()};
 
+/* ---------- privacy lock wiring ---------- */
+if($("pinBtn"))$("pinBtn").onclick=()=>{
+  if(!PIN.conf){pinOpen("set");return}
+  if(!PIN.unlocked){pinOpen("enter");return}
+  pinLock();
+};
+if($("privBox")){
+  $("privBox").onclick=e=>{
+    const b=e.target.closest("[data-pinact]");if(!b)return;
+    const a=b.dataset.pinact;
+    if(a==="set"){pinOpen("set");return}
+    if(a==="unlock"){pinOpen("enter");return}
+    if(a==="lock"){pinLock();return}
+    if(a==="change"){pinOpen("current","change");return}
+    if(a==="remove"){pinOpen("current","remove");return}
+  };
+  $("privBox").onchange=e=>{
+    const c=e.target.dataset.pinchk;if(!c||!PIN.conf)return;
+    if(!PIN.unlocked){toast(t("Unlock the privacy lock first","पहिले गोपनीयता लक खोल्नुहोस्"),"err");renderPriv();return}
+    PIN.conf[c]=e.target.checked;pinSave();
+    if(c==="autolock"&&!e.target.checked)PIN.unlocked=true;
+    pinRefresh();
+    toast(t("Privacy setting saved","गोपनीयता सेटिङ सुरक्षित भयो"));
+  };
+}
+if($("pinDlg")){
+  $("pinDlg").onclick=e=>{
+    if(e.target===$("pinDlg")||e.target.id==="pinClose"||e.target.id==="pinCancel"){if(PIN.mode!=="confirm")pinClose();return}
+    const k=e.target.closest("[data-pinkey]");
+    if(k){pinKey(k.dataset.pinkey);return}
+  };
+  document.addEventListener("click",e=>{
+    if(PIN.open)return;
+    const u=e.target.closest&&e.target.closest("[data-pinunlock]");
+    if(u)pinOpen("enter");
+  });
+  document.addEventListener("keydown",e=>{
+    if(!PIN.open)return;
+    if(e.key==="Escape"){if(PIN.mode!=="confirm")pinClose();return}
+    if(/^[0-9]$/.test(e.key)&&PIN.buf.length<6){pinKey(e.key);e.preventDefault();return}
+    if(e.key==="Backspace"){pinKey("del");e.preventDefault();return}
+    if(e.key==="Enter"){pinKey("ok");e.preventDefault();return}
+  });
+}
 /* ---------- preferences & init ---------- */
 if($("setTodayBar")){$("setTodayBar").checked=SHOWBAR;$("setTodayBar").onchange=async e=>{SHOWBAR=e.target.checked;try{localStorage.setItem("npc_tb",JSON.stringify(SHOWBAR))}catch(x){}await putKv("npc_tb",SHOWBAR).catch(()=>{});syncTodayBar()}}
 $("themeBtn").onclick=()=>{theme=theme==="auto"?"dark":theme==="dark"?"light":"auto";try{localStorage.setItem("npc_theme",JSON.stringify(theme))}catch(e){}applyTheme();toast(t("Theme: ","थिम: ")+(np?({auto:"स्वतः",dark:"डार्क",light:"लाइट"}[theme]):theme))};
-$("langBtn").onclick=()=>{np=!np;try{localStorage.setItem("npc_np",JSON.stringify(np))}catch(e){}fill();applyLang();render();if(convInit)initConverterRefresh();if(BUDINIT)renderBudgets();if(tab==="planner")renderPlanner();if(tab==="panchanga")initPan(true);if(tab==="reports")renderReports();if(tab==="workdays")workCalc();if(tab==="settings"){fillSet();renderNotifHist()}if(tab==="backup"){renderDataSummary();updateShareHint()}if(tab==="holidays")hol();if(qdIsOpen())qdRender();toast(np?"नेपाली लेबल":"English labels")};
-$("numBtn").onclick=()=>{dg=!dg;try{localStorage.setItem("npc_dg",JSON.stringify(dg))}catch(e){}fill();render();if(convInit)initConverterRefresh();if(tab==="planner")renderPlanner();if(tab==="budgets")renderBudgets();if(tab==="reports")renderReports();if(tab==="workdays")workCalc();if(tab==="panchanga")initPan(true);if(tab==="settings")fillSet();if(qdIsOpen())qdRender();toast(dg?"नेपाली अंक":"English digits")};
+$("langBtn").onclick=()=>{np=!np;try{localStorage.setItem("npc_np",JSON.stringify(np))}catch(e){}fill();applyLang();render();if(convInit)initConverterRefresh();if(BUDINIT)renderBudgets();if(tab==="planner")renderPlanner();if(tab==="panchanga")initPan(true);if(tab==="reports")renderReports();if(tab==="workdays")workCalc();if(tab==="settings"){fillSet();renderNotifHist();renderPriv()}if(tab==="backup"){renderDataSummary();updateShareHint()}if(tab==="holidays")hol();if(qdIsOpen())qdRender();if(PIN.open)pinRender();toast(np?"नेपाली लेबल":"English labels")};
+$("numBtn").onclick=()=>{dg=!dg;try{localStorage.setItem("npc_dg",JSON.stringify(dg))}catch(e){}fill();render();if(convInit)initConverterRefresh();if(tab==="planner")renderPlanner();if(tab==="budgets")renderBudgets();if(tab==="reports")renderReports();if(tab==="workdays")workCalc();if(tab==="panchanga")initPan(true);if(tab==="settings"){fillSet();renderPriv()}if(qdIsOpen())qdRender();toast(dg?"नेपाली अंक":"English digits")};
 function initConverterRefresh(){fillBsSelects("cvBY","cvBM","cvBD",+$("cvBY").value,+$("cvBM").value,+$("cvBD").value);fillBsSelects("dobBY","dobBM","dobBD",+$("dobBY").value,+$("dobBM").value,+$("dobBD").value);fillBsSelects("asBY","asBM","asBD",+$("asBY").value,+$("asBM").value,+$("asBD").value);fillBsSelects("wdBY","wdBM","wdBD",+$("wdBY").value,+$("wdBM").value,+$("wdBD").value);$("dobAD").value=$("dobAD").value||"1990-01-01";$("asAD").value=$("asAD").value||adStr(dk(...today));}
 function applyLang(){
   document.documentElement.lang=np?"ne":"en";
@@ -2682,6 +3004,7 @@ function applyLang(){
   const ft=document.querySelector("main > .hint[style]");if(ft)ft.textContent=np?"बि.सं. २०००–२१९९ · ई.सं. १९४३–२१४३ · लोकल-फर्स्ट · तपाईंको डेटा यही ब्राउजरमा रहन्छ।":"BS 2000–2199 · AD 1943–2143 · local-first · your data stays in this browser.";
   document.querySelectorAll(".tabs .tab").forEach(b=>{const en=b.getAttribute("data-en"),ne=b.getAttribute("data-ne");if(en&&ne)b.textContent=np?ne:en});
   syncTodayBar();
+  try{if($("privBox"))renderPriv();pinBtnPaint()}catch(e){}
   const lg=$("langBtn");if(lg){lg.textContent=np?"EN":"ने/EN";lg.title=np?"Switch to English":"नेपालीमा बदल्नुहोस्";lg.setAttribute("aria-label",np?"Switch to English":"नेपालीमा बदल्नुहोस्")}
 }
 function fill(){let m="";for(let i=0;i<12;i++)m+=`<option value="${i+1}">${MN[i][L()]}</option>`;$("ms").innerHTML=m;$("hm").innerHTML=m;
@@ -2715,10 +3038,11 @@ if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.se
 })();
 
 window.NPCal={Y0,Y1,S,MN,WDEN,WDNE,lens,sum,bs2ad,ad2bs,calcToday,shiftBs,bdayIn,isWeekend,parseBs,parseAdInput,adStr,adPretty,bsPretty,bsStr,dk,sc2ad:null,computeAge,normalizeItem,cleanHList,okLens,parseMonth,sig,bs2adFor:bs2ad,occAt,occList,nextOcc,itemRec,itemsOn,cleanCat,budgetAlerts,countWork,buildICS,dayShareText,astroDay,sunTimes,applyLang,spanDays,itemEnd,isSpan,holSetBetween,leaveSetBetween};
-window.NPCal.app={get today(){return today},get Y(){return Y},get M(){return M},get SEL(){return SEL},get IT(){return IT},get H(){return H},get OV(){return OV},get PM(){return PM},get BUD(){return BUD},get OCC(){return OCC},get NOTIF(){return NOTIF},get SNOOZE(){return SNOOZE},get VIS(){return VIS},get EDIT(){return EDIT},render,renderPlanner,renderBudgets,renderReports,renderNotifHist,setTab,initConverter,initBudgets,initPan,initWorkdays,fillSet,fillBsSelects,fillDaySelect,up,upn,hol,info,applyFilter,filterItems,filterState,workCalc,panShow,printMonth,buildICS,dayShareText,checkReminders,fireNotif,snooze,dueList,shareText,sharePng,applyLang,qdOpen,qdClose,qdRender,qdSave,get QD(){return QD},get CV(){return CV},cvSet,cvStep,cvWeekStart,cvSumRange,holSetBetween,leaveSetBetween,spanDays,itemEnd,isSpan,converterState:()=>({convMode,dobMode,asMode})};
+window.NPCal.app={get today(){return today},get Y(){return Y},get M(){return M},get SEL(){return SEL},get IT(){return IT},get H(){return H},get OV(){return OV},get PM(){return PM},get BUD(){return BUD},get OCC(){return OCC},get NOTIF(){return NOTIF},get SNOOZE(){return SNOOZE},get VIS(){return VIS},get EDIT(){return EDIT},render,renderPlanner,renderBudgets,renderReports,renderNotifHist,setTab,initConverter,initBudgets,initPan,initWorkdays,fillSet,fillBsSelects,fillDaySelect,up,upn,hol,info,applyFilter,filterItems,filterState,workCalc,panShow,printMonth,buildICS,dayShareText,checkReminders,fireNotif,snooze,dueList,shareText,sharePng,applyLang,qdOpen,qdClose,qdRender,qdSave,get QD(){return QD},get CV(){return CV},cvSet,cvStep,cvWeekStart,cvSumRange,get PIN(){return PIN},pinOpen,pinClose,pinKey,pinSubmit,pinLoad,pinSave,pinClear,pinCheck,pinSetHash,pinHid,pinHiddenAny,pinFinLocked,pinNoteLocked,pinLock,pinRefresh,pinRender,pinBtnPaint,renderPriv,pinSha,pinVis,pinFilterOpts,holSetBetween,leaveSetBetween,spanDays,itemEnd,isSpan,converterState:()=>({convMode,dobMode,asMode})};
 init().then(()=>{
   today=calcToday();Y=Math.min(Y1,Math.max(Y0,today[0]));M=today[1];SEL=[...today];
-  fill();applyLang();render();syncDatePickerBoxes();renderNotifHist();tick();syncStatus();renderDataSummary();autoSync();
+  pinLoad();
+  fill();applyLang();render();syncDatePickerBoxes();renderNotifHist();tick();syncStatus();renderDataSummary();autoSync();pinBtnPaint();renderPriv();pinFilterOpts();
   if(location.hash&&location.hash.indexOf("bar")>=0)return;
   const hq=(location.search.match(/view=([a-z]+)/)||[])[1];
   if(hq&&(["calendar","converter","planner","panchanga","workdays","reports","budgets","holidays","sync","backup","settings"].indexOf(hq)>=0))setTab(hq);else setTab(tab);
