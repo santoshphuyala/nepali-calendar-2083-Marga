@@ -295,6 +295,58 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
 .badge{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--bd);font-size:11px;color:var(--mu);font-weight:600}
 @media (min-width:600px){.qdwrap{align-items:center;padding:16px}.qd{border-radius:18px}}
 @media (max-width:560px){.grid2,.grid3{grid-template-columns:1fr}.filterrow{grid-template-columns:1fr}}
+/* ===== floating date bar window (?bar=1, desktop app only) ===== */
+html.bar body{background:transparent!important}
+html.bar main,.bar .pinwrap{display:none!important}
+#barwrap{position:fixed;top:6px;left:0;width:max-content;max-width:920px;z-index:2147483647;display:none;flex-direction:column;background:rgba(18,18,26,.93);border:1px solid rgba(255,255,255,.16);border-radius:14px;color:#f2f0ea;font:13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);user-select:none;overflow:hidden;--ba:#7fb0f0}
+html.bar #barwrap{display:flex}
+#barrow{display:flex;align-items:center;gap:10px;padding:6px 12px;white-space:nowrap;min-width:0}
+#bart{letter-spacing:.2px;overflow:hidden;text-overflow:ellipsis}
+#barctl{display:flex;gap:2px;flex:none}
+#barctl button{background:none;border:0;color:inherit;font-size:13px;cursor:pointer;padding:2px 6px;border-radius:6px;opacity:.75}
+#barctl button:hover{opacity:1;background:rgba(127,176,240,.25)}
+#barpinwrap{display:flex;align-items:center;gap:4px;cursor:pointer;font-size:11px;color:inherit;flex:none;white-space:nowrap}
+#barpinwrap input{margin:0;accent-color:var(--ba)}
+#barmenu{display:none;padding:4px}
+#barmenu.open{display:block}
+#barmenu button{display:block;width:100%;text-align:left;padding:6px 12px;font-size:13px;border:0;border-radius:8px;background:none;color:inherit;cursor:pointer;white-space:nowrap}
+#barmenu button:hover{background:rgba(127,176,240,.25)}
+#barset{display:none;padding:2px 12px 10px;border-top:1px solid rgba(127,176,240,.25);font-size:12px}
+#barset.open{display:block}
+#barset .gr{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin-top:8px}
+#barset label{display:flex;align-items:center;gap:6px;min-width:0}
+#barset label>span{flex:none;color:inherit;opacity:.75}
+#barset select,#barset input[type=number]{font-size:12px;padding:3px 6px;border-radius:6px;border:1px solid rgba(127,176,240,.35);background:#2a2a33;color:#eee;width:100%;box-sizing:border-box}
+#barset input[type=range]{width:100%}
+#barset input[type=color]{width:30px;height:20px;border:1px solid rgba(127,176,240,.35);border-radius:4px;background:none;padding:0;cursor:pointer}
+#barset .presets{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}
+#barset .presets button{font-size:12px;padding:4px 0;border-radius:7px;border:1px solid rgba(127,176,240,.35);background:rgba(127,176,240,.12);color:inherit;cursor:pointer}
+#barset .presets button:hover{background:rgba(127,176,240,.3)}
+#barset .hint{margin-top:7px;font-size:11px;opacity:.65;line-height:1.5}
+#barwrap.compact #barrow{padding:4px 10px}
+#barwrap.compact #bart{font-size:11px}
+#barwrap.compact #barpinwrap{font-size:10px}
+/* ===== UI polish ===== */
+@keyframes tin{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.toast{animation:tin .22s ease}
+.toastwrap{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac2);outline-offset:1px}
+.day{transition:border-color .15s,background .15s,box-shadow .15s,transform .12s}
+@media(hover:hover){.day:hover{transform:translateY(-1px)}.mcell:hover{transform:translateY(-1px)}.mcell{transition:transform .12s,border-color .15s}}
+@media(max-width:560px){
+  input,select,textarea{font-size:16px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto}
+  .row{gap:6px}
+  .card{padding:13px}
+  .legend{gap:8px 12px;font-size:11.5px}
+}
+@media(min-width:900px){
+  main{max-width:720px}
+  .card{padding:16px}
+  .title{font-size:24px}
+}
 </style>
 </head>
 <body>
@@ -1533,7 +1585,7 @@ $("info").onclick=async e=>{
     Object.keys(OCC).forEach(k=>{if(k.startsWith(id+"@"))delete OCC[k]});
     try{await delIt(id)}catch(z){}
     if(EDIT&&String(EDIT.id)===String(id))EDIT=null;
-    sv("npc_occ",OCC);render();return;
+    sv("npc_occ",OCC);render();toast(t("Entry deleted","प्रविष्टि मेटियो"));return;
   }
   if(x.id!=="ad")return;
   const ty=$("ty").value,v=$("tx").value.trim(),a=parseFloat($("at").value),k=dk(...SEL);
@@ -1768,7 +1820,7 @@ if($("quickDlg")){
     const ed=e.target.closest("[data-qdedit]");
     if(ed){const it=IT.find(i=>String(i.id)===ed.dataset.qdedit);if(it){if(pinHid(it.type)){toast(t("Unlock the privacy lock first","पहिले गोपनीयता लक खोल्नुहोस्"),"err");return}qdClose();EDIT=it;info();if($("tx")&&$("tx").scrollIntoView)$("tx").scrollIntoView({behavior:"smooth",block:"center"})}return}
     const dl2=e.target.closest("[data-qddel]");
-    if(dl2){const id=String(dl2.dataset.qddel);removeItems([id]).then(()=>{if(qdIsOpen())qdRender()});return}
+    if(dl2){const id=String(dl2.dataset.qddel);removeItems([id]).then(()=>{toast(t("Entry deleted","प्रविष्टि मेटियो"));if(qdIsOpen())qdRender()});return}
   };
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&qdIsOpen())qdClose()});
 }
@@ -2355,7 +2407,7 @@ $("hadd").onclick=async()=>{
   $("hn").value=$("hd").value=$("ha").value="";
   render();toast(t("Holiday added","बिदा थपियो"));
 };
-$("hrs").onclick=async()=>{delete H[Y];await putKv("npc_hol",H).catch(()=>{});render()};
+$("hrs").onclick=async()=>{delete H[Y];await putKv("npc_hol",H).catch(()=>{});render();toast(t("Holidays reset to defaults","बिदा पूर्वनिर्धारितमा रिसेट भयो"))};
 
 /* ---------- upcoming agenda ---------- */
 const UP_IC={hol:"#c4262e",bday:"#e75480",task:"#e0a020",rem:"#3a7bd5",event:"#f57c00",leave:"#00897b"},UP_LB={hol:"Holiday",bday:"🎂 Birthday",task:"Task",rem:"⏰ Reminder",event:"Event",leave:"Leave"};
@@ -2744,8 +2796,9 @@ function printMonth(y,m){
 let DLC=null;
 try{if(window.claude&&typeof window.claude.use==="function")window.claude.use("downloads").then(x=>{DLC=x}).catch(()=>{})}catch(e){}
 async function dl(name,blob){
-  if(DLC){try{await DLC.save({filename:name,data:blob});return}catch(e){if(!e||e.code!=="declined")toast(t("Could not save the file","फाइल सुरक्षित गर्न सकिएन"),"err");return}}
+  if(DLC){try{await DLC.save({filename:name,data:blob});toast(t("Saved ","सुरक्षित भयो ")+name);return}catch(e){if(!e||e.code!=="declined")toast(t("Could not save the file","फाइल सुरक्षित गर्न सकिएन"),"err");return}}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  toast(t("Downloaded ","डाउनलोड भयो ")+name);
 }
 const sig=i=>[i.date,i.type,i.kind||"",i.amount||"",i.text,i.time||"",i.tag||"",i.remind||"",i.done?1:0,i.endDate||"",i.rec||""].join("|");
 async function merge(items){
@@ -2770,7 +2823,9 @@ $("ij").onchange=async e=>{
     if(j.lengths&&typeof j.lengths==="object"){for(const y in j.lengths){const yy=+y,v=j.lengths[y];if(yy>=Y0&&yy<=Y1&&okLens(v))OV[yy]=v}await putKv("npc_len",OV).catch(()=>{})}
     if(j.srcLengths&&typeof j.srcLengths==="object"){for(const y in j.srcLengths){const yy=+y,v=j.srcLengths[y];if(yy>=Y0&&yy<=Y1&&okLens(v))SL[yy]=v}await putKv("npc_srclen",SL).catch(()=>{})}
     if(Array.isArray(j.panchang)){const rows=j.panchang.filter(r=>r&&Number.isInteger(r.date)&&parseBs(bsStr(r.date))!==null).map(r=>({date:r.date,y:Math.floor(r.date/10000),m:Math.floor(r.date/100)%100,d:r.date%100,ym:Math.floor(r.date/100),ad:String(r.ad||""),wd:+r.wd||0,t:String(r.t||""),f:String(r.f||""),h:r.h?1:0}));await savePanchang(rows);pc=rows.length}
-    toast(t("Imported ","आयात भयो ")+c+t(" new items"," नयाँ प्रविष्टि")+(pc?t(" and "," र ")+pc+t(" panchanga days"," पञ्चाङ्ग दिन"):""));render();syncStatus();renderDataSummary();
+    if(c||pc)toast(t("Imported ","आयात भयो ")+c+t(" new items"," नयाँ प्रविष्टि")+(pc?t(" and "," र ")+pc+t(" panchanga days"," पञ्चाङ्ग दिन"):""));
+    else toast(t("Nothing new to import — everything was already here","नयाँ केही आयात भएन — सबै पहिले नै छ"));
+    render();syncStatus();renderDataSummary();
   }catch(x){toast(t("Invalid JSON file","अवैध JSON फाइल"),"err")}
   e.target.value="";
 };
@@ -2906,6 +2961,7 @@ async function runSync(a,b){
     }
   }catch(e){out.push(`<div class="err">✖ ${t("Sync stopped:","सिंक रोकियो:")} ${esc(e&&e.message||e)}</div>`)}
   busy(false);slog(out.join(""));render();syncStatus();renderDataSummary();
+  toast(t("Sync finished — see the log below","सिंक सकियो — तलको विवरण हेर्नुहोस्"));
 }
 function syncStatus(){
   const ys=Object.keys(SYNC.years||{}).map(Number).sort(),cur=calcToday()[0],stale=!SYNC.at||Date.now()-SYNC.at>30*864e5,c=SYNC.years&&SYNC.years[cur];
@@ -2918,7 +2974,7 @@ function autoSync(){if(AUTO&&DB&&navigator.onLine!==false&&(!SYNC.at||Date.now()
 $("sn_go").onclick=()=>runSync($("sn_from").value,$("sn_to").value);
 $("sn_auto").onchange=async e=>{AUTO=e.target.checked;try{localStorage.setItem("npc_auto",JSON.stringify(AUTO))}catch(x){}await putKv("npc_auto",AUTO).catch(()=>{})};
 $("sn_clr").onclick=async()=>{if(!confirm(t("Remove all downloaded tithi, festivals, holidays and month lengths from this browser? Your own entries stay.","यही ब्राउजरबाट सबै डाउनलोड गरिएको तिथि, चाड, बिदा र महिना लम्बाइ हटाउने? तपाईंका आफ्ना प्रविष्टि रहन्छन्।")))return;
-  PM={};SL={};SYNC={};await putKv("npc_srclen",SL).catch(()=>{});await putKv("npc_sync",SYNC).catch(()=>{});if(DB)await savePanchang([]).catch(()=>{});if(DB)await writeTx("panchang",st=>st.clear()).catch(()=>{});slog(`<div class="warn">${t("Synced data removed.","सिंक डेटा हटाइयो।")}</div>`);render();syncStatus();
+  PM={};SL={};SYNC={};await putKv("npc_srclen",SL).catch(()=>{});await putKv("npc_sync",SYNC).catch(()=>{});if(DB)await savePanchang([]).catch(()=>{});if(DB)await writeTx("panchang",st=>st.clear()).catch(()=>{});slog(`<div class="warn">${t("Synced data removed.","सिंक डेटा हटाइयो।")}</div>`);render();syncStatus();toast(t("Synced data removed","सिंक डेटा हटाइयो"));
 };
 
 /* ---------- settings month lengths ---------- */
@@ -3022,19 +3078,114 @@ if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.se
     window.__TAURI__.core.invoke("set_tray_tip",{text:txt}).catch(()=>{})}catch(e){}};
   upd();setInterval(upd,60000);
 })();
+/* ===== Desktop floating date bar (?bar=1 window) ===== */
 (function(){
   if(location.search.indexOf("bar=1")<0&&location.hash.indexOf("bar")<0)return;
   if(!window.__TAURI__){document.documentElement.classList.remove("bar");return}
   document.documentElement.classList.add("bar");
-  const w=document.createElement("div");w.id="barwrap";w.innerHTML='<b id="bart"></b><label id="barpinwrap"><input type="checkbox" id="barpin"> Always on top</label>';document.body.appendChild(w);
-  const pin=w.querySelector("#barpin"),T=window.__TAURI__&&window.__TAURI__.core?window.__TAURI__.core:null;
-  w.addEventListener("mousedown",e=>{if(e.button!==0||e.target.closest("#barpinwrap"))return;if(T)T.invoke("start_bar_drag").catch(()=>{})});
-  pin.checked=localStorage.getItem("npc_barpin")!=="0";
-  const apply=()=>{localStorage.setItem("npc_barpin",pin.checked?"1":"0");if(T)T.invoke("set_bar_always_on_top",{on:pin.checked}).catch(()=>{})};
-  pin.onchange=apply;apply();setTimeout(apply,800);
-  const upd=()=>{try{const t=new Date(),b=ad2bs(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()));if(!b)return;
-    const txt=n(b[2])+" "+MN[b[1]-1][0]+" "+n(b[0])+" BS · "+t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate())+" AD";w.querySelector("#bart").textContent=txt}catch(e){}};
-  upd();setInterval(upd,60000);
+  const DEF={theme:"auto",op:.93,accent:"#7fb0f0",compact:false,dg:"app",wd:true,tithi:false,next:false,autoHide:0,startHidden:false,x:null,y:null};
+  const C=Object.assign({},DEF);try{Object.assign(C,JSON.parse(localStorage.getItem("npc_barcfg")||"{}"))}catch(e){}
+  const save=()=>{try{localStorage.setItem("npc_barcfg",JSON.stringify(C))}catch(e){}};
+  const T=window.__TAURI__&&window.__TAURI__.core&&window.__TAURI__.core.invoke?window.__TAURI__.core:null;
+  const inv=(c,a)=>{if(T)T.invoke(c,a||{}).catch(()=>{})};
+  const w=document.createElement("div");w.id="barwrap";
+  w.innerHTML='<div id="barrow"><b id="bart"></b><label id="barpinwrap"><input type="checkbox" id="barpin" title="Always on top"> Always on top</label><span id="barctl"><button data-a="open" title="Open calendar">⧉</button><button data-a="set" title="Bar settings">⚙</button><button data-a="hide" title="Hide bar (restore via tray menu)">–</button></span></div>'
+  +'<div id="barmenu" hidden><button data-m="open">Open calendar</button><button data-m="hide">Hide date bar</button><button data-m="quit">Quit</button></div>'
+  +'<div id="barset"><div class="gr">'
+  +'<label><span>Theme</span><select id="bs_theme"><option value="auto">Auto</option><option value="dark">Dark</option><option value="light">Light</option></select></label>'
+  +'<label><span>Opacity</span><input id="bs_op" type="range" min="40" max="100"></label>'
+  +'<label><span>Accent</span><input id="bs_acc" type="color"></label>'
+  +'<label><span>&nbsp;</span><span><input id="bs_cmp" type="checkbox"> Compact</span></label>'
+  +'<label><span>Digits</span><select id="bs_dg"><option value="app">Follow app</option><option value="np">०१२३</option><option value="en">123</option></select></label>'
+  +'<label><span>&nbsp;</span><span><input id="bs_wd" type="checkbox"> Weekday</span></label>'
+  +'<label><span>&nbsp;</span><span><input id="bs_tithi" type="checkbox"> Tithi</span></label>'
+  +'<label><span>&nbsp;</span><span><input id="bs_next" type="checkbox"> Next holiday</span></label>'
+  +'<label><span>Auto-hide</span><select id="bs_ah"><option value="0">Off</option><option value="5">5 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 hour</option></select></label>'
+  +'<label><span>&nbsp;</span><span><input id="bs_sh" type="checkbox"> Start hidden</span></label>'
+  +'</div><div class="presets" id="bs_pres">'
+  +'<button data-p="tl" title="Top left">↖</button><button data-p="tc" title="Top center">↑</button><button data-p="tr" title="Top right">↗</button>'
+  +'<button data-p="bl" title="Bottom left">↙</button><button data-p="bc" title="Bottom center">↓</button><button data-p="br" title="Bottom right">↘</button>'
+  +'</div><div class="hint">Drag the bar anywhere · position is remembered · “–” hides it (tray menu → Show / hide date bar brings it back)</div></div>';
+  document.body.appendChild(w);
+  const pin=w.querySelector("#barpin");
+  pin.checked=C.pin!==false&&localStorage.getItem("npc_barpin")!=="0";
+  const applyPin=()=>{localStorage.setItem("npc_barpin",pin.checked?"1":"0");inv("set_bar_always_on_top",{on:pin.checked})};
+  pin.onchange=applyPin;applyPin();setTimeout(applyPin,800);
+  w.querySelector('[data-a="open"]').onclick=()=>inv("show_main_window");
+  w.querySelector('[data-a="hide"]').onclick=()=>inv("bar_set_visible",{on:false});
+  const sBtn=w.querySelector('[data-a="set"]'),sEl=w.querySelector("#barset");
+  const mEl=w.querySelector("#barmenu");
+  const closeMenu=()=>{mEl.hidden=true;mEl.classList.remove("open");autoFit()};
+  const openMenu=()=>{sEl.classList.remove("open");mEl.hidden=false;mEl.classList.add("open");autoFit()};
+  mEl.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+   if(b.dataset.m==="open")inv("show_main_window");
+   else if(b.dataset.m==="hide")inv("bar_set_visible",{on:false});
+   else if(b.dataset.m==="quit")inv("quit_app");
+   closeMenu()});
+  const autoFit=()=>{if(!T)return;requestAnimationFrame(()=>{const r=w.getBoundingClientRect();
+   const nw=Math.ceil(r.width),nh=Math.max(40,Math.ceil(r.height)+4);
+   if(nw!==lastW||nh!==lastH){lastW=nw;lastH=nh;inv("bar_size",{width:nw,height:nh});
+    T.invoke("bar_get_pos").then(p=>{if(p&&typeof p.x!=="number")return;
+     let cx=p.x;if(cx+nw>screen.availWidth-8)cx=screen.availWidth-8-nw;if(cx<8)cx=8;
+     if(cx!==p.x)inv("bar_set_pos",{x:cx,y:p.y})}).catch(()=>{})}})};
+  sBtn.onclick=()=>{const open=sEl.classList.toggle("open");mEl.hidden=true;mEl.classList.remove("open");autoFit()};
+  /* drag / click-opens-menu */
+  let dn=false,drag=false,sx=0,sy=0,moved=0,lastW=0,lastH=0;
+  const row=w.querySelector("#barrow");
+  row.addEventListener("mousedown",e=>{if(e.button!==0||e.target.closest("button,label,select,input"))return;
+   dn=true;drag=false;sx=e.screenX;sy=e.screenY;moved=0;lastAct=Date.now()});
+  window.addEventListener("mousemove",e=>{if(!dn)return;const dx=e.screenX-sx,dy=e.screenY-sy;
+   if(!drag&&Math.hypot(dx,dy)>5&&T){drag=true;mEl.hidden=true;mEl.classList.remove("open");inv("start_bar_drag")}
+   if(drag)moved=Math.max(moved,Math.hypot(dx,dy));lastAct=Date.now()});
+  window.addEventListener("mouseup",()=>{if(!dn)return;dn=false;
+   if(!drag&&moved<5){mEl.hidden?openMenu():closeMenu()}});
+  w.addEventListener("mousedown",e=>{if(!e.target.closest("#barmenu")&&!e.target.closest("#barrow"))closeMenu()});
+  window.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+  /* style + content */
+  const NPD="०१२३४५६७८९",dgx=x=>C.dg==="np"?String(x).replace(/\d/g,c=>NPD[c]):C.dg==="en"?String(x):n(x);
+  function applyStyle(){const dk2=C.theme==="dark"||(C.theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);
+   const bg=dk2?[18,18,26]:[255,255,255],fg=dk2?"#f2f0ea":"#222",bd=dk2?"rgba(255,255,255,.16)":"rgba(0,0,0,.2)";
+   w.style.background=`rgba(${bg[0]},${bg[1]},${bg[2]},${C.op})`;w.style.color=fg;w.style.borderColor=bd;
+   w.style.setProperty("--ba",C.accent||"#7fb0f0");
+   w.querySelectorAll("#barset select,#barset input[type=number]").forEach(i=>{i.style.color=fg;i.style.background=dk2?"#2a2a33":"#fff";i.style.border="1px solid "+bd});
+   w.querySelectorAll("#barset .presets button").forEach(b=>{b.style.color=fg;b.style.borderColor=bd;b.style.background=dk2?"rgba(127,176,240,.12)":"rgba(0,0,0,.06)"})}
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyStyle);
+  function nextHol(b){const tk=dk(b[0],b[1],b[2]);let best=null;
+   for(let y=b[0];y<=Math.min(b[0]+1,Y1);y++)for(const h of ah(y)){const md=Math.min(h.d,lens(y)[h.m-1]||30),k2=dk(y,h.m,md);
+    if(k2>tk&&(!best||k2<best.k))best={k:k2,n:h.n}}
+   if(!best)return"";
+   const days=Math.round((bs2ad(Math.floor(best.k/10000),Math.floor(best.k/100)%100,best.k%100)-bs2ad(b[0],b[1],b[2]))/DAY);
+   let nm=String(best.n).split(",")[0].trim();if(String(best.n).includes(","))nm+="…";
+   return nm+" · "+days+"d"}
+  function upd(){try{const j=JSON.parse(localStorage.getItem("npc_barcfg")||"null");if(j)Object.assign(C,j);
+   const t=new Date(),b=ad2bs(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()));if(!b)return;
+   let s="";
+   if(C.wd!==false){const ad=new Date(bs2ad(b[0],b[1],b[2]));s=(np?WDNE:WDEN)[ad.getUTCDay()]+", "}
+   s+=dgx(b[2])+" "+MN[b[1]-1][L()]+" "+dgx(b[0])+" BS · "+t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate())+" AD";
+   if(C.tithi){const pm=PM[dk(b[0],b[1],b[2])];if(pm&&pm.t)s+=" · "+pm.t}
+   if(C.next){const nh=nextHol(b);if(nh)s+=" · Next: "+nh}
+   w.querySelector("#bart").textContent=s;applyStyle();autoFit()}catch(e){}}
+  upd();setInterval(upd,30000);setTimeout(upd,3000);
+  /* settings wiring */
+  const bind=(id,key,fn)=>{const el=w.querySelector(id);if(!el)return;
+   const set=()=>{C[key]=el.type==="checkbox"?el.checked:(el.type==="range"?el.value/100:el.type==="number"?+el.value:el.value);save();applyStyle();upd();fn&&fn()};
+   el.onchange=set;
+   if(el.type==="checkbox")el.checked=!!C[key];else if(el.type==="range")el.value=Math.round(C[key]*100);else el.value=C[key]};
+  bind("#bs_theme","theme");bind("#bs_op","op");bind("#bs_acc","accent");bind("#bs_cmp","compact",()=>{w.classList.toggle("compact",!!C.compact);autoFit()});
+  bind("#bs_dg","dg");bind("#bs_wd","wd");bind("#bs_tithi","tithi");bind("#bs_next","next");bind("#bs_ah","autoHide");bind("#bs_sh","startHidden");
+  w.classList.toggle("compact",!!C.compact);
+  /* position presets + persistence */
+  w.querySelectorAll("#bs_pres button").forEach(b=>b.onclick=()=>inv("bar_preset",{p:b.dataset.p}));
+  const savePos=()=>{if(!T)return;T.invoke("bar_get_pos").then(p=>{if(p&&typeof p.x==="number"&&(p.x!==C.x||p.y!==C.y)){C.x=p.x;C.y=p.y;save()}}).catch(()=>{})};
+  setInterval(savePos,10000);setTimeout(savePos,2500);
+  if(typeof C.x==="number"&&typeof C.y==="number")setTimeout(()=>inv("bar_set_pos",{x:C.x,y:C.y}),400);
+  setTimeout(autoFit,500);
+  /* auto-hide + start-hidden */
+  let lastAct=Date.now();
+  ["mousemove","mousedown"].forEach(ev=>w.addEventListener(ev,()=>{lastAct=Date.now()}));
+  setInterval(()=>{if(!T)return;const ah=+C.autoHide||0;if(!ah)return;
+   T.invoke("bar_is_visible").then(v=>{if(v&&Date.now()-lastAct>ah*60000)inv("bar_set_visible",{on:false})}).catch(()=>{})},30000);
+  if(C.startHidden)setTimeout(()=>inv("bar_set_visible",{on:false}),1500);
 })();
 
 window.NPCal={Y0,Y1,S,MN,WDEN,WDNE,lens,sum,bs2ad,ad2bs,calcToday,shiftBs,bdayIn,isWeekend,parseBs,parseAdInput,adStr,adPretty,bsPretty,bsStr,dk,sc2ad:null,computeAge,normalizeItem,cleanHList,okLens,parseMonth,sig,bs2adFor:bs2ad,occAt,occList,nextOcc,itemRec,itemsOn,cleanCat,budgetAlerts,countWork,buildICS,dayShareText,astroDay,sunTimes,applyLang,spanDays,itemEnd,isSpan,holSetBetween,leaveSetBetween};

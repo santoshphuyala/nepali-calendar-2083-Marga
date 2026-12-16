@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#1f4e8c"/>
+  <rect x="56" y="56" width="400" height="400" rx="48" fill="#fbf8f3"/>
+  <text x="256" y="240" font-size="150" text-anchor="middle" fill="#c4262e" font-family="sans-serif" font-weight="bold">२०८३</text>
+  <text x="256" y="340" font-size="72" text-anchor="middle" fill="#1d1b18" font-family="sans-serif">BS Calendar</text>
+</svg>
