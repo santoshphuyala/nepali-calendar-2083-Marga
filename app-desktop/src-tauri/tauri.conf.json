@@ -1,0 +1,60 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Nepali Calendar",
+  "version": "1.0.0",
+  "identifier": "com.nepali.calendar",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Nepali Calendar (BS/AD)",
+        "width": 600,
+        "height": 950,
+        "minWidth": 360,
+        "minHeight": 600,
+        "resizable": true
+      },
+      {
+        "label": "bar",
+        "url": "index.html?bar=1",
+        "width": 460,
+        "height": 48,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "resizable": false,
+        "shadow": false,
+        "visible": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; font-src 'self'; object-src 'none'; base-uri 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "shortDescription": "Nepali BS/AD calendar with tithi, holidays, reminders",
+    "longDescription": "Single-file Nepali calendar (BS 2000-2090 / AD) with yearly holiday and tithi sync, birthdays, reminders, notes, transactions and shopping list. Minimizes to system tray with live BS/AD date tooltip; can start with Windows.",
+    "category": "Utility",
+    "copyright": "© Santosh Phuyal",
+    "publisher": "Santosh Phuyal",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

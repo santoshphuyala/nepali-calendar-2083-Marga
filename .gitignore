@@ -1,0 +1,20 @@
+# Build outputs / installers
+*.exe
+*.msi
+*.apk
+*.aab
+
+# Rust / Tauri build artifacts
+app-desktop/src-tauri/target/
+app-desktop/src-tauri/gen/
+
+# Node / Cordova (app-android has its own .gitignore too)
+node_modules/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+tools/
+
+backups/

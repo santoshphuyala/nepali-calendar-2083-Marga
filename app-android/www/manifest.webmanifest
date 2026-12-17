@@ -1,0 +1,56 @@
+{
+  "name": "Nepali Calendar (BS 2000–2199)",
+  "short_name": "Nepali Calendar",
+  "description": "Nepali (Bikram Sambat) calendar with BS↔AD converter, tasks, budgets, holidays, panchanga and reports.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f5ef",
+  "theme_color": "#1f4e8c",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today",
+      "short_name": "Today",
+      "description": "Open the calendar on today's date",
+      "url": "./index.html?view=calendar"
+    },
+    {
+      "name": "BS ↔ AD Converter",
+      "short_name": "Converter",
+      "description": "Convert between Bikram Sambat and AD dates",
+      "url": "./index.html?view=converter"
+    },
+    {
+      "name": "Age Calculator",
+      "short_name": "Age",
+      "description": "Calculate age from a birth date",
+      "url": "./index.html?view=converter#ageOut"
+    },
+    {
+      "name": "Add task / entry",
+      "short_name": "Add",
+      "description": "Jump to today's entry form to add a task, expense, note or birthday",
+      "url": "./index.html?view=calendar#addEntry"
+    },
+    {
+      "name": "Workdays",
+      "short_name": "Workdays",
+      "description": "Count Nepal working days and payroll days",
+      "url": "./index.html?view=workdays"
+    }
+  ]
+}

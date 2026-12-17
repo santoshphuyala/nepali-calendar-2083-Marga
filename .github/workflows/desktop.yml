@@ -1,0 +1,40 @@
+name: Desktop installers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app-desktop/**"
+      - ".github/workflows/desktop.yml"
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app-desktop/src-tauri
+
+      - name: Install Tauri CLI
+        run: npm install -g @tauri-apps/cli
+
+      - name: Build Windows app
+        working-directory: app-desktop
+        run: cargo tauri build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nepali-calendar-desktop
+          path: |
+            app-desktop/src-tauri/target/release/bundle/nsis/*.exe
+            app-desktop/src-tauri/target/release/bundle/msi/*.msi
+          if-no-files-found: error

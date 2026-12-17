@@ -1,0 +1,243 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+use std::sync::Mutex;
+use tauri::{
+    menu::{Menu, MenuItem},
+    tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
+    Manager, WindowEvent,
+};
+
+struct TrayState {
+    tray: Mutex<Option<tauri::tray::TrayIcon>>,
+}
+
+#[tauri::command]
+fn set_tray_tip(text: String, tray: tauri::State<TrayState>) {
+    if let Some(t) = tray.tray.lock().unwrap().as_ref() {
+        let _ = t.set_tooltip(Some(text.as_str()));
+    }
+}
+
+#[tauri::command]
+fn set_bar_always_on_top(on: bool, app: tauri::AppHandle) {
+    if let Some(w) = app.get_webview_window("bar") {
+        let _ = w.set_always_on_top(on);
+    }
+}
+
+#[tauri::command]
+fn start_bar_drag(app: tauri::AppHandle) {
+    if let Some(w) = app.get_webview_window("bar") {
+        let _ = w.start_dragging();
+    }
+}
+
+#[tauri::command]
+fn show_main_window(app: tauri::AppHandle) {
+    show_main(&app);
+}
+
+#[tauri::command]
+fn bar_set_pos(x: f64, y: f64, app: tauri::AppHandle) {
+    if let Some(w) = app.get_webview_window("bar") {
+        let _ = w.set_position(tauri::Position::Logical(tauri::LogicalPosition::new(x, y)));
+    }
+}
+
+#[tauri::command]
+fn bar_get_pos(app: tauri::AppHandle) -> Option<serde_json::Value> {
+    let w = app.get_webview_window("bar")?;
+    let p = w.outer_position().ok()?;
+    let sf = w.scale_factor().unwrap_or(1.0);
+    Some(serde_json::json!({"x": p.x as f64 / sf, "y": p.y as f64 / sf}))
+}
+
+#[tauri::command]
+fn bar_preset(p: String, app: tauri::AppHandle) {
+    let (Some(w), Ok(Some(mon))) = (app.get_webview_window("bar"), app.primary_monitor())
+    else {
+        return;
+    };
+    let sf = mon.scale_factor();
+    let sw = mon.size().width as f64 / sf;
+    let sh = mon.size().height as f64 / sf;
+    let sz = w.outer_size().ok();
+    let (bw, bh) = sz
+        .map(|s| (s.width as f64 / sf, s.height as f64 / sf))
+        .unwrap_or((460.0, 48.0));
+    let (hx, vy) = match p.as_str() {
+        "tl" => (12.0, 12.0),
+        "tc" => ((sw - bw) / 2.0, 12.0),
+        "tr" => (sw - bw - 12.0, 12.0),
+        "bl" => (12.0, sh - bh - 56.0),
+        "bc" => ((sw - bw) / 2.0, sh - bh - 56.0),
+        "br" => (sw - bw - 12.0, sh - bh - 56.0),
+        _ => return,
+    };
+    let _ = w.set_position(tauri::Position::Logical(tauri::LogicalPosition::new(hx, vy)));
+}
+
+#[tauri::command]
+fn bar_set_visible(on: bool, app: tauri::AppHandle) {
+    if let Some(w) = app.get_webview_window("bar") {
+        if on {
+            let _ = w.show();
+        } else {
+            let _ = w.hide();
+        }
+    }
+}
+
+#[tauri::command]
+fn bar_toggle(app: tauri::AppHandle) {
+    if let Some(w) = app.get_webview_window("bar") {
+        if w.is_visible().unwrap_or(false) {
+            let _ = w.hide();
+        } else {
+            let _ = w.show();
+        }
+    }
+}
+
+#[tauri::command]
+fn bar_is_visible(app: tauri::AppHandle) -> bool {
+    app.get_webview_window("bar")
+        .map(|w| w.is_visible().unwrap_or(false))
+        .unwrap_or(false)
+}
+
+#[tauri::command]
+fn quit_app(app: tauri::AppHandle) {
+    app.exit(0);
+}
+
+#[tauri::command]
+fn bar_size(width: f64, height: f64, app: tauri::AppHandle) {
+    if let Some(w) = app.get_webview_window("bar") {
+        let _ = w.set_size(tauri::Size::Logical(tauri::LogicalSize::new(width, height)));
+    }
+}
+
+fn show_main(app: &tauri::AppHandle) {
+    if let Some(w) = app.get_webview_window("main") {
+        let _ = w.show();
+        let _ = w.unminimize();
+        let _ = w.set_focus();
+    }
+}
+
+// Register this exe to launch at Windows login, hidden to tray.
+fn enable_autostart() {
+    if let Ok(exe) = std::env::current_exe() {
+        let cmd = format!("\"{}\" --hidden", exe.display());
+        let _ = std::process::Command::new("reg")
+            .args([
+                "add",
+                r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run",
+                "/v",
+                "NepaliCalendar",
+                "/t",
+                "REG_SZ",
+                "/d",
+                &cmd,
+                "/f",
+            ])
+            .output();
+    }
+}
+
+fn main() {
+    let start_hidden = std::env::args().any(|a| a == "--hidden");
+
+    tauri::Builder::default()
+        .invoke_handler(tauri::generate_handler![
+            set_tray_tip,
+            set_bar_always_on_top,
+            start_bar_drag,
+            show_main_window,
+            bar_set_pos,
+            bar_get_pos,
+            bar_preset,
+            bar_set_visible,
+            bar_toggle,
+            bar_is_visible,
+            bar_size,
+            quit_app
+        ])
+        .manage(TrayState {
+            tray: Mutex::new(None),
+        })
+        .setup(move |app| {
+            enable_autostart();
+
+            let show = MenuItem::with_id(app, "show", "Show Nepali Calendar", true, None::<&str>)?;
+            let bar = MenuItem::with_id(app, "bar", "Show / hide date bar", true, None::<&str>)?;
+            let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
+            let menu = Menu::with_items(app, &[&show, &bar, &quit])?;
+
+            let tray_icon =
+                tauri::image::Image::from_bytes(include_bytes!("../icons/32x32.png"))
+                    .expect("tray icon");
+            let tray = TrayIconBuilder::new()
+                .icon(tray_icon)
+                .menu(&menu)
+                .tooltip("Nepali Calendar")
+                .show_menu_on_left_click(false)
+                .on_menu_event(|app, ev| match ev.id.as_ref() {
+                    "show" => show_main(app),
+                    "bar" => {
+                        if let Some(w) = app.get_webview_window("bar") {
+                            if w.is_visible().unwrap_or(false) {
+                                let _ = w.hide();
+                            } else {
+                                let _ = w.show();
+                            }
+                        }
+                    }
+                    "quit" => app.exit(0),
+                    _ => {}
+                })
+                .on_tray_icon_event(|tray, ev| {
+                    if let TrayIconEvent::Click {
+                        button: MouseButton::Left,
+                        button_state: MouseButtonState::Up,
+                        ..
+                    } = ev
+                    {
+                        show_main(tray.app_handle());
+                    }
+                })
+                .build(app)?;
+
+            app.state::<TrayState>().tray.lock().unwrap().replace(tray);
+
+            // Default the floating bar to the bottom-right corner, just above the taskbar.
+            if let Some(b) = app.get_webview_window("bar") {
+                if let Ok(Some(mon)) = app.primary_monitor() {
+                    let sf = mon.scale_factor();
+                    let pos = tauri::Position::Logical(tauri::LogicalPosition::new(
+                        (mon.size().width as f64 / sf) - 460.0 - 12.0,
+                        (mon.size().height as f64 / sf) - 48.0 - 64.0,
+                    ));
+                    let _ = b.set_position(pos);
+                }
+            }
+
+            let win = app.get_webview_window("main").expect("main window");
+            if start_hidden {
+                let _ = win.hide();
+            }
+            // Minimize button -> hide to tray instead of taskbar.
+            let win2 = win.clone();
+            win.on_window_event(move |event| {
+                if let WindowEvent::Resized(size) = event {
+                    if size.width == 0 && size.height == 0 {
+                        let _ = win2.hide();
+                    }
+                }
+            });
+            Ok(())
+        })
+        .run(tauri::generate_context!())
+        .expect("error while running tauri application");
+}
