@@ -35,6 +35,7 @@ jobs:
         working-directory: app-android
         run: |
           npm install
+          npx cordova plugin add cordova-plugin-file
           npx cordova platform add android
           npx cordova build android
 

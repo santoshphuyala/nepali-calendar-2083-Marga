@@ -118,6 +118,93 @@ fn bar_size(width: f64, height: f64, app: tauri::AppHandle) {
     }
 }
 
+// ---------- auto file-backup folder ----------
+
+const BK_PREFIX: &str = "npcal-auto-";
+
+fn bk_cfg_file(app: &tauri::AppHandle) -> Option<std::path::PathBuf> {
+    app.path()
+        .app_config_dir()
+        .ok()
+        .map(|d| d.join("backup_dir.txt"))
+}
+
+fn bk_dir(app: &tauri::AppHandle) -> Option<std::path::PathBuf> {
+    let f = bk_cfg_file(app)?;
+    let s = std::fs::read_to_string(f).ok()?;
+    let s = s.trim();
+    if s.is_empty() {
+        None
+    } else {
+        Some(std::path::PathBuf::from(s))
+    }
+}
+
+#[tauri::command]
+fn backup_dir(app: tauri::AppHandle) -> Option<String> {
+    bk_dir(&app).map(|p| p.display().to_string())
+}
+
+#[tauri::command]
+fn pick_backup_dir(window: tauri::WebviewWindow, app: tauri::AppHandle) -> Option<String> {
+    let dir = rfd::FileDialog::new()
+        .set_parent(&window)
+        .pick_folder()?;
+    if !dir.is_dir() {
+        return None;
+    }
+    if let Some(f) = bk_cfg_file(&app) {
+        if let Some(parent) = f.parent() {
+            let _ = std::fs::create_dir_all(parent);
+        }
+        let _ = std::fs::write(&f, dir.display().to_string());
+    }
+    Some(dir.display().to_string())
+}
+
+#[tauri::command]
+fn clear_backup_dir(app: tauri::AppHandle) -> bool {
+    if let Some(f) = bk_cfg_file(&app) {
+        let _ = std::fs::remove_file(f);
+    }
+    true
+}
+
+#[tauri::command]
+fn write_backup(
+    filename: String,
+    content: String,
+    keep: usize,
+    app: tauri::AppHandle,
+) -> Result<serde_json::Value, String> {
+    let name_ok = filename.starts_with(BK_PREFIX)
+        && filename.ends_with(".json")
+        && filename.len() <= 80
+        && !filename
+            .chars()
+            .any(|c| c == '/' || c == '\\' || c == ':' || c.is_control());
+    if !name_ok {
+        return Err("invalid backup filename".into());
+    }
+    let dir = bk_dir(&app).ok_or("no backup folder chosen")?;
+    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    let path = dir.join(&filename);
+    std::fs::write(&path, content.as_bytes()).map_err(|e| e.to_string())?;
+
+    // Prune only our own auto-backup files; anything else in the folder is left alone.
+    let mut autos: Vec<String> = std::fs::read_dir(&dir)
+        .map_err(|e| e.to_string())?
+        .filter_map(|e| e.ok())
+        .map(|e| e.file_name().to_string_lossy().into_owned())
+        .filter(|n| n.starts_with(BK_PREFIX) && n.ends_with(".json"))
+        .collect();
+    autos.sort();
+    for old in autos.iter().take(autos.len().saturating_sub(keep.max(1))) {
+        let _ = std::fs::remove_file(dir.join(old));
+    }
+    Ok(serde_json::json!({"ok": true, "path": path.display().to_string()}))
+}
+
 fn show_main(app: &tauri::AppHandle) {
     if let Some(w) = app.get_webview_window("main") {
         let _ = w.show();
@@ -162,7 +249,11 @@ fn main() {
             bar_toggle,
             bar_is_visible,
             bar_size,
-            quit_app
+            quit_app,
+            backup_dir,
+            pick_backup_dir,
+            clear_backup_dir,
+            write_backup
         ])
         .manage(TrayState {
             tray: Mutex::new(None),

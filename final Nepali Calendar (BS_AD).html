@@ -730,6 +730,32 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <div class="hint" data-en="Run <code>python server.py</code> in the app folder to enable this — every entry and setting is then saved automatically to the backups/ folder (keeps the newest 60). Works only while the server is running; the app itself stays fully offline otherwise." data-ne="सर्भर ब्याकअप सक्षम गर्न एप फोल्डरमा <code>python server.py</code> चलाउनुहोस् — सबै प्रविष्टि र सेटिङहरू स्वतः backups/ फोल्डरमा सुरक्षित हुन्छन् (नवीनतम ६० राखिन्छ)। सर्भर चलिरहेको बेलामा मात्र काम गर्छ; एप बाँकी समय पूर्ण अफलाइन रहन्छ।">Run <code>python server.py</code> in the app folder to enable this — every entry and setting is then saved automatically to the backups/ folder (keeps the newest 60). Works only while the server is running; the app itself stays fully offline otherwise.</div>
     </div>
     <div class="card">
+      <h2 data-en="🔁 Auto file backup" data-ne="🔁 स्वतः फाइल ब्याकअप">🔁 Auto file backup</h2>
+      <div id="abkStat" class="hint" style="margin-top:0"></div>
+      <div class="row" style="margin-top:8px">
+        <label class="fl"><input type="checkbox" id="abkOn"> <span data-en="Enable" data-ne="सक्रिय">Enable</span></label>
+        <select id="abkInt" class="grow" aria-label="Backup interval" data-arien="Backup interval" data-arine="ब्याकअप अन्तराल">
+          <option value="30" data-en="every 30 min" data-ne="हरेक ३० मिनेट">every 30 min</option>
+          <option value="60" data-en="hourly" data-ne="हरेक घण्टा">hourly</option>
+          <option value="360" data-en="every 6 hours" data-ne="हरेक ६ घण्टा">every 6 hours</option>
+          <option value="1440" data-en="daily" data-ne="हरेक दिन">daily</option>
+        </select>
+        <select id="abkDest" class="grow" aria-label="Backup destination" data-arien="Backup destination" data-arine="ब्याकअप गन्तव्य">
+          <option value="native" data-en="App folder" data-ne="एप फोल्डर">App folder</option>
+          <option value="download" data-en="Download" data-ne="डाउनलोड">Download</option>
+        </select>
+      </div>
+      <div class="row" id="abkNativeRow" style="margin-top:8px">
+        <button id="abkPick" data-en="Choose folder" data-ne="फोल्डर छान्नुहोस्">Choose folder</button>
+        <button id="abkClear" data-en="Clear folder" data-ne="फोल्डर खाली">Clear folder</button>
+        <button id="abkNow" class="p" data-en="Back up now" data-ne="अहिले ब्याकअप">Back up now</button>
+      </div>
+      <div class="row" id="abkDlRow" style="margin-top:8px" hidden>
+        <button id="abkNow2" class="p" data-en="Back up now" data-ne="अहिले ब्याकअप">Back up now</button>
+      </div>
+      <div class="hint" data-en="Writes timestamped npcal-auto-*.json snapshots (all entries + settings) and keeps the newest 45 — point the folder at Dropbox or Google Drive and the cloud client syncs it. Unchanged data is skipped; files over 32 MB retry without synced panchanga. Manual backups you make yourself are never deleted." data-ne="समय-सहितको npcal-auto-*.json स्न्यापसट (सबै प्रविष्टि + सेटिङ) लेखिन्छ र नवीनतम ४५ राखिन्छ — फोल्डर Dropbox वा Google Drive तर्फ इङ्गित गर्नुभयो भने क्लाउडले सिंक गर्छ। परिवर्तन नभएको डेटा छोडिन्छ; ३२ MB भन्दा ठूला फाइलमा पञ्चाङ्गबिना पुनः प्रयास हुन्छ। तपाईंले आफैं बनाएका म्यानुअल ब्याकअप कहिल्यै मेटिँदैन।">Writes timestamped npcal-auto-*.json snapshots (all entries + settings) and keeps the newest 45 — point the folder at Dropbox or Google Drive and the cloud client syncs it. Unchanged data is skipped; files over 32 MB retry without synced panchanga. Manual backups you make yourself are never deleted.</div>
+    </div>
+    <div class="card">
       <h2 data-en="📆 Calendar export (.ics) &amp; sharing" data-ne="📆 क्यालेन्डर निर्यात (.ics) र सेयर">📆 Calendar export (.ics) &amp; sharing</h2>
       <p class="hint" style="margin-top:0" data-en="Export events, tasks, birthdays, holidays or other entries as an .ics file that Google Calendar, Outlook and Apple Calendar can import. Share the selected date as a text card or PNG image." data-ne="घटना, काम, जन्मदिन, बिदा वा अन्य प्रविष्टि Google Calendar, Outlook र Apple Calendar ले आयात गर्न सक्ने .ics फाइलमा निर्यात गर्नुहोस्। छानिएको दिनको विवरण पाठ कार्ड वा PNG तस्बिरका रूपमा सेयर गर्नुहोस्।">Export events, tasks, birthdays, holidays or other entries as an .ics file that Google Calendar, Outlook and Apple Calendar can import. Share the selected date as a text card or PNG image.</p>
       <div class="quickopts" id="icsOpts">
@@ -3210,7 +3236,7 @@ window.NPCal.app={get today(){return today},get Y(){return Y},get M(){return M},
 /* ---------- local server backup (python server.py on this PC) ---------- */
 const SRV={on:false,busy:false,dirtyAt:0};
 const srvUrl=()=>{try{const v=(localStorage.getItem("npc_srvurl")||"").trim();return /^https?:\/\//.test(v)?v.replace(/\/+$/,""):"http://127.0.0.1:8777"}catch(e){return"http://127.0.0.1:8777"}};
-function srvDirty(){SRV.dirtyAt=Date.now()}
+function srvDirty(){SRV.dirtyAt=Date.now();try{ABK.dirtyAt=Date.now()}catch(e){}}
 const srvInt=()=>{const v=+ld("npc_srvint",0);return[30,360,1440,10080].indexOf(v)>=0?v:0};
 async function srvFetch(path,opt){const c=new AbortController(),to=setTimeout(()=>c.abort(),3000);try{return await fetch(srvUrl()+path,Object.assign({signal:c.signal},opt||{}))}catch(e){return null}finally{clearTimeout(to)}}
 async function srvPing(){const r=await srvFetch("/api/health");SRV.on=!!(r&&r.ok);return SRV.on}
@@ -3248,12 +3274,123 @@ async function srvBoot(){const sel=$("srvInt");if(sel)sel.value=String(srvInt())
   if($("srvRestore"))$("srvRestore").onclick=srvRestore;
   if(sel)sel.onchange=e=>{try{localStorage.setItem("npc_srvint",String(+e.target.value))}catch(x){}srvStat()};
   setInterval(()=>{srvPing().then(srvStat);srvTick()},60000);srvTick()}
+
+/* ---------- auto file backup (folder sync / download / device docs) ---------- */
+const ABK={busy:false,fp:"",dirtyAt:0,t:0,dir:""};
+const abkCfg=()=>Object.assign({on:false,int:60,dest:"native"},ld("npc_abk",{}));
+const abkNative=()=>!!(window.__TAURI__&&window.__TAURI__.core&&window.__TAURI__.core.invoke);
+const abkCap=()=>!!(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Filesystem);
+const abkCordova=()=>typeof window.requestFileSystem==="function";
+const abkStamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())};
+function abkHash(s){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(h2>>>0).toString(16)+(h1>>>0).toString(16)}
+async function abkData(){
+  const kv={},pan=[];
+  if(DB){try{(await rq(txStore("kv").getAll())).forEach(e=>{kv[e.k]=e.v})}catch(e){}
+    try{(await rq(txStore("panchang").getAll())).forEach(r=>pan.push(r))}catch(e){}}
+  const ls={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k)ls[k]=localStorage.getItem(k)}}catch(e){}
+  return{items:IT.slice(),holidays:H,lengths:OV,srcLengths:SL,panchang:pan,kv,ls};
+}
+function abkCordovaBases(){
+  const b=[];
+  try{const cf=window.cordova&&window.cordova.file;
+    if(cf&&cf.externalRootDirectory)b.push({u:cf.externalRootDirectory,d:["Documents","Backups"],via:"documents"});
+    if(cf&&cf.externalDataDirectory)b.push({u:cf.externalDataDirectory,d:["Backups"],via:"app-docs"});
+  }catch(e){}
+  b.push({fs:true,d:["Backups"],via:"private"});
+  return b;
+}
+function abkCordovaWrite(name,data){
+  const bases=abkCordovaBases();
+  const enter=i=>new Promise((res,rej)=>{
+    if(i>=bases.length)return rej(new Error("no storage"));
+    const b=bases[i];
+    const done=dir=>dir.getFile(name,{create:true},f=>{
+      f.createWriter(w=>{w.onwriteend=()=>res(b.via);w.onerror=()=>rej(new Error("write failed"));w.write(data)},()=>rej(new Error("writer")))
+    },()=>rej(new Error("file")));
+    const step=(ent,j)=>{if(j>=b.d.length)return done(ent);
+      ent.getDirectory(b.d[j],{create:true},sub=>step(sub,j+1),()=>rej(new Error("dir")))};
+    if(b.fs)window.requestFileSystem(window.PERSISTENT,0,fs=>step(fs.root,0),()=>rej(new Error("fs")));
+    else if(window.resolveLocalFileSystemURL)window.resolveLocalFileSystemURL(b.u,ent=>step(ent,0),()=>rej(new Error("root")));
+    else rej(new Error("no resolver"));
+  });
+  return (async()=>{let last=null;for(let i=0;i<bases.length;i++){try{return await enter(i)}catch(e){last=e}}throw last||new Error("storage")})();
+}
+async function abkPruneCordova(){
+  for(const b of abkCordovaBases()){
+    try{
+      const dir=await new Promise((ok,no)=>{
+        const step=(ent,j)=>{if(j>=b.d.length)return ok(ent);
+          ent.getDirectory(b.d[j],{create:false},sub=>step(sub,j+1),()=>no(new Error("dir")))};
+        if(b.fs)window.requestFileSystem(window.PERSISTENT,0,fs=>step(fs.root,0),no);
+        else window.resolveLocalFileSystemURL(b.u,ent=>step(ent,0),no);
+      });
+      const rd=await new Promise((ok,no)=>dir.createReader().readEntries(ok,no));
+      const autos=rd.map(e=>e.name).filter(n=>n.indexOf("npcal-auto-")===0&&n.slice(-5)===".json").sort();
+      for(const old of autos.slice(0,Math.max(0,autos.length-45))){await new Promise(r=>dir.getFile(old,{},f=>f.removeEntry(r,r),r))}
+    }catch(e){}
+  }
+}
+async function abkWrite(name,body){
+  const dest=abkCfg().dest||"native";
+  if(dest==="native"){
+    if(abkNative()){try{await window.__TAURI__.core.invoke("write_backup",{filename:name,content:body,keep:45});return{ok:true,via:"folder"}}catch(e){return{ok:false,err:String(e&&e.message||e)}}}
+    if(abkCap()){try{const F=window.Capacitor.Plugins.Filesystem;
+      await F.writeFile({path:"Backups/"+name,data:body,directory:(F.Directory&&F.Directory.Documents)||"DOCUMENTS",recursive:true});
+      return{ok:true,via:"documents"}}catch(e){}}
+    if(abkCordova()){try{return{ok:true,via:await abkCordovaWrite(name,body)}}catch(e){}}
+  }
+  try{dl(name,new Blob([body],{type:"application/json"}));return{ok:true,via:"download"}}catch(e){return{ok:false,err:String(e)}}
+}
+async function abkRun(silent){
+  if(ABK.busy)return false;ABK.busy=true;
+  try{
+    let data=await abkData(),core=JSON.stringify(data),
+      body=JSON.stringify({app:"npcal",kind:"auto-backup",version:1,savedAt:new Date().toISOString(),data});
+    if(body.length>33554432){data.panchang=[];core=JSON.stringify(data);
+      body=JSON.stringify({app:"npcal",kind:"auto-backup",version:1,savedAt:new Date().toISOString(),data})}
+    const fp=abkHash(core);
+    if(fp===ABK.fp){sv("npc_abkts",Date.now());abkStat();return true}
+    if(abkNative()&&abkCfg().dest!=="download"){
+      if(!ABK.dir){try{const d=await window.__TAURI__.core.invoke("backup_dir");ABK.dir=d?String(d):""}catch(e){}}
+      if(!ABK.dir){if(!silent)toast(t("Choose a backup folder first","पहिले ब्याकअप फोल्डर छान्नुहोस्"),"err");abkStat();return false}
+    }
+    const name="npcal-auto-"+abkStamp()+".json",r=await abkWrite(name,body);
+    if(r.ok){ABK.fp=fp;sv("npc_abkts",Date.now());sv("npc_abkfp",fp);
+      if(r.via==="app-docs")abkPruneCordova().catch(()=>{});
+      if(!silent)toast(t("Auto backup saved","स्वतः ब्याकअप सुरक्षित भयो")+(r.via?" ("+r.via+")":""));abkStat();return true}
+    if(!silent)toast(t("Auto backup failed","स्वतः ब्याकअप असफल")+(r.err?": "+r.err:""),"err");abkStat();return false
+  }catch(e){if(!silent)toast(t("Auto backup failed","स्वतः ब्याकअप असफल"),"err");return false}finally{ABK.busy=false}
+}
+function abkTick(){const C=abkCfg();if(!C.on)return;const now=Date.now(),last=+ld("npc_abkts",0)||0;
+  if(now-last>=C.int*60000||(ABK.dirtyAt&&now-ABK.dirtyAt<120000&&now-last>=60000))abkRun(true)}
+function abkStat(){const el=$("abkStat");if(!el)return;const C=abkCfg(),last=+ld("npc_abkts",0);
+  el.textContent=(C.on?t("On — every ","चालू — हरेक ")+({30:t("30 min","३० मिनेट"),60:t("hour","घण्टा"),360:t("6 hours","६ घण्टा"),1440:t("day","दिन")}[C.int]||C.int+t(" min"," मिनेट"))+t(" · dest: "," · गन्तव्य: ")+(C.dest==="download"?t("download","डाउनलोड"):t("app folder","एप फोल्डर")):t("Off","बन्द"))+(last?" · "+t("last: ","पछिल्लो: ")+new Date(last).toLocaleString():"")+(ABK.dir?" · "+ABK.dir:"")}
+async function abkBoot(){
+  ABK.fp=ld("npc_abkfp","")||"";
+  const on=$("abkOn"),it=$("abkInt"),de=$("abkDest");
+  if(on)on.checked=!!abkCfg().on;
+  if(it)it.value=String(abkCfg().int);
+  if(de)de.value=abkCfg().dest==="download"?"download":"native";
+  if(de&&abkCordova()&&!abkNative()){de.value="native";de.disabled=true}
+  const nativeRow=$("abkNativeRow"),dlRow=$("abkDlRow");
+  if(nativeRow)nativeRow.hidden=!abkNative();
+  if(dlRow)dlRow.hidden=abkNative()||abkCordova();
+  const save=()=>{const C=abkCfg();C.on=!!(on&&on.checked);C.int=it?+it.value:60;C.dest=de&&de.value==="download"?"download":"native";sv("npc_abk",C);abkStat()};
+  if(on)on.onchange=save;if(it)it.onchange=save;if(de)de.onchange=save;
+  const bw=async()=>{await abkRun(false)};
+  if($("abkNow"))$("abkNow").onclick=bw;if($("abkNow2"))$("abkNow2").onclick=bw;
+  if($("abkPick")&&abkNative())$("abkPick").onclick=async()=>{try{const d=await window.__TAURI__.core.invoke("pick_backup_dir");if(d){ABK.dir=String(d);toast(t("Backup folder set","ब्याकअप फोल्डर सेट भयो")+": "+d);abkStat()}}catch(e){}};
+  if($("abkClear")&&abkNative())$("abkClear").onclick=async()=>{try{await window.__TAURI__.core.invoke("clear_backup_dir");ABK.dir="";toast(t("Backup folder cleared","ब्याकअप फोल्डर हटाइयो"));abkStat()}catch(e){}};
+  abkStat();setInterval(abkTick,60000);abkTick();
+  if(abkNative()){try{const d=await window.__TAURI__.core.invoke("backup_dir");if(d){ABK.dir=String(d);abkStat()}}catch(e){}}
+}
 init().then(()=>{
   today=calcToday();Y=Math.min(Y1,Math.max(Y0,today[0]));M=today[1];SEL=[...today];
   const dsrc=location.protocol==="about:"?(window.frameElement&&window.frameElement.dataset?window.frameElement.dataset.bs:""):new URLSearchParams((location.hash||"").slice(1)).get("bs");
   if(dsrc&&/^\d{4}-\d{2}-\d{2}$/.test(dsrc)){const dp=parseBs(dsrc);if(dp){SEL=dp;Y=Math.min(Y1,Math.max(Y0,SEL[0]));M=SEL[1];}}
   pinLoad();
   fill();applyLang();render();syncDatePickerBoxes();renderNotifHist();tick();syncStatus();renderDataSummary();autoSync();pinBtnPaint();renderPriv();pinFilterOpts();srvBoot();
+  if(location.search.indexOf("bar=1")<0&&location.hash.indexOf("bar")<0)abkBoot();
   if(location.hash&&location.hash.indexOf("bar")>=0)return;
   const hq=(location.search.match(/view=([a-z]+)/)||[])[1];
   if(hq&&(["calendar","converter","planner","panchanga","workdays","reports","budgets","holidays","sync","backup","settings"].indexOf(hq)>=0))setTab(hq);else setTab(tab);
