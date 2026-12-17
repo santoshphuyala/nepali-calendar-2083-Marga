@@ -39,6 +39,11 @@ fn show_main_window(app: tauri::AppHandle) {
 
 #[tauri::command]
 fn bar_set_pos(x: f64, y: f64, app: tauri::AppHandle) {
+    // Reject absurd coordinates (e.g. -32000 parked/minimized position) so a
+    // bad saved position can never push the bar off-screen permanently.
+    if !(-10000.0..200000.0).contains(&x) || !(-10000.0..200000.0).contains(&y) {
+        return;
+    }
     if let Some(w) = app.get_webview_window("bar") {
         let _ = w.set_position(tauri::Position::Logical(tauri::LogicalPosition::new(x, y)));
     }
@@ -47,6 +52,9 @@ fn bar_set_pos(x: f64, y: f64, app: tauri::AppHandle) {
 #[tauri::command]
 fn bar_get_pos(app: tauri::AppHandle) -> Option<serde_json::Value> {
     let w = app.get_webview_window("bar")?;
+    if w.is_minimized().unwrap_or(false) {
+        return None;
+    }
     let p = w.outer_position().ok()?;
     let sf = w.scale_factor().unwrap_or(1.0);
     Some(serde_json::json!({"x": p.x as f64 / sf, "y": p.y as f64 / sf}))
@@ -81,6 +89,7 @@ fn bar_preset(p: String, app: tauri::AppHandle) {
 fn bar_set_visible(on: bool, app: tauri::AppHandle) {
     if let Some(w) = app.get_webview_window("bar") {
         if on {
+            let _ = w.unminimize();
             let _ = w.show();
         } else {
             let _ = w.hide();

@@ -3219,9 +3219,10 @@ if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.se
   w.classList.toggle("compact",!!C.compact);
   /* position presets + persistence */
   w.querySelectorAll("#bs_pres button").forEach(b=>b.onclick=()=>inv("bar_preset",{p:b.dataset.p}));
-  const savePos=()=>{if(!T)return;T.invoke("bar_get_pos").then(p=>{if(p&&typeof p.x==="number"&&(p.x!==C.x||p.y!==C.y)){C.x=p.x;C.y=p.y;save()}}).catch(()=>{})};
+  const posSane=p=>p&&typeof p.x==="number"&&typeof p.y==="number"&&p.x>-1500&&p.y>-1500&&p.x<8000&&p.y<8000;
+  const savePos=()=>{if(!T)return;T.invoke("bar_get_pos").then(p=>{if(posSane(p)&&(p.x!==C.x||p.y!==C.y)){C.x=p.x;C.y=p.y;save()}}).catch(()=>{})};
   setInterval(savePos,10000);setTimeout(savePos,2500);
-  if(typeof C.x==="number"&&typeof C.y==="number")setTimeout(()=>inv("bar_set_pos",{x:C.x,y:C.y}),400);
+  if(posSane(C)&&C.x<screen.availWidth+400&&C.y<screen.availHeight+400)setTimeout(()=>inv("bar_set_pos",{x:C.x,y:C.y}),400);
   setTimeout(autoFit,500);
   /* auto-hide + start-hidden */
   let lastAct=Date.now();
