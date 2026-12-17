@@ -3112,7 +3112,10 @@ $("td").addEventListener("click",syncDatePickerBoxes);
 $("pickBtn").addEventListener("click",()=>setTimeout(syncDatePickerBoxes,0));
 
 /* ---------- PWA / service worker (optional) ---------- */
-if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").then(r=>{if(r)r.update()}).catch(()=>{});
+/* Bundled apps (Tauri tauri://, Cordova https://localhost) serve all assets locally — a service
+   worker there can only serve stale UI, so register it only for the plain-browser/PWA case. */
+const __bundled=!!(window.__TAURI__||window.cordova||(location.host==="localhost"&&location.protocol==="https:"));
+if(!__bundled&&"serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").then(r=>{if(r)r.update()}).catch(()=>{});
 
 /* ---------- desktop integrations (optional Tauri wrapper) ---------- */
 (function(){if(!window.__TAURI__||!window.__TAURI__.core||!window.__TAURI__.core.invoke)return;
