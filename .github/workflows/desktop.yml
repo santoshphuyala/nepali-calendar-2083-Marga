@@ -29,7 +29,7 @@ jobs:
 
       - name: Build Windows app
         working-directory: app-desktop
-        run: cargo tauri build
+        run: tauri build
 
       - uses: actions/upload-artifact@v4
         with:
