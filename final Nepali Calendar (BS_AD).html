@@ -3112,7 +3112,7 @@ $("td").addEventListener("click",syncDatePickerBoxes);
 $("pickBtn").addEventListener("click",()=>setTimeout(syncDatePickerBoxes,0));
 
 /* ---------- PWA / service worker (optional) ---------- */
-if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").then(r=>{if(r)r.update()}).catch(()=>{});
 
 /* ---------- desktop integrations (optional Tauri wrapper) ---------- */
 (function(){if(!window.__TAURI__||!window.__TAURI__.core||!window.__TAURI__.core.invoke)return;
