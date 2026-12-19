@@ -247,6 +247,11 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
   #v-reports .row,#v-reports .seg{display:none!important}
 }
 .print-only{display:none}
+.mobile-nav,.mobile-fab{display:none}
+#mobileAdd{display:none}
+.todayDash{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(120deg,var(--sf),var(--sf2));border-color:var(--bd)}
+.dash-copy{display:grid;gap:3px;min-width:0}.dash-kicker{font-size:10px;letter-spacing:.12em;font-weight:800;color:var(--ac)}#dashDate{font-size:18px;line-height:1.25}.dash-copy .hint{margin:0}.dash-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:520px){.todayDash{align-items:flex-start;flex-direction:column}.dash-actions{width:100%}.dash-actions button{flex:1}}
 .todaybar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:var(--sf);border:1px solid var(--bd);border-radius:999px;padding:6px 14px;margin:4px 0 6px;cursor:pointer;font-size:13px;box-shadow:var(--shadow);text-align:center}
 .todaybar b{font-weight:750;color:var(--ac)}
 .todaybar span{color:var(--mu)}
@@ -334,6 +339,27 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .day{transition:border-color .15s,background .15s,box-shadow .15s,transform .12s}
 @media(hover:hover){.day:hover{transform:translateY(-1px)}.mcell:hover{transform:translateY(-1px)}.mcell{transition:transform .12s,border-color .15s}}
 @media(max-width:560px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  main{padding:8px 8px 24px}
+  .topbar h1{font-size:17px}
+  .topbar .iconbtn{min-width:38px;min-height:40px;padding:0 7px}
+  .tabs{display:none!important}
+  .mobile-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:50;left:0;right:0;bottom:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--sf);border-top:1px solid var(--bd);box-shadow:0 -5px 18px rgba(0,0,0,.10)}
+  .mobile-nav button{border:0;background:transparent;min-height:54px;padding:4px 2px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--mu)}
+  .mobile-nav button span{font-size:20px;line-height:1.15}.mobile-nav button small{font-size:10px;font-weight:650}
+  .mobile-nav button.on{color:var(--ac);background:var(--sf2)}
+  .mobile-fab{display:none!important}
+  .todayDash,#todayBar{display:none!important}
+  .topbar h1{font-size:16px}.topbar>div button:first-child,.topbar>div button:nth-child(4){display:none}
+  .monthbar{grid-template-columns:42px minmax(82px,1fr) 78px 42px;gap:4px}.monthbar .iconbtn{min-width:42px;min-height:44px;font-size:22px}
+  #ms,#ys{width:100%!important;min-height:44px;padding:7px 5px;font-size:13px}
+  .calendar,.weekdays{gap:3px}.day{min-height:62px;padding:5px 4px;border-radius:9px}
+  .day b{font-size:17px}.day small{font-size:9px}
+  #mobileAdd{display:block}
+  #quickCard{padding:8px;margin-top:8px}#quickCard .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:0}
+  #quickCard .row button{min-width:0;min-height:48px;padding:5px 2px;border-radius:12px;font-size:10px;white-space:normal;line-height:1.1}
+  #quickCard>.hint{display:none}
+  .card{padding:11px;margin-top:9px}
   input,select,textarea{font-size:16px}
   .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .tabs::-webkit-scrollbar{display:none}
@@ -349,7 +375,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 }
 </style>
 </head>
-<body>
+<body class="calendar-active">
 <main>
   <div class="topbar">
     <h1><span id="appTitle">नेपाली पात्रो</span> <span id="appSub" style="color:var(--mu);font-weight:500;font-size:13px">Nepali Calendar</span></h1>
@@ -446,8 +472,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <div class="hint" id="calHint" style="text-align:center" data-en="Tap any date in the grid for a quick-entry form: income, expense, note, task, multi-day event, custom holiday, office leave or reminder." data-ne="ग्रिडको कुनै मितिमा ट्याप गर्दा छिटो प्रविष्टि फारम खुल्छ: आय, खर्च, नोट, काम, बहुदिने कार्यक्रम, आफ्नै बिदा, कार्यालय छुट्टी वा सम्झना।">Tap any date in the grid for a quick-entry form: income, expense, note, task, multi-day event, custom holiday, office leave or reminder.</div>
       <div class="hint" id="calHintDyn" style="text-align:center" hidden></div>
     </div>
+    <div class="card todayDash" id="todayDash" aria-live="polite">
+      <div class="dash-copy"><span class="dash-kicker" data-en="YOUR DAY AT A GLANCE" data-ne="आजको झलक">YOUR DAY AT A GLANCE</span><strong id="dashDate"></strong><span id="dashMeta" class="hint"></span></div>
+      <div class="dash-actions"><button type="button" id="dashAdd" class="p" data-en="＋ Add plan" data-ne="＋ योजना थप्नुहोस्">＋ Add plan</button><button type="button" id="dashPan" data-en="🕉 Panchanga" data-ne="🕉 पञ्चाङ्ग">🕉 Panchanga</button></div>
+    </div>
     <div class="card" id="quickCard">
       <div class="row" style="justify-content:center;margin-bottom:6px">
+        <button type="button" id="mobileAdd" class="p" data-en="＋ Add" data-ne="＋ थप्नुहोस्" aria-label="Quick add">＋ Add</button>
         <button id="goConv" type="button" data-en="🔄 BS ↔ AD" data-ne="🔄 बि.सं. ↔ ई.सं.">🔄 BS ↔ AD</button>
         <button id="goAge" type="button" data-en="🎂 Age" data-ne="🎂 उमेर">🎂 Age</button>
         <button id="printMonth" type="button" data-en="🖨 Print" data-ne="🖨 प्रिन्ट">🖨 Print</button>
@@ -827,6 +858,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   </div>
   <div id="printArea" aria-hidden="true"></div>
 </main>
+<nav class="mobile-nav" id="mobileNav" aria-label="Main navigation">
+  <button type="button" class="on" data-view="calendar" aria-label="Calendar"><span>📅</span><small>Calendar</small></button>
+  <button type="button" data-view="planner" aria-label="Planner"><span>📝</span><small>Planner</small></button>
+  <button type="button" data-view="panchanga" aria-label="Panchanga"><span>🕉</span><small>Patro</small></button>
+  <button type="button" data-view="settings" aria-label="More"><span>⚙</span><small>More</small></button>
+</nav>
 <div class="toastwrap" id="toasts" aria-live="polite"></div>
 <div class="qdwrap" id="quickDlg" role="dialog" aria-modal="true" aria-labelledby="qdTitle" hidden>
   <div class="qd">
@@ -1320,9 +1357,8 @@ let CV=null;
 const CV_VIEWS=["year","month","week","day"];
 function cvInit(){
   if(CV)return;
-  let v="month";
-  try{const s2=JSON.parse(localStorage.getItem("npc_cv")||'"month"');if(CV_VIEWS.indexOf(s2)>=0)v=s2}catch(e){}
-  CV=v;
+  // Always start on the full monthly grid; alternate views remain available during the session.
+  CV="month";
 }
 function cvPaint(){
   const seg=$("calSeg");if(!seg)return;
@@ -1356,7 +1392,6 @@ function cvSet(v){
   cvInit();
   if(CV_VIEWS.indexOf(v)<0)return;
   CV=v;
-  try{localStorage.setItem("npc_cv",JSON.stringify(CV))}catch(e){}
   render();syncDatePickerBoxes();
 }
 function cvWeekStart(k){const ts=bsTs(k);if(ts===null)return dk(...today);return shiftBs(k,-weekdayOf(ts))}
@@ -1518,7 +1553,7 @@ function render(){
   else if(CV==="day")renderCalDay(Ls);
   else renderCalMonth(Ls);
   $("ms").value=M;$("ys").value=Y;
-  syncTodayBar();
+  syncTodayBar();updateTodayDashboard();
   info();hol();up();upn();renderDue();updateNotifBanner();
 }
 function info(){
@@ -1898,8 +1933,10 @@ $("pkAD").onchange=()=>{const ts=parseAdInput($("pkAD").value);const b=ts===null
 /* ---------- tabs ---------- */
 function setTab(v){
   tab=v;
+  document.body.classList.toggle("calendar-active",v==="calendar");
   document.querySelectorAll(".view").forEach(x=>x.hidden=(x.id!=="v-"+v));
   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.view===v));
+  document.querySelectorAll("#mobileNav [data-view]").forEach(x=>x.classList.toggle("on",x.dataset.view===v||(x.dataset.view==="settings"&&!['calendar','planner','panchanga'].includes(v))));
   if(v==="converter")initConverter();
   if(v==="calendar")syncDatePickerBoxes();
   if(v==="planner")renderPlanner();
@@ -1913,6 +1950,8 @@ function setTab(v){
   window.scrollTo({top:0,behavior:"instant"});
 }
 $("tabs").onclick=e=>{const b=e.target.closest(".tab");if(b)setTab(b.dataset.view)};
+$("mobileNav").onclick=e=>{const b=e.target.closest("[data-view]");if(b)setTab(b.dataset.view)};
+$("mobileAdd").onclick=()=>qdOpen(SEL);
 $("gearBtn").onclick=()=>setTab("settings");
 $("printMonth").onclick=()=>printMonth();
 $("goReports").onclick=()=>setTab("reports");
@@ -2278,6 +2317,22 @@ $("budList").onclick=async e=>{
   const c=e.target.dataset.bdel;if(c===undefined)return;if(pinFinLocked()){toast(t("Unlock the privacy lock first","पहिले गोपनीयता लक खोल्नुहोस्"),"err");return}
   delete BUD[c];await putKv("npc_bud",BUD).catch(()=>{});try{localStorage.setItem("npc_bud",JSON.stringify(BUD))}catch(x){}renderBudgets();render();toast(t("Budget removed","बजेट हटाइयो"));
 };
+
+/* ---------- today dashboard ---------- */
+function updateTodayDashboard(){
+  const date=$("dashDate"),meta=$("dashMeta");if(!date||!meta)return;
+  const k=dk(...today),ts=bs2ad(...today),pm=PM[k],hn=hmap(today[0])[today[1]*100+today[2]]||[];
+  const items=itemsOn(k).filter(x=>oState(x.i,x.occ)!=="s"&&!pinHid(x.i.type));
+  const plans=items.filter(x=>["task","event","bday","leave"].includes(x.i.type));
+  date.textContent=bsPretty(k);
+  const bits=[`${adPretty(ts)} AD`,np?WDNE[weekdayOf(ts)]:WDEN[weekdayOf(ts)]];
+  if(hn.length)bits.push(hn.join(" · "));else if(pm&&pm.f)bits.push(pm.f);
+  bits.push(plans.length?`${n(plans.length)} ${t("plan(s) today","आजका योजना")}`:t("No plans yet — add one to stay on track.","आजका योजना छैनन् — व्यवस्थित रहन एउटा थप्नुहोस्।"));
+  if(pm&&pm.t)bits.push(`${t("Tithi","तिथि")}: ${pm.t}`);
+  meta.textContent=bits.join(" · ");
+}
+$("dashAdd").onclick=()=>qdOpen(today);
+$("dashPan").onclick=()=>{panShow(today);setTab("panchanga")};
 
 /* ---------- today bar ---------- */
 function syncTodayBar(){
@@ -3102,6 +3157,9 @@ function applyLang(){
   const sub=$("appSub");if(sub)sub.textContent=np?"Nepali Calendar":"Nepali Calendar";
   const ft=document.querySelector("main > .hint[style]");if(ft)ft.textContent=np?"बि.सं. २०००–२१९९ · ई.सं. १९४३–२१४३ · लोकल-फर्स्ट · तपाईंको डेटा यही ब्राउजरमा रहन्छ।":"BS 2000–2199 · AD 1943–2143 · local-first · your data stays in this browser.";
   document.querySelectorAll(".tabs .tab").forEach(b=>{const en=b.getAttribute("data-en"),ne=b.getAttribute("data-ne");if(en&&ne)b.textContent=np?ne:en});
+  const mobileLabels=np?["क्यालेन्डर","योजना","पञ्चाङ्ग","थप"]:["Calendar","Planner","Patro","More"];
+  document.querySelectorAll("#mobileNav [data-view]").forEach((b,i)=>{b.querySelector("small").textContent=mobileLabels[i];b.setAttribute("aria-label",mobileLabels[i])});
+  const fab=$("mobileAdd");if(fab){fab.setAttribute("aria-label",np?"छिटो थप्नुहोस्":"Quick add");fab.title=np?"छिटो थप्नुहोस्":"Quick add"}
   syncTodayBar();
   try{if($("privBox"))renderPriv();pinBtnPaint()}catch(e){}
   const lg=$("langBtn");if(lg){lg.textContent=np?"EN":"ने/EN";lg.title=np?"Switch to English":"नेपालीमा बदल्नुहोस्";lg.setAttribute("aria-label",np?"Switch to English":"नेपालीमा बदल्नुहोस्")}
