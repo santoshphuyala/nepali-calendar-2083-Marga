@@ -236,7 +236,7 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
   .iconbtn{padding:0 8px}
 }
 @media print{
-  .tabs,.topbar,.no-print,.seg,#toasts,.toastwrap,.todaybar,#notifBanner,.qdwrap{display:none!important}
+  .tabs,.mobile-nav,.mobile-fab,.topbar,.no-print,.seg,#toasts,.toastwrap,.todaybar,#notifBanner,.qdwrap{display:none!important}
   .pinwrap{display:none!important}
   main{max-width:none;padding:0}
   .card{box-shadow:none;break-inside:avoid}
@@ -249,6 +249,8 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2p
 .print-only{display:none}
 .mobile-nav,.mobile-fab{display:none}
 #mobileAdd{display:none}
+.more-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.more-grid button{min-height:50px;text-align:left}
+#histRecords{max-height:380px;overflow:auto}#histRecords table{min-width:590px;width:100%}
 .todayDash{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(120deg,var(--sf),var(--sf2));border-color:var(--bd)}
 .dash-copy{display:grid;gap:3px;min-width:0}.dash-kicker{font-size:10px;letter-spacing:.12em;font-weight:800;color:var(--ac)}#dashDate{font-size:18px;line-height:1.25}.dash-copy .hint{margin:0}.dash-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:520px){.todayDash{align-items:flex-start;flex-direction:column}.dash-actions{width:100%}.dash-actions button{flex:1}}
@@ -718,16 +720,41 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <section class="view" id="v-sync" hidden>
     <div class="card">
       <h2 data-en="🔄 Online Sync · Holidays &amp; Panchanga (तिथि)" data-ne="🔄 अनलाइन सिंक · बिदा र पञ्चाङ्ग (तिथि)">🔄 Online Sync · Holidays &amp; Panchanga (तिथि)</h2>
+      <p class="hint" data-en="Available source coverage: BS 1992 through the current BS year. You can sync up to 26 years per run. Calendar date navigation itself remains supported from BS 2000 onward." data-ne="स्रोतमा उपलब्ध दायरा: बि.सं. १९९२ देखि हालको बि.सं. वर्षसम्म। एक पटकमा २६ वर्षसम्म सिंक गर्न सकिन्छ। क्यालेन्डर मिति नेभिगेसन भने बि.सं. २००० देखि समर्थित छ।">Available source coverage: BS 1992 through the current BS year. You can sync up to 26 years per run. Calendar date navigation itself remains supported from BS 2000 onward.</p>
       <div class="row">
-        <div class="field" style="max-width:110px"><label for="sn_from" data-en="From BS" data-ne="सुरु बि.सं.">From BS</label><input id="sn_from" type="number" min="2000" max="2199"></div>
-        <div class="field" style="max-width:110px"><label for="sn_to" data-en="To BS" data-ne="अन्त्य बि.सं.">To BS</label><input id="sn_to" type="number" min="2000" max="2199"></div>
+        <div class="field" style="max-width:110px"><label for="sn_from" data-en="From BS" data-ne="सुरु बि.सं.">From BS</label><input id="sn_from" type="number" min="1992" max="2199"></div>
+        <div class="field" style="max-width:110px"><label for="sn_to" data-en="To BS" data-ne="अन्त्य बि.सं.">To BS</label><input id="sn_to" type="number" min="1992" max="2199"></div>
       </div>
       <div class="row"><button id="sn_go" class="p grow" data-en="Sync now" data-ne="अहिले सिंक गर्नुहोस्">Sync now</button><button id="sn_clr" class="x" data-en="Clear synced data" data-ne="सिंक डेटा मेट्नुहोस्">Clear synced data</button></div>
-      <label class="hint" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="sn_auto"> Auto-sync current + next year when the app opens (at most once a week, online only)</label>
+      <label class="hint" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="sn_auto"> Auto-sync the current BS year when the app opens (at most once a week, online only)</label>
       <div class="sbar" id="sn_bar" hidden><div id="sn_fill"></div></div>
       <div class="hint" id="sn_stat"></div>
       <div class="slog" id="sn_log"></div>
+      <div class="card" style="box-shadow:none;margin-top:12px">
+        <h3 data-en="Browse synced source records (BS 1992+)" data-ne="सिंक स्रोत रेकर्ड हेर्नुहोस् (बि.सं. १९९२+)">Browse synced source records (BS 1992+)</h3>
+        <div class="row"><select id="histYear" aria-label="Historical BS year"></select><select id="histMonth" aria-label="Historical BS month"></select><button id="histShow" type="button" class="p" data-en="Show month" data-ne="महिना देखाउनुहोस्">Show month</button></div>
+        <div id="histRecords" class="tablewrap" aria-live="polite"></div>
+        <div class="hint" data-en="This source-data browser covers imported years before 2000 as well. The main calendar and date converters still require the built-in BS 2000–2199 mapping." data-ne="यस स्रोत डेटा दृश्यले २००० अघिका आयातित वर्ष पनि देखाउँछ। मुख्य पात्रो र मिति परिवर्तकमा भने बिल्ट-इन बि.सं. २०००–२१९९ म्यापिङ आवश्यक छ।">This source-data browser covers imported years before 2000 as well. The main calendar and date converters still require the built-in BS 2000–2199 mapping.</div>
+      </div>
       <div class="hint" data-en="Tithi, festivals and holiday flags are saved in this browser’s IndexedDB so the calendar works offline afterwards. Source: S4NKALP/nepali-calendar-api on GitHub (MIT). It is not an official Government of Nepal publication: always confirm public holidays against the Nepal Gazette / Ministry of Home Affairs notice before using them for payroll, filings or deadlines." data-ne="तिथि, चाड र बिदाका झन्डा यही ब्राउजरको IndexedDB मा सुरक्षित हुन्छन्, त्यसपछि क्यालेन्डर अफलाइन चल्छ। स्रोत: GitHub मा S4NKALP/nepali-calendar-api (MIT)। यो नेपाल सरकारको आधिकारिक प्रकाशन होइन: तलब, दर्ता वा म्यादका लागि नेपाल राजपत्र / गृह मन्त्रालयको सूचनासँग पक्का गर्नुहोस्।">Tithi, festivals and holiday flags are saved in this browser’s IndexedDB so the calendar works offline afterwards. Source: S4NKALP/nepali-calendar-api on GitHub (MIT). It is not an official Government of Nepal publication: always confirm public holidays against the Nepal Gazette / Ministry of Home Affairs notice before using them for payroll, filings or deadlines.</div>
+    </div>
+  </section>
+
+  <!-- Mobile secondary navigation -->
+  <section class="view" id="v-more" hidden>
+    <div class="card">
+      <h2 data-en="More tools &amp; settings" data-ne="थप उपकरण र सेटिङ">More tools &amp; settings</h2>
+      <p class="hint" data-en="Open the rest of the calendar tools. Sync is here for quick access on mobile." data-ne="क्यालेन्डरका अन्य उपकरण खोल्नुहोस्। मोबाइलमा छिटो पहुँचका लागि सिंक यहाँ छ।">Open the rest of the calendar tools. Sync is here for quick access on mobile.</p>
+      <div class="more-grid">
+        <button type="button" data-more-view="sync" class="p">🔄 <span data-en="Sync calendar data" data-ne="क्यालेन्डर डेटा सिंक">Sync calendar data</span></button>
+        <button type="button" data-more-view="converter">🔁 <span data-en="BS ↔ AD converter" data-ne="बि.सं. ↔ ई.सं. परिवर्तक">BS ↔ AD converter</span></button>
+        <button type="button" data-more-view="holidays">🎉 <span data-en="Holidays" data-ne="बिदा">Holidays</span></button>
+        <button type="button" data-more-view="workdays">🗓 <span data-en="Workdays &amp; payroll" data-ne="कार्य दिन र तलब">Workdays &amp; payroll</span></button>
+        <button type="button" data-more-view="reports">📊 <span data-en="Reports" data-ne="प्रतिवेदन">Reports</span></button>
+        <button type="button" data-more-view="budgets">💰 <span data-en="Budgets" data-ne="बजेट">Budgets</span></button>
+        <button type="button" data-more-view="backup">💾 <span data-en="Backup &amp; export" data-ne="ब्याकअप र निर्यात">Backup &amp; export</span></button>
+        <button type="button" data-more-view="settings">⚙ <span data-en="Settings" data-ne="सेटिङ">Settings</span></button>
+      </div>
     </div>
   </section>
 
@@ -862,7 +889,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <button type="button" class="on" data-view="calendar" aria-label="Calendar"><span>📅</span><small>Calendar</small></button>
   <button type="button" data-view="planner" aria-label="Planner"><span>📝</span><small>Planner</small></button>
   <button type="button" data-view="panchanga" aria-label="Panchanga"><span>🕉</span><small>Patro</small></button>
-  <button type="button" data-view="settings" aria-label="More"><span>⚙</span><small>More</small></button>
+  <button type="button" data-view="more" aria-label="More"><span>☰</span><small>More</small></button>
 </nav>
 <div class="toastwrap" id="toasts" aria-live="polite"></div>
 <div class="qdwrap" id="quickDlg" role="dialog" aria-modal="true" aria-labelledby="qdTitle" hidden>
@@ -1567,6 +1594,7 @@ function info(){
     (pm&&pm.t?`<div>${t("Tithi","तिथि")}: <b>${esc(pm.t)}</b></div>`:"")+
     (hn.length?`<div style="color:var(--rd);font-weight:700">${hn.map(esc).join(" · ")}</div>`:"")+
     (pm&&pm.f&&!hn.includes(pm.f)?`<div style="color:var(--mu)">${esc(pm.f)}</div>`:"")+
+    (pm&&(pm.marriage||pm.bratabandha)?`<div style="color:var(--ac);font-weight:700">${pm.marriage?"💍 "+t("Marriage auspicious date","विवाह साइत"):""}${pm.marriage&&pm.bratabandha?" · ":""}${pm.bratabandha?"🪡 "+t("Bratabandha auspicious date","व्रतबन्ध साइत"):""}</div>`:"")+
     (wk?`<div style="color:var(--rd)">${t("Weekend holiday","साप्ताहिक बिदा")} (${dow===6?t("Saturday","शनिबार"):t("Sunday","आइतबार")})</div>`:"")+
     (pinFinLocked()?`<div class="sum pinmask">${pinFinLine()}</div>`:(inc||ex?`<div class="sum">${t("Income","आय")} ${rs(inc)} · ${t("Expense","खर्च")} ${rs(ex)} · ${t("Balance","बाँकी")} ${rs(inc-ex)}</div>`:""))+
     `<div class="row no-print" style="margin-top:8px"><button id="infoPan" type="button">🕉 ${t("Full panchanga","पूरा पञ्चाङ्ग")}</button><button id="infoPrint" type="button">🖨 ${t("Print month","महिना प्रिन्ट")}</button><button id="infoShare" type="button">📤 ${t("Share day","दिन सेयर")}</button></div>`+
@@ -1936,7 +1964,7 @@ function setTab(v){
   document.body.classList.toggle("calendar-active",v==="calendar");
   document.querySelectorAll(".view").forEach(x=>x.hidden=(x.id!=="v-"+v));
   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.view===v));
-  document.querySelectorAll("#mobileNav [data-view]").forEach(x=>x.classList.toggle("on",x.dataset.view===v||(x.dataset.view==="settings"&&!['calendar','planner','panchanga'].includes(v))));
+  document.querySelectorAll("#mobileNav [data-view]").forEach(x=>x.classList.toggle("on",x.dataset.view===v||(x.dataset.view==="more"&&!['calendar','planner','panchanga','more'].includes(v))));
   if(v==="converter")initConverter();
   if(v==="calendar")syncDatePickerBoxes();
   if(v==="planner")renderPlanner();
@@ -1951,6 +1979,7 @@ function setTab(v){
 }
 $("tabs").onclick=e=>{const b=e.target.closest(".tab");if(b)setTab(b.dataset.view)};
 $("mobileNav").onclick=e=>{const b=e.target.closest("[data-view]");if(b)setTab(b.dataset.view)};
+$("v-more").onclick=e=>{const b=e.target.closest("[data-more-view]");if(b)setTab(b.dataset.moreView)};
 $("mobileAdd").onclick=()=>qdOpen(SEL);
 $("gearBtn").onclick=()=>setTab("settings");
 $("printMonth").onclick=()=>printMonth();
@@ -2118,6 +2147,8 @@ function panShow(selArr){
     [t("Yoga","योग"),np?ast.yoga[1]:ast.yoga[0]],
     [t("Festival / event","चाड / घटना"),(pm&&pm.f)||hn.filter(Boolean).join(", ")||t("None listed","कुनै उल्लेख छैन")],
     [t("Public holiday","सार्वजनिक बिदा"),pm&&pm.h?t("Yes (synced)","हो (सिंक)"):(hn.length?t("Yes (from your list)","हो (तपाईंको सूचीबाट)"):t("No","होइन"))],
+    ...(pm&&pm.marriage?[[t("Marriage auspicious date","विवाह साइत"),t("Yes (source listing)","हो (स्रोत सूची)")]]:[]),
+    ...(pm&&pm.bratabandha?[[t("Bratabandha auspicious date","व्रतबन्ध साइत"),t("Yes (source listing)","हो (स्रोत सूची)")]]:[]),
     [t("Sunrise (Kathmandu)","सूर्योदय (काठमाडौं)"),sun.rise+" ("+t("approx.","अनुमानित")+")"],
     [t("Sunset (Kathmandu)","सूर्यास्त (काठमाडौं)"),sun.set+" ("+t("approx.","अनुमानित")+")"],
     [t("Solar noon","सौर्य मध्याह्न"),sun.noon],
@@ -2127,6 +2158,8 @@ function panShow(selArr){
   const rows=[];
   hn.forEach(x=>rows.push(`<li><span>🔴 ${esc(x)}</span><em>${t("holiday","बिदा")}</em></li>`));
   if(pm&&pm.f&&!hn.includes(pm.f))rows.push(`<li><span>🎉 ${esc(pm.f)}</span><em>${t("festival","चाड")}</em></li>`);
+  if(pm&&pm.marriage)rows.push(`<li><span>💍 ${t("Marriage auspicious date","विवाह साइत")}</span><em>${t("source listing","स्रोत सूची")}</em></li>`);
+  if(pm&&pm.bratabandha)rows.push(`<li><span>🪡 ${t("Bratabandha auspicious date","व्रतबन्ध साइत")}</span><em>${t("source listing","स्रोत सूची")}</em></li>`);
   const panIts=itemsOn(k),panVis=panIts.filter(x=>!pinHid(x.i.type));
   panVis.forEach(({i})=>{let tx2="";if(i.type==="txn")tx2=(i.kind==="income"?"+ ":"− ")+rs(i.amount)+(i.text?" · "+i.text:"");else tx2=i.text;rows.push(`<li><span>${esc(tx2)}</span><em>${np&&TYPE_NE[i.type]?TYPE_NE[i.type]:i.type}</em></li>`)});
   if(panIts.length>panVis.length)rows.push(`<li><span class="pinmask">🔒 ${t("Income / Expense and notes hidden by privacy lock","आय / खर्च र नोट गोपनीयता लकले लुकेको छ")}</span><em></em></li>`);
@@ -2984,23 +3017,40 @@ function renderDataSummary(){
 /* ---------- online sync ---------- */
 const okLens=v=>Array.isArray(v)&&v.length===12&&v.every(x=>Number.isInteger(x)&&x>=28&&x<=32)&&(sum(v)===365||sum(v)===366);
 const SRC=["https://raw.githubusercontent.com/S4NKALP/nepali-calendar-api/main/data/","https://cdn.jsdelivr.net/gh/S4NKALP/nepali-calendar-api@main/data/"];
+const SYNC_MIN=1992;
 const p2n=x=>{const t=[...String(x||"")].map(c=>NP.indexOf(c));return t.length&&t.every(v=>v>=0)?+t.join(""):NaN};
-async function getJson(y,m){
+const numDigits=x=>{const s=String(x||"").replace(/[०-९]/g,c=>String(NP.indexOf(c)));return [...s].filter(c=>/\d/.test(c)).join("")};
+async function getPath(path){
   let last;
-  for(const b of SRC){
-    let ac,to;
-    try{
-      ac=new AbortController();to=setTimeout(()=>ac.abort(),15000);
-      const r=await fetch(b+y+"/"+m+".json",{signal:ac.signal,cache:"no-cache"});
-      clearTimeout(to);
-      if(r.status===404)continue;
-      if(!r.ok)throw new Error("HTTP "+r.status);
-      return await r.json();
-    }catch(e){last=e}
-    finally{clearTimeout(to)}
-  }
+  for(const b of SRC){let ac,to;try{ac=new AbortController();to=setTimeout(()=>ac.abort(),15000);const r=await fetch(b+path,{signal:ac.signal,cache:"no-cache"});if(r.status===404)continue;if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}catch(e){last=e}finally{clearTimeout(to)}}
   throw last||new Error("not available");
 }
+async function getJson(y,m){return getPath(y+"/"+m+".json")}
+async function getYearJson(y){return getPath(y+".json")}
+function annualMonths(j){
+  let a=j&&((Array.isArray(j)?j:null)||j.months||j.data||j.calendar);
+  if(!a&&j&&typeof j==="object"&&Array.from({length:12},(_,i)=>String(i+1)).every(k=>j[k]))a=Array.from({length:12},(_,i)=>j[String(i+1)]);
+  if(a&&!Array.isArray(a)&&typeof a==="object")a=Object.keys(a).sort((x,y)=>+x-+y).map(k=>a[k]);
+  if(!Array.isArray(a)||a.length!==12)return null;
+  if(a.every(x=>x&&Array.isArray(x.days)))return a;
+  if(a.every(x=>x&&x.months&&Array.isArray(x.months)))return a.flatMap(x=>x.months).slice(0,12);
+  return null;
+}
+function inferMonthAd(meta,mo,bsMonth){
+  const s=String(meta&&meta.en||"");const matches=[...s.matchAll(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s*\/?\s*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)?[a-z]*[^0-9]*(\d{4})/ig)];
+  const m=matches[matches.length-1];if(!m)return null;
+  const mn={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+  const yr=+m[3],months=[mn[m[1].slice(0,3).toLowerCase()]];if(m[2])months.push(mn[m[2].slice(0,3).toLowerCase()]);
+  const first=mo.cells.get(1),day=+numDigits(first&&first.e),weekday=(+((first||{}).d)||0)-1;if(!day)return null;
+  const starts=[];for(const mm of months)for(const yy of [yr-1,yr,yr+1]){const dt=new Date(Date.UTC(yy,mm,day));if(dt.getUTCMonth()===mm&&dt.getUTCDay()===weekday)starts.push(dt.getTime())}
+  const preferred=(bsMonth+2)%12;starts.sort((a,b)=>((new Date(a).getUTCMonth()===preferred)?-1:0)-((new Date(b).getUTCMonth()===preferred)?-1:0));
+  for(const start of starts){let valid=true;for(let d=1;d<=mo.len;d++){const c=mo.cells.get(d),dt=new Date(start+(d-1)*DAY);if(!c||+numDigits(c.e)!==dt.getUTCDate()||(+c.d&&c.d!==dt.getUTCDay()+1)){valid=false;break}}
+    if(valid)return new Map(Array.from({length:mo.len},(_,i)=>[i+1,start+i*DAY]));
+  }
+  return null;
+}
+function auspDays(list){const out=new Set();(Array.isArray(list)?list:[list]).forEach(s=>{const text=String(s||"");const nums=text.match(/[०-९]+|\d+/g)||[];nums.forEach(x=>{const d=+numDigits(x);if(d>=1&&d<=32)out.add(d)})});return [...out]}
+
 function parseMonth(j){
   const a=j&&j.days;if(!Array.isArray(a))return null;
   const f=a.findIndex(c=>c&&c.n&&p2n(c.n)===1);if(f<0)return null;
@@ -3010,19 +3060,34 @@ function parseMonth(j){
   return ks.every((v,q)=>v===q+1)&&len>=28&&len<=32?{len,cells:o}:null;
 }
 async function syncYear(y){
-  const j1=await getJson(y,1);if(!j1)return {y,st:"none"};
-  const js=[j1,...await Promise.all(Array.from({length:11},(_,i)=>getJson(y,i+2)))];
-  if(js.some(j=>!j))return {y,st:"bad",msg:"some months are missing at the source"};
+  let payload=null,js=null,format="monthly";
+  try{payload=await getYearJson(y);js=annualMonths(payload);if(js)format="yearly"}catch(e){}
+  if(!js){
+    try{const first=await getJson(y,1);js=[first,...await Promise.all(Array.from({length:11},(_,i)=>getJson(y,i+2)))];}
+    catch(e){return {y,st:"none"}}
+  }
+  if(!Array.isArray(js)||js.length!==12||js.some(j=>!j))return {y,st:"bad",msg:"some months are missing at the source"};
   const ms=js.map(parseMonth);if(ms.some(x=>!x))return {y,st:"bad",msg:"unexpected file layout at the source"};
   const Ly=ms.map(x=>x.len),tot=sum(Ly);if(tot!==365&&tot!==366)return {y,st:"bad",msg:"month lengths add up to "+tot+" days"};
-  const st0=bs2ad(y,1,1);const rows=[];let bad=0;
-  const useSt=st0!==null?st0:yearStart(y);
-  ms.forEach((mo,mi)=>mo.cells.forEach((c,d)=>{const dt=new Date(useSt+(sum(Ly.slice(0,mi))+d-1)*DAY);
-    if(String(+c.e)!==String(dt.getUTCDate())||c.d!==dt.getUTCDay()+1)bad++;
-    rows.push({date:dk(y,mi+1,d),y,m:mi+1,d,ym:y*100+mi+1,ad:dt.getUTCFullYear()+"-"+pad(dt.getUTCMonth()+1)+"-"+pad(dt.getUTCDate()),wd:dt.getUTCDay(),t:String(c.t||"").trim(),f:String(c.f||"").trim(),h:c.h&&c.d!==7?1:0});
-  }));
-  if(bad)return {y,st:"bad",msg:bad+" days disagree with the AD date / weekday calculation, nothing saved"};
-  return {y,Ly,rows,tot,st0:useSt};
+  const rows=[];let bad=0,firstTs=null,marriage=0,bratabandha=0;
+  ms.forEach((mo,mi)=>{
+    const meta=js[mi].metadata||{},sourceDates=inferMonthAd(meta,mo,mi+1);
+    const md=auspDays(js[mi].marriage),bd=auspDays(js[mi].bratabandha);marriage+=md.length;bratabandha+=bd.length;
+    mo.cells.forEach((c,d)=>{
+      const sourceTs=sourceDates?sourceDates.get(d):undefined;
+      let ts=bs2ad(y,mi+1,d);
+      if(ts===null&&sourceTs!==undefined)ts=sourceTs;
+      if(ts===null){bad++;return}
+      if(sourceTs!==undefined&&sourceTs!==ts)bad++;
+      const dt=new Date(ts),sourceDay=+numDigits(c.e);
+      if(sourceDay&&sourceDay!==dt.getUTCDate())bad++;
+      if(c.d&&c.d!==dt.getUTCDay()+1)bad++;
+      if(firstTs===null&&mi===0&&d===1)firstTs=ts;
+      rows.push({date:dk(y,mi+1,d),y,m:mi+1,d,ym:y*100+mi+1,ad:dt.getUTCFullYear()+"-"+pad(dt.getUTCMonth()+1)+"-"+pad(dt.getUTCDate()),wd:dt.getUTCDay(),t:String(c.t||"").trim(),f:String(c.f||"").trim(),h:c.h?1:0,marriage:md.includes(d),bratabandha:bd.includes(d)});
+    });
+  });
+    if(bad)return {y,st:"bad",msg:bad+" days could not be matched to the source AD date/weekday; nothing saved"};
+  return {y,Ly,rows,tot,st0:firstTs,format,marriage,bratabandha};
 }
 function savePanchang(rows){
   rows.forEach(r=>PM[r.date]=r);if(!DB)return Promise.resolve();srvDirty();
@@ -3037,7 +3102,8 @@ async function runSync(a,b){
   if(SYNCING)return;
   if(!DB){slog(`<div class="err">${t("IndexedDB is not available in this browser, so synced data cannot be stored.","यो ब्राउजरमा IndexedDB उपलब्ध छैन, त्यसैले सिंक डेटा राख्न सकिँदैन।")}</div>`);return}
   if(navigator.onLine===false){slog(`<div class="err">${t("You appear to be offline. Connect to the internet and try again.","तपाईं अफलाइन देखिनुहुन्छ। इन्टरनेट जोडेर फेरि प्रयास गर्नुहोस्।")}</div>`);return}
-  a=Math.max(Y0,Math.min(Y1,parseInt(a)||today[0]));b=Math.max(Y0,Math.min(Y1,parseInt(b)||a));if(a>b)[a,b]=[b,a];
+  const sourceMax=calcToday()[0];
+  a=Math.max(SYNC_MIN,Math.min(sourceMax,parseInt(a)||today[0]));b=Math.max(SYNC_MIN,Math.min(sourceMax,parseInt(b)||a));if(a>b)[a,b]=[b,a];
   if(b-a>25){slog(`<div class="err">${t("Please sync at most 26 years at a time.","एक पटकमा बढीमा २६ वर्ष सिंक गर्नुहोस्।")}</div>`);return}
   busy(true,2);const out=[];
   try{
@@ -3046,12 +3112,13 @@ async function runSync(a,b){
       let r;try{r=await syncYear(y)}catch(e){r={y,st:"err",msg:(e&&e.name==="AbortError")?t("timed out","समय सकियो"):t("could not reach the server (offline, blocked or GitHub is down)","सर्भरमा पुग्न सकिएन (अफलाइन, रोकिएको वा GitHub बन्द)")}}
       if(r.Ly){
         const before=(OV[y]||SL[y]||lens(y)||[]).slice();
-        if(r.rows.filter(x=>x.t).length<r.tot*.95)r.rows.forEach(x=>{const o=PM[x.date];if(o){if(!x.t&&o.t)x.t=o.t;if(!x.f&&o.f)x.f=o.f;if(o.h&&!x.h)x.h=o.h}});
+        if(r.rows.filter(x=>x.t).length<r.tot*.95)r.rows.forEach(x=>{const o=PM[x.date];if(o){if(!x.t&&o.t)x.t=o.t;if(!x.f&&o.f)x.f=o.f;if(o.h&&!x.h)x.h=o.h;if(o.marriage&&!x.marriage)x.marriage=true;if(o.bratabandha&&!x.bratabandha)x.bratabandha=true}});
         const tc=r.rows.filter(x=>x.t).length,fc=r.rows.filter(x=>x.f).length,hc=r.rows.filter(x=>x.h).length,full=tc>=r.tot*.95;
         await savePanchang(r.rows);
         SL[y]=r.Ly;await putKv("npc_srclen",SL).catch(()=>{});
-        SYNC.years=SYNC.years||{};SYNC.years[y]={at:Date.now(),st:full?"full":"partial",tithi:tc,fest:fc,hol:hc,days:r.tot};SYNC.at=Date.now();await putKv("npc_sync",SYNC).catch(()=>{});
-        out.push(full?`<div class="ok">✔ ${t("BS","बि.सं.")} ${y} · ${n(r.tot)} ${t("days","दिन")} · ${n(tc)} ${t("tithi","तिथि")} · ${n(fc)} ${t("festival days","चाड दिन")} · ${n(hc)} ${t("public holidays","सार्वजनिक बिदा")}</div>`:`<div class="warn">◐ ${t("BS","बि.सं.")} ${y} · ${t("calendar saved, but tithi / festivals / holidays are not published at the source yet. Sync again later.","क्यालेन्डर सुरक्षित भयो, तर तिथि / चाड / बिदा स्रोतमा अझै प्रकाशित छैनन्। पछि फेरि सिंक गर्नुहोस्।")}</div>`);
+        const mc=r.rows.filter(x=>x.marriage).length,bc=r.rows.filter(x=>x.bratabandha).length;
+        SYNC.years=SYNC.years||{};SYNC.years[y]={at:Date.now(),st:full?"full":"partial",tithi:tc,fest:fc,hol:hc,marriage:mc,bratabandha:bc,days:r.tot,format:r.format};SYNC.at=Date.now();await putKv("npc_sync",SYNC).catch(()=>{});
+        out.push(full?`<div class="ok">✔ ${t("BS","बि.सं.")} ${y} · ${n(r.tot)} ${t("days","दिन")} · ${n(tc)} ${t("tithi","तिथि")} · ${n(fc)} ${t("festival days","चाड दिन")} · ${n(hc)} ${t("public holidays","सार्वजनिक बिदा")} · ${n(mc)} 💍 · ${n(bc)} 🪡 (${r.format})</div>`:`<div class="warn">◐ ${t("BS","बि.सं.")} ${y} · ${t("calendar saved, but tithi / festivals / holidays are not published at the source yet. Sync again later.","क्यालेन्डर सुरक्षित भयो, तर तिथि / चाड / बिदा स्रोतमा अझै प्रकाशित छैनन्। पछि फेरि सिंक गर्नुहोस्।")}</div>`);
         if(OV[y]&&OV[y].join()!==r.Ly.join())out.push(`<div class="warn">ℹ ${t("Your manual month lengths for BS","तपाईंको म्यानुअल महिना लम्बाइ बि.सं.")} ${y} ${t("differ from the source","स्रोतभन्दा फरक छ")} (${r.Ly.join(",")}). ${t("Yours are kept.","तपाईंकै राखियो।")}</div>`);
         else if(!OV[y]&&before.length&&before.join()!==r.Ly.join())out.push(`<div class="warn">ℹ ${t("Month lengths for BS","महिना लम्बाइ बि.सं.")} ${y} ${t("were corrected from the source:","स्रोतबाट सच्याइयो:")} ${before.join(",")} → ${r.Ly.join(",")}</div>`);
       }else if(r.st==="none")out.push(`<div class="warn">– ${t("BS","बि.सं.")} ${y} · ${t("not available at the source yet","स्रोतमा अझै उपलब्ध छैन")}</div>`);
@@ -3061,14 +3128,27 @@ async function runSync(a,b){
   busy(false);slog(out.join(""));render();syncStatus();renderDataSummary();
   toast(t("Sync finished — see the log below","सिंक सकियो — तलको विवरण हेर्नुहोस्"));
 }
+function renderHistoricalRecords(){
+  const el=$("histRecords"),ys=$("histYear"),ms=$("histMonth");if(!el||!ys||!ms)return;
+  const y=+ys.value,m=+ms.value,rows=Object.values(PM).filter(x=>x.y===y&&x.m===m).sort((a,b)=>a.d-b.d);
+  if(!rows.length){el.innerHTML=`<div class="hint">${t("No imported records for this month yet. Sync this BS year above.","यस महिनाका आयातित रेकर्ड छैनन्। माथिबाट यो बि.सं. वर्ष सिंक गर्नुहोस्।")}</div>`;return}
+  el.innerHTML=`<table><thead><tr><th>${t("BS day","बि.सं. दिन")}</th><th>AD</th><th>${t("Tithi","तिथि")}</th><th>${t("Festival / holiday","चाड / बिदा")}</th><th>${t("Auspicious","साइत")}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${n(r.d)}</td><td>${esc(r.ad||"—")}</td><td>${esc(r.t||"—")}</td><td>${esc([r.f,r.h?t("Public holiday","सार्वजनिक बिदा"):""].filter(Boolean).join(" · ")||"—")}</td><td>${esc([r.marriage?t("Marriage","विवाह"):"",r.bratabandha?t("Bratabandha","व्रतबन्ध"):""].filter(Boolean).join(" · ")||"—")}</td></tr>`).join("")}</tbody></table>`;
+}
+$("histShow").onclick=renderHistoricalRecords;
+$("histYear").onchange=$("histMonth").onchange=renderHistoricalRecords;
 function syncStatus(){
   const ys=Object.keys(SYNC.years||{}).map(Number).sort(),cur=calcToday()[0],stale=!SYNC.at||Date.now()-SYNC.at>30*864e5,c=SYNC.years&&SYNC.years[cur];
+  if($("histYear")&&!$("histYear").options.length){let o="";for(let y=SYNC_MIN;y<=cur;y++)o+=`<option value="${y}">${n(y)}</option>`;$("histYear").innerHTML=o;$("histYear").value=cur}
+  if($("histMonth")&&!$("histMonth").options.length){$("histMonth").innerHTML=MN.map((m,i)=>`<option value="${i+1}">${np?m[1]:m[0]}</option>`).join("");$("histMonth").value=today[1]}
+  renderHistoricalRecords();
   let h=SYNC.at?t("Last sync: ","पछिल्लो सिंक: ")+new Date(SYNC.at).toLocaleString():t("Never synced.","कहिल्यै सिंक भएको छैन।");
   if(ys.length)h+="<br>"+t("Stored: ","सुरक्षित: ")+ys.map(y=>`${t("BS","बि.सं.")} ${y} ${SYNC.years[y].st==="full"?"✔":"◐"}`).join(" · ")+"  "+t("(◐ = calendar only, tithi/festivals not published yet)","(◐ = क्यालेन्डर मात्र, तिथि/चाड अझै प्रकाशित छैन)");
   if(stale||!c||c.st!=="full")h+=`<br><b style="color:var(--rd)">${t("Sync recommended","सिंक सिफारिस गरिन्छ")}</b>`;
-  $("sn_stat").innerHTML=h;$("sn_auto").checked=!!AUTO;if(!$("sn_from").value){$("sn_from").value=cur;$("sn_to").value=Math.min(cur+1,Y1)}
+  $("sn_stat").innerHTML=h;$("sn_auto").checked=!!AUTO;
+  [$("sn_from"),$("sn_to")].forEach(x=>{if(x){x.min=SYNC_MIN;x.max=cur}});
+  if(!$("sn_from").value){$("sn_from").value=cur;$("sn_to").value=cur}
 }
-function autoSync(){if(AUTO&&DB&&navigator.onLine!==false&&(!SYNC.at||Date.now()-SYNC.at>7*864e5))runSync(today[0],Math.min(today[0]+1,Y1))}
+function autoSync(){if(AUTO&&DB&&navigator.onLine!==false&&(!SYNC.at||Date.now()-SYNC.at>7*864e5))runSync(today[0],today[0])}
 $("sn_go").onclick=()=>runSync($("sn_from").value,$("sn_to").value);
 $("sn_auto").onchange=async e=>{AUTO=e.target.checked;try{localStorage.setItem("npc_auto",JSON.stringify(AUTO))}catch(x){}await putKv("npc_auto",AUTO).catch(()=>{})};
 $("sn_clr").onclick=async()=>{if(!confirm(t("Remove all downloaded tithi, festivals, holidays and month lengths from this browser? Your own entries stay.","यही ब्राउजरबाट सबै डाउनलोड गरिएको तिथि, चाड, बिदा र महिना लम्बाइ हटाउने? तपाईंका आफ्ना प्रविष्टि रहन्छन्।")))return;
