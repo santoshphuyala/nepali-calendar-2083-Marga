@@ -785,7 +785,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         <button id="srvRestore" data-en="Restore latest" data-ne="पछिल्लो पुनर्स्थापना">Restore latest</button>
       </div>
       <div class="row" style="margin-top:8px"><input id="srvUrl" class="grow" placeholder="http://127.0.0.1:8777" aria-label="Backup server address" data-arien="Backup server address" data-arine="ब्याकअप सर्भर ठेगाना" spellcheck="false" inputmode="url" style="font-size:13px"></div>
-      <div class="hint" data-en="Run <code>python server.py</code> in the app folder to enable this — every entry and setting is then saved automatically to the backups/ folder (keeps the newest 60). Works only while the server is running; the app itself stays fully offline otherwise." data-ne="सर्भर ब्याकअप सक्षम गर्न एप फोल्डरमा <code>python server.py</code> चलाउनुहोस् — सबै प्रविष्टि र सेटिङहरू स्वतः backups/ फोल्डरमा सुरक्षित हुन्छन् (नवीनतम ६० राखिन्छ)। सर्भर चलिरहेको बेलामा मात्र काम गर्छ; एप बाँकी समय पूर्ण अफलाइन रहन्छ।">Run <code>python server.py</code> in the app folder to enable this — every entry and setting is then saved automatically to the backups/ folder (keeps the newest 60). Works only while the server is running; the app itself stays fully offline otherwise.</div>
+      <div class="row" style="margin-top:8px"><input id="srvToken" class="grow" type="password" autocomplete="off" placeholder="Backup token" aria-label="Backup server token" data-arien="Backup server token" data-arine="ब्याकअप सर्भर टोकन" spellcheck="false" style="font-size:13px"></div>
+      <div class="hint" data-en="Run <code>python server.py</code> in the app folder. It prints a random token; enter that token above (never in the URL). Only public app files are served and backup APIs require the token. Unlock the privacy lock before server/file backups so hidden entries are never copied in plaintext. Works only while the server is running; the app itself stays fully offline otherwise." data-ne="एप फोल्डरमा <code>python server.py</code> चलाउनुहोस्। यसले रैंडम टोकन छाप्छ; माथि त्यो टोकन राख्नुहोस् (URL मा नराख्नुहोस्)। सार्वजनिक एप फाइल मात्र सर्भ हुन्छ र ब्याकअप API लाई टोकन चाहिन्छ। लुकाइएका प्रविष्टि plaintextमा नजाओस् भनेर सर्भर/फाइल ब्याकअप अघि गोपनीयता लक खोल्नुहोस्। सर्भर चलिरहेको बेलामा मात्र काम गर्छ।">Run <code>python server.py</code> in the app folder. It prints a random token; enter that token above (never in the URL). Only public app files are served and backup APIs require the token. Unlock the privacy lock before server/file backups so hidden entries are never copied in plaintext. Works only while the server is running; the app itself stays fully offline otherwise.</div>
     </div>
     <div class="card">
       <h2 data-en="🔁 Auto file backup" data-ne="🔁 स्वतः फाइल ब्याकअप">🔁 Auto file backup</h2>
@@ -862,6 +863,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <h2 data-en="🔔 Notifications &amp; reminders" data-ne="🔔 सूचना र सम्झना">🔔 Notifications &amp; reminders</h2>
       <div id="notifStat" class="hint" style="margin-top:0"></div>
       <div class="row" style="margin-top:8px"><button id="notifAsk" class="p" data-en="Enable notifications" data-ne="सूचना सक्रिय गर्नुहोस्">Enable notifications</button><button id="notifTest" data-en="Send test" data-ne="परीक्षण पठाउनुहोस्">Send test</button></div>
+      <div class="row" style="margin-top:8px"><button id="notifSettings" hidden data-en="Notification settings" data-ne="सूचना सेटिङ">Notification settings</button><button id="notifAlarms" hidden data-en="Alarms &amp; reminders" data-ne="अलार्म र सम्झना">Alarms &amp; reminders</button></div>
       <div class="cardhead" style="margin-top:10px"><h3 style="margin:0" data-en="Notification history" data-ne="सूचना इतिहास">Notification history</h3><button id="notifClear" class="x no-print" data-en="Clear" data-ne="खाली गर्नुहोस्">Clear</button></div>
       <div id="notifList"></div>
     </div>
@@ -872,6 +874,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <div class="card">
       <h2 data-en="Display" data-ne="देखाउने">Display</h2>
       <label class="hint" style="display:flex;gap:8px;align-items:center;margin-top:0"><input type="checkbox" id="setTodayBar" checked> Show today’s date bar at the top</label>
+      <label id="autostartRow" class="hint" hidden style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="setAutostart"> Start hidden at Windows sign-in (system tray only)</label>
     </div>
     <div class="card">
       <h2 data-en="About &amp; supported range" data-ne="बारे र समर्थित दायरा">About &amp; supported range</h2>
@@ -909,8 +912,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 <!-- Local Excel library (downloaded by the app's build/setup; if missing, Excel buttons explain what to do) -->
 <script src="xlsx.full.min.js" defer></script>
+<!-- Cordova injects this file into native builds; browsers simply ignore the missing optional script. -->
+<script src="cordova.js"></script>
 <script>
-/* The app is written as a classic script so it also opens from file://; it exposes a small API on window for testing. */
+/* The app is written as a classic script so it also opens from file://; it exposes calendar helpers and the app API for testing. */
 (function(){
 "use strict";
 const S=("243432221213 334333212122 334432212122 343432221123 243432221213 334333212122 334432212122 343432221123 333433122113 334333212122 "+
@@ -1106,7 +1111,7 @@ function occList(i,fromK,toK){
   return out}
 function reidx(){BD={};RECI=[];IT.forEach(i=>{(BD[i.date]=BD[i.date]||[]).push(i);if(itemRec(i))RECI.push(i)})}
 /* ---------- privacy / PIN lock: optionally mask income, expense and notes ---------- */
-const PIN_ITER=400;
+const PIN_ITER=100000;
 const PIN={conf:null,unlocked:false,open:false,mode:"enter",buf:"",first:"",err:"",tries:0,until:0,next:""};
 function pinSha(msg){
   const pr=[];for(let x=2;pr.length<64;x++){let ok=true;for(let d2=2;d2*d2<=x;d2++)if(x%d2===0){ok=false;break}if(ok)pr.push(x)}
@@ -1132,32 +1137,54 @@ function pinSha(msg){
   }
   return H.map(x=>("00000000"+x.toString(16)).slice(-8)).join("");
 }
+function pinThrottleLoad(){
+  try{const v=JSON.parse(localStorage.getItem("npc_pin_throttle")||"null");if(v&&+v.until>Date.now()){PIN.tries=+v.tries||0;PIN.until=+v.until||0}else{PIN.tries=0;PIN.until=0}}catch(e){PIN.tries=0;PIN.until=0}
+}
+function pinThrottleSave(){try{localStorage.setItem("npc_pin_throttle",JSON.stringify({tries:PIN.tries,until:PIN.until}))}catch(e){}}
+function pinSuccess(){PIN.tries=0;PIN.until=0;pinThrottleSave()}
+function pinWrong(){
+  PIN.tries++;PIN.buf="";
+  if(PIN.tries>=5){PIN.until=Date.now()+30000;PIN.tries=0;PIN.err=t("Too many wrong attempts. Wait 30 seconds.","धेरै गलत प्रयास। ३० सेकेन्ड पर्खनुहोस्।")}
+  else PIN.err=t("Wrong PIN. Attempts left: ","गलत PIN। बाँकी प्रयास: ")+(5-PIN.tries);
+  pinThrottleSave();pinRender();
+}
+async function pinDerive(pw,salt,iterations){
+  if(!window.crypto||!window.crypto.subtle||typeof TextEncoder==="undefined")return null;
+  try{
+    const enc=new TextEncoder(),material=await window.crypto.subtle.importKey("raw",enc.encode(String(pw)),"PBKDF2",false,["deriveBits"]);
+    const bits=await window.crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode("npcal::"+salt),iterations:iterations||PIN_ITER,hash:"SHA-256"},material,256);
+    return Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,"0")).join("");
+  }catch(e){return null}
+}
 function pinLoad(){
   let c=null;
   try{c=JSON.parse(localStorage.getItem("npc_pin")||"null")}catch(e){}
   if(!c||typeof c!=="object"||typeof c.hash!=="string"||!c.hash){PIN.conf=null;PIN.unlocked=false;return}
-  PIN.conf={hash:c.hash,salt:String(c.salt||"npcal"),len:Math.min(8,Math.max(4,parseInt(c.len,10)||4)),hideIncome:c.hideIncome!==false,hideNote:c.hideNote!==false,autolock:c.autolock!==false};
-  PIN.unlocked=!PIN.conf.autolock;
+  PIN.conf={hash:c.hash,salt:String(c.salt||"npcal"),len:Math.min(8,Math.max(4,parseInt(c.len,10)||4)),kdf:c.kdf||"legacy",iter:+c.iter||400,hideIncome:c.hideIncome!==false,hideNote:c.hideNote!==false,autolock:c.autolock!==false};
+  PIN.unlocked=!PIN.conf.autolock;pinThrottleLoad();
 }
 function pinSave(){
   if(!PIN.conf)return;
   try{localStorage.setItem("npc_pin",JSON.stringify(PIN.conf))}catch(e){}
 }
 function pinClear(){
-  PIN.conf=null;PIN.unlocked=false;
-  try{localStorage.removeItem("npc_pin")}catch(e){}
+  PIN.conf=null;PIN.unlocked=false;PIN.tries=0;PIN.until=0;
+  try{localStorage.removeItem("npc_pin");localStorage.removeItem("npc_pin_throttle")}catch(e){}
 }
-function pinSetHash(pw){
-  const old=PIN.conf,sal=Math.random().toString(36).slice(2,10)+Date.now().toString(36);
-  let h=sal+"::"+pw;
-  for(let i=0;i<PIN_ITER;i++)h=pinSha(h);
-  PIN.conf={hash:h,salt:sal,len:pw.length,hideIncome:old?old.hideIncome:true,hideNote:old?old.hideNote:true,autolock:old?old.autolock:true};
+async function pinSetHash(pw){
+  const old=PIN.conf,sal=(window.crypto&&window.crypto.getRandomValues?Array.from(window.crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,"0")).join(""):Math.random().toString(36).slice(2,10)+Date.now().toString(36));
+  let h=await pinDerive(pw,sal,PIN_ITER),kdf="pbkdf2-v1",iter=PIN_ITER;
+  if(!h){h=sal+"::"+pw;for(let i=0;i<400;i++)h=pinSha(h);kdf="legacy";iter=400}
+  PIN.conf={hash:h,salt:sal,len:pw.length,kdf,iter,hideIncome:old?old.hideIncome:true,hideNote:old?old.hideNote:true,autolock:old?old.autolock:true};
 }
-function pinCheck(pw){
-  if(!PIN.conf)return false;
-  let h=PIN.conf.salt+"::"+pw;
-  for(let i=0;i<PIN_ITER;i++)h=pinSha(h);
-  return h===PIN.conf.hash;
+async function pinCheck(pw){
+  if(!PIN.conf||Date.now()<PIN.until)return false;
+  if(PIN.conf.kdf==="pbkdf2-v1"){
+    const h=await pinDerive(pw,PIN.conf.salt,PIN.conf.iter||PIN_ITER);return h===PIN.conf.hash;
+  }
+  let h=PIN.conf.salt+"::"+pw;for(let i=0;i<(PIN.conf.iter||400);i++)h=pinSha(h);
+  if(h===PIN.conf.hash){await pinSetHash(pw);pinSave();return true}
+  return false;
 }
 function pinHid(ty){return !!(PIN.conf&&!PIN.unlocked&&((ty==="txn"&&PIN.conf.hideIncome)||(ty==="note"&&PIN.conf.hideNote)))}
 function pinHiddenAny(){return !!(PIN.conf&&!PIN.unlocked&&(PIN.conf.hideIncome||PIN.conf.hideNote))}
@@ -1189,6 +1216,7 @@ function pinRefresh(){
   try{if(tab==="budgets"&&BUDINIT)renderBudgets();if(tab==="reports")renderReports();if(tab==="panchanga")initPan(true);if(tab==="backup")renderDataSummary()}catch(e){}
   try{if(qdIsOpen())qdRender()}catch(e){}
   try{pinFilterOpts()}catch(e){}
+  queueNativeSync();
 }
 function pinLock(){
   if(!PIN.conf)return;
@@ -1221,7 +1249,7 @@ function pinRender(){
     `<div class="pad">${padKeys.map(k2=>k2==="clr"?`<button type="button" class="pdclr" data-pinkey="clr">${t("Clear","मेट्नुहोस्")}</button>`:k2==="ok"?`<button type="button" class="pdok" data-pinkey="ok" aria-label="${t("Confirm","पक्का")}">✓</button>`:`<button type="button" data-pinkey="${k2}">${n(k2)}</button>`).join("")}</div>`+
     `<div class="row" style="margin-top:8px"><button type="button" id="pinCancel">${t("Cancel","रद्द")}</button></div>`;
 }
-function pinSubmit(){
+async function pinSubmit(){
   const m=PIN.mode,b=PIN.buf;
   if(Date.now()<PIN.until){pinRender();return}
   if(m==="set"){
@@ -1230,14 +1258,14 @@ function pinSubmit(){
   }
   if(m==="confirm"){
     if(b!==PIN.first){PIN.mode="set";PIN.first="";PIN.buf="";PIN.err=t("PINs did not match. Try again.","PIN मिलेन। फेरि प्रयास गर्नुहोस्।");pinRender();return}
-    pinSetHash(b);pinSave();
+    await pinSetHash(b);pinSave();pinSuccess();
     PIN.unlocked=false;PIN.open=false;if($("pinDlg"))$("pinDlg").hidden=true;if(!qdIsOpen())document.body.style.overflow="";
     toast(t("PIN set — income/expense and notes are hidden.","PIN राखियो — आय/खर्च र नोट लुके।"));
     pinRefresh();return;
   }
   if(m==="current"){
-    if(pinCheck(b)){
-      PIN.buf="";PIN.err="";PIN.tries=0;
+    if(await pinCheck(b)){
+      pinSuccess();PIN.buf="";PIN.err="";
       if(PIN.next==="remove"){
         pinClear();PIN.open=false;if($("pinDlg"))$("pinDlg").hidden=true;if(!qdIsOpen())document.body.style.overflow="";
         toast(t("PIN removed — nothing is hidden now.","PIN हटाइयो — अब केही लुक्दैन।"));
@@ -1245,33 +1273,27 @@ function pinSubmit(){
       }
       PIN.mode="set";PIN.first="";pinRender();return;
     }
-    PIN.tries++;PIN.buf="";
-    if(PIN.tries>=5){PIN.until=Date.now()+30000;PIN.tries=0;PIN.err=t("Too many wrong attempts. Wait 30 seconds.","धेरै गलत प्रयास। ३० सेकेन्ड पर्खनुहोस्।")}
-    else PIN.err=t("Wrong PIN. Attempts left: ","गलत PIN। बाँकी प्रयास: ")+(5-PIN.tries);
-    pinRender();return;
+    pinWrong();return;
   }
-  if(pinCheck(b)){
-    PIN.unlocked=true;PIN.tries=0;PIN.buf="";PIN.err="";PIN.open=false;
+  if(await pinCheck(b)){
+    pinSuccess();PIN.unlocked=true;PIN.buf="";PIN.err="";PIN.open=false;
     if($("pinDlg"))$("pinDlg").hidden=true;if(!qdIsOpen())document.body.style.overflow="";
     toast(t("Unlocked","खुल्यो"));pinRefresh();return;
   }
-  PIN.tries++;PIN.buf="";
-  if(PIN.tries>=5){PIN.until=Date.now()+30000;PIN.tries=0;PIN.err=t("Too many wrong attempts. Wait 30 seconds.","धेरै गलत प्रयास। ३० सेकेन्ड पर्खनुहोस्।")}
-  else PIN.err=t("Wrong PIN. Attempts left: ","गलत PIN। बाँकी प्रयास: ")+(5-PIN.tries);
-  pinRender();
+  pinWrong();
 }
-function pinKey(k){
+async function pinKey(k){
   if(!PIN.open)return;
   if(Date.now()<PIN.until){PIN.err=t("Too many attempts. Wait ","धेरै गलत प्रयास। पर्खनुहोस्: ")+Math.ceil((PIN.until-Date.now())/1000)+"s";pinRender();return}
   if(k==="del"){PIN.buf=PIN.buf.slice(0,-1);PIN.err="";pinRender();return}
   if(k==="clr"){PIN.buf="";PIN.err="";pinRender();return}
-  if(k==="ok"){pinSubmit();return}
+  if(k==="ok"){await pinSubmit();return}
   if(!/^[0-9]$/.test(k))return;
   const fixedLen=(PIN.mode==="enter"||PIN.mode==="current")&&PIN.conf&&PIN.conf.len?PIN.conf.len:PIN.mode==="confirm"&&PIN.first?PIN.first.length:0;
   const max=fixedLen||6;
   if(PIN.buf.length<max)PIN.buf+=k;
   PIN.err="";
-  if(fixedLen&&PIN.buf.length===fixedLen){pinRender();pinSubmit();return}
+  if(fixedLen&&PIN.buf.length===fixedLen){pinRender();await pinSubmit();return}
   pinRender();
 }
 function renderPriv(){
@@ -1297,7 +1319,7 @@ function itemsOn(k){
   IT.forEach(i=>{if(seen.has(i.id)||!isSpan(i))return;if(occAt(i,k)){out.push({i,occ:k});seen.add(i.id)}});
   return out}
 function oState(i,k){const v=OCC[i.id+"@"+k];if(v)return v;return (k===i.date&&i.done)?"d":""}
-function oSet(i,k,v){const kk=i.id+"@"+k;if(v)OCC[kk]=v;else delete OCC[kk];if(k===i.date&&(i.type==="task"||i.type==="shop")){i.done=v==="d";putIt(i).catch(()=>{})}sv("npc_occ",OCC)}
+function oSet(i,k,v){const kk=i.id+"@"+k;if(v)OCC[kk]=v;else delete OCC[kk];if(k===i.date&&(i.type==="task"||i.type==="shop")){i.done=v==="d";putIt(i).catch(()=>{})}sv("npc_occ",OCC);queueNativeSync()}
 function budgetAlerts(exp){const out=[];Object.keys(BUD).forEach(c=>{const lim=+BUD[c];if(!(lim>0))return;const sp=exp[c]||0;if(sp>lim)out.push(t("⚠ "+catName(c)+" over by ","⚠ "+catName(c)+" बजेटभन्दा ")+rs(sp-lim)+t(" over"," बढी"));else if(sp>=lim*.9&&sp>0)out.push(catName(c)+" "+Math.round(sp/lim*100)+"% "+t("used","प्रयोग"))});return out}
 function catSpend(y,m){const Ls=lens(y);const exp={},inc={};if(!Ls)return {exp,inc};for(let d=1;d<=Ls[m-1];d++)itemsOn(dk(y,m,d)).forEach(({i,occ})=>{if(i.type!=="txn"||oState(i,occ)==="s")return;const c=cleanCat(i.cat)||"Other";const tgt=i.kind==="income"?inc:exp;tgt[c]=(tgt[c]||0)+i.amount});return {exp,inc}}
 
@@ -1328,14 +1350,17 @@ function writeTx(store,fn){
     }catch(e){no(e)}
   });
 }
-const putIt=o=>writeTx("items",st=>st.put(o));
-const delIt=id=>writeTx("items",st=>st.delete(id));
-const putKv=(k,v)=>{srvDirty();return writeTx("kv",st=>st.put({k,v}))};
+const putIt=o=>{queueNativeSync();return writeTx("items",st=>st.put(o))};
+const delIt=id=>{queueNativeSync();return writeTx("items",st=>st.delete(id))};
+const putKv=(k,v)=>{srvDirty();try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}return writeTx("kv",st=>st.put({k,v}))};
 async function addItem(o){
   if(o&&o.endDate!==undefined&&o.endDate!==null){const k0=parseBs(bsStr(o.endDate));if(k0===null||k0<=o.date)delete o.endDate}
   if(DB){const id=await new Promise((ok,no)=>{try{const t=DB.transaction("items","readwrite");const r=t.objectStore("items").add(o);t.oncomplete=()=>ok(r.result);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)}catch(e){no(e)}});o.id=id}
-  else{o.id=Date.now()+Math.random();toast(t("Storage unavailable — this entry is not saved past this session.","भण्डारण उपलब्ध छैन — यो प्रविष्टि यो सत्रभन्दा बाहिर सुरक्षित हुँदैन।"),"err",5000)}
-  IT.push(o);srvDirty();return o;
+  else{
+    let id=Date.now();while(IT.some(x=>Number(x.id)===id))id++;
+    o.id=id;toast(t("Storage unavailable — this entry is not saved past this session.","भण्डारण उपलब्ध छैन — यो प्रविष्टि यो सत्रभन्दा बाहिर सुरक्षित हुँदैन।"),"err",5000)
+  }
+  IT.push(o);srvDirty();queueNativeSync();return o;
 }
 async function init(){
   try{
@@ -1528,13 +1553,13 @@ function renderCalDay(Ls){
     its.forEach(({i,occ})=>{
       const st=oState(i,occ),rec=itemRec(i);
       const meta=[qdTypeLabel(i.type)];
-      if(i.time&&(i.type==="task"||i.type==="event"))meta.push(n(i.time));
+      if(i.time&&(i.type==="task"||i.type==="event"))meta.push(esc(n(i.time)));
       if(i.type==="txn"&&i.cat)meta.push(esc(catName(i.cat)));
       if((i.type==="event"||i.type==="leave")&&isSpan(i))meta.push("↔ "+n(bsStr(i.date))+" → "+n(bsStr(i.endDate)));
       if(rec&&i.type!=="bday")meta.push("↻ "+esc(recLabel(rec)));
       if(st==="d")meta.push(t("done","सम्पन्न"));
       if(st==="s")meta.push(t("skipped","छोडिएको"));
-      h+=`<button type="button" class="da" data-dedit="${i.id}"><s style="background:${IC[i.type]}"></s><div><b class="${st==="d"||st==="s"?"dn":""}">${esc(cvShort({i,occ}))}</b><em>${meta.join(" · ")}</em></div></button>`;
+      h+=`<button type="button" class="da" data-dedit="${esc(i.id)}"><s style="background:${IC[i.type]}"></s><div><b class="${st==="d"||st==="s"?"dn":""}">${esc(cvShort({i,occ}))}</b><em>${meta.join(" · ")}</em></div></button>`;
     });
   }else if(hidN){
     h+=pinLockedRow(t("Income / Expense and notes","आय / खर्च र नोट"),hidN);
@@ -1640,16 +1665,16 @@ function tyUi(){
   if($("endD"))$("endD").hidden=!(v==="event"||v==="leave");
 }
 function itemRow(i,occ,actions){
-  if(pinHid(i.type))return `<li data-id="${i.id}" data-occ="${occ}"><span style="flex:1;min-width:0" class="pinmask">🔒 ${esc(qdTypeLabel(i.type))} ${t("hidden","लुकाइएको")}</span><span class="itembtns"><button type="button" class="x" data-pinunlock="1" title="${t("Unlock","खोल्नुहोस्")}" aria-label="${t("Unlock","खोल्नुहोस्")}">🔓</button></span></li>`;
+  if(pinHid(i.type))return `<li data-id="${esc(i.id)}" data-occ="${esc(occ)}"><span style="flex:1;min-width:0" class="pinmask">🔒 ${esc(qdTypeLabel(i.type))} ${t("hidden","लुकाइएको")}</span><span class="itembtns"><button type="button" class="x" data-pinunlock="1" title="${t("Unlock","खोल्नुहोस्")}" aria-label="${t("Unlock","खोल्नुहोस्")}">🔓</button></span></li>`;
   const st=oState(i,occ),rec=itemRec(i);
-  const chip=(s,style)=>`<span class="chip"${style||""}>${s}</span>`;
+  const chip=(s,style)=>`<span class="chip"${style||""}>${esc(s)}</span>`;
   let main="";
   if(i.type==="txn")main=`<span style="color:${i.kind==="income"?"var(--ok)":"var(--rd)"}${st==="s"?";text-decoration:line-through;opacity:.55":""}">${i.kind==="income"?"+":"−"} ${rs(i.amount)}${i.text?" · "+esc(i.text):""}</span>${i.cat?chip(catName(i.cat)):""}`;
   else if(i.type==="note")main=`<span>${esc(i.text)}</span>`;
   else if(i.type==="bday")main=`<span>🎂 ${esc(i.text)} <em>${t("every year","हरेक वर्ष")}</em></span>`;
-  else if(i.type==="event")main=`<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${i.time?n(i.time)+" ":""}📌 ${esc(i.text)}</span>`;
+  else if(i.type==="event")main=`<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${i.time?esc(n(i.time))+" ":""}📌 ${esc(i.text)}</span>`;
   else if(i.type==="leave")main=`<span>🏖 ${esc(i.text)||t("Office leave","कार्यालय छुट्टी")}</span>`;
-  if(i.type==="task"||i.type==="shop")main=`<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input type="checkbox" data-tg="${i.id}" data-occ="${occ}" ${st==="d"?"checked":""} aria-label="${t("Mark done","सम्पन्न भयो")}" class="selchk"><span class="${st==="d"?"dn":st==="s"?"dn":""}">${i.time?n(i.time)+" ":""}${esc(i.text)}</span>${i.tag?chip(esc(i.tag)):""}</span>`;
+  if(i.type==="task"||i.type==="shop")main=`<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input type="checkbox" data-tg="${esc(i.id)}" data-occ="${esc(occ)}" ${st==="d"?"checked":""} aria-label="${t("Mark done","सम्पन्न भयो")}" class="selchk"><span class="${st==="d"?"dn":st==="s"?"dn":""}">${i.time?esc(n(i.time))+" ":""}${esc(i.text)}</span>${i.tag?chip(i.tag):""}</span>`;
   if((i.type==="task"||i.type==="event")&&i.remind)main+=`<em>⏰ ${n(i.remind)}d</em>`;
   const chips=[];
   if((i.type==="event"||i.type==="leave")&&isSpan(i)){chips.push(`<span class="chip">↔ ${n(bsStr(i.date))} → ${n(bsStr(i.endDate))}</span>`);chips.push(spanChip(i))}
@@ -1657,12 +1682,12 @@ function itemRow(i,occ,actions){
   if(occ!==i.date&&rec)chips.push(`<span class="chip">${t("from","देखि")} ${n(bsStr(i.date))}</span>`);
   if(st==="s")chips.push(`<span class="chip">${t("skipped","छोडिएको")}</span>`);
   const b=[];
-  if(rec&&i.type!=="bday"&&st!=="s"&&occ!==undefined)b.push(`<button class="x" data-skip="${i.id}" data-occ="${occ}" title="${t("Skip this date","यो मिति छोड्नुहोस्")}" aria-label="${t("Skip this date","यो मिति छोड्नुहोस्")}">⊘</button>`);
+  if(rec&&i.type!=="bday"&&st!=="s"&&occ!==undefined)b.push(`<button class="x" data-skip="${esc(i.id)}" data-occ="${esc(occ)}" title="${t("Skip this date","यो मिति छोड्नुहोस्")}" aria-label="${t("Skip this date","यो मिति छोड्नुहोस्")}">⊘</button>`);
   if(actions){
-    b.push(`<button class="x" data-edit="${i.id}" title="${t("Edit","सम्पादन")}" aria-label="${t("Edit","सम्पादन")}">✏</button>`);
-    b.push(`<button class="x" data-del="${i.id}" aria-label="${t("Delete entry","प्रविष्टि मेट्नुहोस्")}" title="${t("Delete","मेट्नुहोस्")}">✕</button>`);
+    b.push(`<button class="x" data-edit="${esc(i.id)}" title="${t("Edit","सम्पादन")}" aria-label="${t("Edit","सम्पादन")}">✏</button>`);
+    b.push(`<button class="x" data-del="${esc(i.id)}" aria-label="${t("Delete entry","प्रविष्टि मेट्नुहोस्")}" title="${t("Delete","मेट्नुहोस्")}">✕</button>`);
   }
-  return `<li data-id="${i.id}" data-occ="${occ}"><span style="flex:1;min-width:0">${main} ${chips.join(" ")}</span><span class="itembtns">${b.join("")}</span></li>`;
+  return `<li data-id="${esc(i.id)}" data-occ="${esc(occ)}"><span style="flex:1;min-width:0">${main} ${chips.join(" ")}</span><span class="itembtns">${b.join("")}</span></li>`;
 }
 $("info").onchange=e=>{
   const x=e.target;
@@ -1686,11 +1711,12 @@ $("info").onclick=async e=>{
     const it=IT.find(i=>String(i.id)===x.dataset.edit);if(it){if(pinHid(it.type)){toast(t("Unlock the privacy lock first","पहिले गोपनीयता लक खोल्नुहोस्"),"err");return}EDIT=it;info();if($("tx")&&$("tx").scrollIntoView)$("tx").scrollIntoView({behavior:"smooth",block:"center"})}return;
   }
   if(x.dataset.del){
-    const id=+x.dataset.del;const dit=IT.find(i=>i.id===id);if(dit&&pinHid(dit.type)){toast(t("Unlock the privacy lock first","पहिले गोपनीयता लक खोल्नुहोस्"),"err");return}
-    IT=IT.filter(i=>i.id!==id);
-    Object.keys(OCC).forEach(k=>{if(k.startsWith(id+"@"))delete OCC[k]});
-    try{await delIt(id)}catch(z){}
-    if(EDIT&&String(EDIT.id)===String(id))EDIT=null;
+    const id=x.dataset.del,dit=IT.find(i=>String(i.id)===id);if(!dit)return;
+    if(pinHid(dit.type)){toast(t("Unlock the privacy lock first","पहिले गोपनीयता लक खोल्नुहोस्"),"err");return}
+    IT=IT.filter(i=>String(i.id)!==id);
+    Object.keys(OCC).forEach(k=>{if(k.startsWith(dit.id+"@"))delete OCC[k]});
+    try{await delIt(dit.id)}catch(z){}
+    if(EDIT&&String(EDIT.id)===id)EDIT=null;
     sv("npc_occ",OCC);render();toast(t("Entry deleted","प्रविष्टि मेटियो"));return;
   }
   if(x.id!=="ad")return;
@@ -1852,7 +1878,7 @@ function qdRender(){
       else if(i.type==="shop")lb=`🛒 ${esc(i.text)}`;
       else lb=`${esc(i.text)}`;
       const rg=(i.type==="event"||i.type==="leave")&&isSpan(i)?` <span class="chip">↔ ${n(bsStr(i.date))} → ${n(bsStr(i.endDate))}</span>`:"";
-      return `<li><span>${lb}${rg} <span class="chip">${esc(qdTypeLabel(i.type))}</span></span><span class="itembtns"><button type="button" class="x" data-qdedit="${i.id}" title="${t("Edit","सम्पादन")}" aria-label="${t("Edit","सम्पादन")}">✏</button><button type="button" class="x" data-qddel="${i.id}" title="${t("Delete","मेट्नुहोस्")}" aria-label="${t("Delete","मेट्नुहोस्")}">✕</button></span></li>`;
+      return `<li><span>${lb}${rg} <span class="chip">${esc(qdTypeLabel(i.type))}</span></span><span class="itembtns"><button type="button" class="x" data-qdedit="${esc(i.id)}" title="${t("Edit","सम्पादन")}" aria-label="${t("Edit","सम्पादन")}">✏</button><button type="button" class="x" data-qddel="${esc(i.id)}" title="${t("Delete","मेट्नुहोस्")}" aria-label="${t("Delete","मेट्नुहोस्")}">✕</button></span></li>`;
     }).join("")+`</ul>`;
   }
   if(dayHidN)h+=pinLockedRow(t("Income / Expense and notes","आय / खर्च र नोट"),dayHidN);
@@ -2447,7 +2473,7 @@ function applyFilter(){
     const sel=CHK.has(String(i.id))?" checked":"";
     const lbl=i.type==="txn"?`<span style="color:${i.kind==="income"?"var(--ok)":"var(--rd)"}">${i.kind==="income"?"+":"−"} ${rs(i.amount)}${i.text?" · "+esc(i.text):""}</span>${i.cat?`<span class="chip">${esc(catName(i.cat))}</span>`:""}`:`<span class="${i.done?"dn":""}">${esc(i.text)}</span>${i.tag?`<span class="chip">${esc(i.tag)}</span>`:""}`;
     const rec=itemRec(i);
-    return `<li data-id="${i.id}"><input type="checkbox" class="selchk" data-sel="${i.id}"${sel} aria-label="${t("Select","छान्नुहोस्")}"><span style="flex:1;cursor:pointer" data-go="${i.date}">${lbl} ${rec&&i.type!=="bday"?`<span class="rc">↻ ${recLabel(rec)}</span>`:""}</span><em>${isSpan(i)?n(bsStr(i.date))+" → "+n(bsStr(i.endDate)):n(bsStr(i.date))} · ${np&&TYPE_NE[i.type]?TYPE_NE[i.type]:i.type}</em><span class="itembtns"><button class="x" data-edit="${i.id}" aria-label="${t("Edit","सम्पादन")}" title="${t("Edit","सम्पादन")}">✏</button><button class="x" data-del="${i.id}" aria-label="${t("Delete","मेट्नुहोस्")}" title="${t("Delete","मेट्नुहोस्")}">✕</button></span></li>`;
+    return `<li data-id="${esc(i.id)}"><input type="checkbox" class="selchk" data-sel="${esc(i.id)}"${sel} aria-label="${t("Select","छान्नुहोस्")}"><span style="flex:1;cursor:pointer" data-go="${i.date}">${lbl} ${rec&&i.type!=="bday"?`<span class="rc">↻ ${recLabel(rec)}</span>`:""}</span><em>${isSpan(i)?n(bsStr(i.date))+" → "+n(bsStr(i.endDate)):n(bsStr(i.date))} · ${np&&TYPE_NE[i.type]?TYPE_NE[i.type]:i.type}</em><span class="itembtns"><button class="x" data-edit="${esc(i.id)}" aria-label="${t("Edit","सम्पादन")}" title="${t("Edit","सम्पादन")}">✏</button><button class="x" data-del="${esc(i.id)}" aria-label="${t("Delete","मेट्नुहोस्")}" title="${t("Delete","मेट्नुहोस्")}">✕</button></span></li>`;
   }).join("")}</ul>${VIS.length>300?`<div class="hint">${t("Showing first 300 entries","पहिलो ३०० प्रविष्टि देखाइएको")}</div>`:""}`:`<div class="hint">${t("No entries match these filters.","यी फिल्टरसँग कुनै प्रविष्टि मेल खाँदैन।")}</div>`;
   const dt=$("bulkTo");if(dt&&!dt.value)dt.value=adStr(dk(...today));
 }
@@ -2588,16 +2614,19 @@ function up(){
   });
   list.sort((p,q)=>p.k-q.k||p.time.localeCompare(q.time));
   const a=list.slice(0,20);
-  el.innerHTML=a.length?a.map(x=>`<li data-go="${x.k}" style="cursor:pointer"><span style="${x.k<tk?"color:var(--rd)":""}">${n(bsStr(x.k))} ${x.time?n(x.time):""} · ${esc(x.text)}${x.rec?' <span class="rc">↻</span>':""}</span></li>`).join(""):`<li><span>${t("No pending tasks","कुनै बाँकी काम छैन")}</span></li>`;
+  el.innerHTML=a.length?a.map(x=>`<li data-go="${x.k}" style="cursor:pointer"><span style="${x.k<tk?"color:var(--rd)":""}">${n(bsStr(x.k))} ${x.time?esc(n(x.time)):""} · ${esc(x.text)}${x.rec?' <span class="rc">↻</span>':""}</span></li>`).join(""):`<li><span>${t("No pending tasks","कुनै बाँकी काम छैन")}</span></li>`;
 }
 $("upl").onclick=e=>{const li=e.target.closest("li");if(li&&li.dataset.go){const k=+li.dataset.go;Y=Math.floor(k/10000);M=Math.floor(k/100)%100;SEL=[Y,M,k%100];setTab("calendar");render()}};
 const NF=new Set();
 function saveNotifHist(){
   NOTIF=NOTIF.slice(0,120);
-  try{localStorage.setItem("npc_notif",JSON.stringify(NOTIF))}catch(e){}
-  const fr=[...FIRED].slice(-400);try{localStorage.setItem("npc_fired",JSON.stringify(fr))}catch(e){}
-  try{localStorage.setItem("npc_snooze",JSON.stringify(SNOOZE))}catch(e){}
-  try{localStorage.setItem("npc_last",JSON.stringify(LAST))}catch(e){}
+  const fr=[...FIRED].slice(-400);
+  /* Keep both storage backends current; IndexedDB is loaded after the
+     localStorage defaults during startup. */
+  putKv("npc_notif",NOTIF).catch(()=>{});
+  putKv("npc_fired",fr).catch(()=>{});
+  putKv("npc_snooze",SNOOZE).catch(()=>{});
+  putKv("npc_last",LAST).catch(()=>{});
 }
 function pushHist(o){NOTIF.unshift(Object.assign({at:Date.now()},o));saveNotifHist();renderNotifHist();updateNotifBanner()}
 function fireNotif(i,key,title,body,occK){
@@ -2605,7 +2634,9 @@ function fireNotif(i,key,title,body,occK){
   NF.add(key);FIRED.add(key);
   const nr={id:i.id,key,title,body,occ:occK||i.date,type:i.type};
   pushHist(nr);
-  try{if(window.Notification&&Notification.permission==="granted")new Notification(title,{body,tag:key})}catch(e){}
+  if(nativePlugin()){
+    if(!nativeKnownKeys.has(String(key)))nativeNotify(title,body,key).then(ok=>{if(!ok)try{if(window.Notification&&Notification.permission==="granted")new Notification(title,{body,tag:key})}catch(e){}});
+  }else try{if(window.Notification&&Notification.permission==="granted")new Notification(title,{body,tag:key})}catch(e){}
   return true;
 }
 function remindEntriesToday(){return IT.filter(i=>i.remind>0&&(i.type==="task"))}
@@ -2667,7 +2698,7 @@ function dueList(){
 function renderDue(){
   const el=$("dueCard"),ul=$("dueList");if(!el||!ul)return;
   const dl=dueList();el.hidden=!dl.length;if(!dl.length)return;
-  ul.innerHTML=dl.slice(0,12).map(({i,occ,sn})=>`<li><span><b>${esc(i.text)}</b>${i.tag?` <span class="chip">${esc(i.tag)}</span>`:""}<br><em>${n(bsStr(occ))}${i.time?" · "+n(i.time):""}</em></span><span class="itembtns"><button data-done="${i.id}" data-occ="${occ}">✔ ${t("Done","भयो")}</button><button data-snooze="${i.id}" data-occ="${occ}" data-min="10">+10m</button><button data-snooze="${i.id}" data-occ="${occ}" data-min="60">+1h</button><button data-snooze="${i.id}" data-occ="${occ}" data-min="1440">${t("Tomorrow","भोलि")}</button></span></li>`).join("");
+  ul.innerHTML=dl.slice(0,12).map(({i,occ,sn})=>`<li><span><b>${esc(i.text)}</b>${i.tag?` <span class="chip">${esc(i.tag)}</span>`:""}<br><em>${n(bsStr(occ))}${i.time?" · "+esc(n(i.time)):""}</em></span><span class="itembtns"><button data-done="${esc(i.id)}" data-occ="${esc(occ)}">✔ ${t("Done","भयो")}</button><button data-snooze="${esc(i.id)}" data-occ="${esc(occ)}" data-min="10">+10m</button><button data-snooze="${esc(i.id)}" data-occ="${esc(occ)}" data-min="60">+1h</button><button data-snooze="${esc(i.id)}" data-occ="${esc(occ)}" data-min="1440">${t("Tomorrow","भोलि")}</button></span></li>`).join("");
 }
 $("dueList").onclick=e=>{
   const b=e.target.closest("button");if(!b)return;
@@ -2678,7 +2709,7 @@ $("dueList").onclick=e=>{
 };
 function snooze(it,occ,min){
   const kk=it.id+"@"+occ;const cur=SNOOZE[kk]||{n:0};
-  SNOOZE[kk]={at:Date.now()+min*60000,n:(cur.n||0)+1};
+  SNOOZE[kk]={at:Date.now()+min*60000,n:(cur.n||0)+1};queueNativeSync();
   pushHist({id:it.id,key:"snooze-"+kk+"-"+(cur.n||0),title:"⏰ "+t("Snoozed","स्थगित"),body:it.text+" · +"+min+" min",occ,type:it.type});
   saveNotifHist();renderDue();toast(t("Snoozed for ","स्थगित: ")+min+t(" min"," मिनेट"));
 }
@@ -2688,6 +2719,7 @@ function renderNotifHist(){
   renderNotifStat();
 }
 function permState(){
+  if(nativePlugin()&&nativePermission!=="unknown")return nativePermission;
   if(!("Notification" in window)||!window.Notification)return "unsupported";
   return Notification.permission;
 }
@@ -2710,17 +2742,21 @@ function updateNotifBanner(){
 }
 $("notifBannerAsk").onclick=askPerm;
 $("notifBannerClose").onclick=()=>{BANNER_OFF=true;updateNotifBanner()};
-function askPerm(){
+async function askPerm(){
+  if(nativePlugin()){const granted=await nativeRequestPermission();toast(granted?t("Notifications enabled","सूचना सक्रिय भयो"):t("Notifications blocked","सूचना रोकियो"),granted?undefined:"err");return}
   if(!window.Notification||!Notification.requestPermission){toast(t("Notifications are not available in this browser","यो ब्राउजरमा सूचना उपलब्ध छैन"));updateNotifBanner();renderNotifStat();return}
   Notification.requestPermission().then(p=>{updateNotifBanner();renderNotifStat();if(p==="granted")toast(t("Notifications enabled","सूचना सक्रिय भयो"));else if(p==="denied")toast(t("Notifications blocked","सूचना रोकियो"),"err")}).catch(()=>{});
 }
 $("notifAsk").onclick=()=>askPerm();
-$("notifTest").onclick=()=>{
-  const title=t("🔔 Test notification","🔔 परीक्षण सूचना"),body=t("Reminders are working.","सम्झना ठीक छ।");
-  pushHist({id:0,key:"test"+Date.now(),title,body,type:"test"});
-  try{if(window.Notification&&Notification.permission==="granted")new Notification(title,{body})}catch(e){}
+$("notifTest").onclick=async()=>{
+  const title=t("🔔 Test notification","🔔 परीक्षण सूचना"),body=t("Reminders are working.","सम्झना ठीक छ।"),key="test"+Date.now();
+  pushHist({id:0,key,title,body,type:"test"});
+  const native=nativePlugin()?await nativeNotify(title,body,key):false;
+  if(!native)try{if(window.Notification&&Notification.permission==="granted")new Notification(title,{body})}catch(e){}
   toast(t("Test added to history","परीक्षण इतिहासमा थपियो"));
 };
+if($("notifSettings"))$("notifSettings").onclick=async()=>{if(!nativePlugin())return;await nativeReady;const p=nativePlugin();if(p&&p.openNotificationSettings)await p.openNotificationSettings()};
+if($("notifAlarms"))$("notifAlarms").onclick=async()=>{if(!nativePlugin())return;await nativeReady;const p=nativePlugin();if(p&&p.openAlarmSettings)await p.openAlarmSettings()};
 $("notifClear").onclick=()=>{NOTIF=[];saveNotifHist();renderNotifHist();toast(t("History cleared","इतिहास मेटियो"))};
 function tick(){
   const check=()=>{
@@ -2732,6 +2768,79 @@ function tick(){
   };
   checkReminders(true);check();setInterval(check,20000);
 }
+
+/* ---------- Cordova local notifications (lock-screen capable) ---------- */
+let nativePermission="unknown",nativeSyncing=false,nativeSyncTimer=0;
+function queueNativeSync(){clearTimeout(nativeSyncTimer);nativeSyncTimer=setTimeout(()=>syncNativeReminders(),500)}
+const nativeKnownKeys=new Set();
+function nativePlugin(){
+  const p=window.LocalNotifications||(window.cordova&&window.cordova.plugins&&window.cordova.plugins.notification&&window.cordova.plugins.notification.local);
+  return p&&typeof p.schedule==="function"?p:null;
+}
+const nativeReady=new Promise(resolve=>{
+  if(!window.cordova){resolve(false);return}
+  let done=false;const finish=()=>{if(done)return;done=true;resolve(!!nativePlugin())};
+  document.addEventListener("deviceready",finish,{once:true});setTimeout(finish,1500);
+});
+function nativeId(key){let h=2166136261;for(let i=0;i<String(key).length;i++){h^=String(key).charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0)%2147483000+1}
+function nativeDate(k,time){
+  if(k===null||k===undefined)return null;const ts=bsTs(k);if(ts===null)return null;const u=new Date(ts),parts=/^(\d{1,2}):(\d{2})/.exec(String(time||"")),h=parts?+parts[1]:0,m=parts?+parts[2]:0;
+  if(h>23||m>59)return null;return new Date(u.getUTCFullYear(),u.getUTCMonth(),u.getUTCDate(),h,m,0,0);
+}
+function nativeOptions(id,title,text,key,at){
+  return{id:nativeId(id),title:String(title||"Nepali Calendar"),text:String(text||""),trigger:{at},data:{npcal:true,key:String(key)},
+    androidLockscreen:true,androidChannelId:"calendar_reminders",androidChannelName:"Calendar reminders",
+    androidChannelDescription:"Task, event and birthday reminders",androidChannelImportance:"IMPORTANCE_HIGH",
+    androidChannelEnableVibration:true,androidAllowWhileIdle:true,androidAlarmType:"RTC_WAKEUP",sound:"default",androidAutoCancel:true};
+}
+async function refreshNativePermission(){
+  const p=nativePlugin();if(!p||typeof p.hasPermission!=="function")return false;
+  try{nativePermission=await p.hasPermission()?"granted":"denied";["notifSettings","notifAlarms"].forEach(id=>{const el=$(id);if(el)el.hidden=false});renderNotifStat();updateNotifBanner();return nativePermission==="granted"}catch(e){nativePermission="denied";return false}
+}
+async function nativeRequestPermission(){
+  const p=nativePlugin();if(!p)return false;
+  try{await nativeReady;const plugin=nativePlugin();if(!plugin)return false;const granted=await plugin.requestPermission();nativePermission=granted?"granted":"denied";renderNotifStat();updateNotifBanner();if(granted)await syncNativeReminders();return granted}catch(e){nativePermission="denied";return false}
+}
+async function nativeNotify(title,body,key){
+  const p=nativePlugin();if(!p)return false;
+  try{await nativeReady;const plugin=nativePlugin();if(!plugin)return false;const granted=await plugin.hasPermission();nativePermission=granted?"granted":"denied";if(!granted)return false;
+    await plugin.schedule(nativeOptions(key,title,body,key,new Date(Date.now()+1000)));return true}catch(e){return false}
+}
+async function syncNativeReminders(){
+  if(nativeSyncing)return;nativeSyncing=true;
+  try{
+    if(!nativePlugin())return;await nativeReady;const p=nativePlugin();if(!p)return;
+    const granted=await p.hasPermission();nativePermission=granted?"granted":"denied";if(!granted){renderNotifStat();updateNotifBanner();return}
+    /* Only cancel records owned by this app; never clear unrelated alarms. */
+    const scheduled=await p.getScheduled(),owned=[];
+    (Array.isArray(scheduled)?scheduled:[]).forEach(n=>{
+      let data=n.data;try{if(typeof data==="string")data=JSON.parse(data)}catch(e){data=null}
+      if((data&&data.npcal===true)||nativeKnownKeys.has(String(n.key||n.id)))owned.push(n.id);
+    });
+    if(owned.length)await p.cancel(owned);nativeKnownKeys.clear();
+    const now=Date.now(),current=dk(...today),horizon=shiftBs(current,400),candidates=[];
+    IT.forEach(i=>{
+      if(pinHid(i.type)||(!i.remind&&i.type!=="bday"&&i.type!=="event"))return;
+      let occurrences=itemRec(i)?occList(i,current,horizon):(i.date>=current?[i.date]:[]);
+      occurrences.slice(0,16).forEach(occ=>{
+        if(oState(i,occ)==="d"||(i.skip&&i.skip.indexOf(occ)>=0))return;
+        const at=nativeDate(shiftBs(occ,-(i.remind||0)),i.time);if(!at||at.getTime()<now-60000)return;
+        const rd=shiftBs(occ,-(i.remind||0));let key;
+        if(i.type==="event")key=i.id+"@"+i.date+"@"+rd+"@ev";
+        else if(i.type==="bday")key=i.id+"@"+occ+"@bday";
+        else key=i.id+"@"+occ+"@"+rd+(i.time?"@"+i.time:"@d");
+        candidates.push({key,at,i,occ});
+      });
+    });
+    candidates.sort((a,b)=>a.at-b.at);const batch=candidates.slice(0,450);
+    if(batch.length)await p.schedule(batch.map(x=>nativeOptions(x.key,"🔔 "+t("Reminder","सम्झना"),x.i.text+(x.i.time?" · "+x.i.time:"")+" · "+bsStr(x.occ),x.key,x.at)));
+    batch.forEach(x=>nativeKnownKeys.add(x.key));renderNotifStat();updateNotifBanner();
+  }catch(e){/* Browser/in-app reminders remain available if native scheduling fails. */}
+  finally{nativeSyncing=false}
+}
+nativeReady.then(ok=>{if(ok){refreshNativePermission().then(syncNativeReminders)}});
+document.addEventListener("resume",()=>{refreshNativePermission().then(syncNativeReminders)});
+setInterval(()=>{if(nativePlugin())syncNativeReminders()},300000);
 
 /* ---------- sharing, ICS export and printing ---------- */
 function dayShareText(k){
@@ -2836,7 +2945,7 @@ function buildICS(o){
   const addAlarm=rem=>{if(!rem)return;L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Reminder","TRIGGER:-P"+rem+"D","END:VALARM")};
   const ev=(uid,sum,desc,startTs,rrule,endTs,rem)=>{
     if(startTs===null||!Number.isFinite(startTs))return;
-    L.push("BEGIN:VEVENT","UID:"+uid+"@nepali-calendar","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+icsDate(startTs),"DTEND;VALUE=DATE:"+icsDate(endTs!==undefined&&endTs!==null?endTs:startTs+DAY));
+    L.push("BEGIN:VEVENT","UID:"+icsEsc(uid)+"@nepali-calendar","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+icsDate(startTs),"DTEND;VALUE=DATE:"+icsDate(endTs!==undefined&&endTs!==null?endTs:startTs+DAY));
     if(rrule)L.push("RRULE:"+rrule);
     L.push("SUMMARY:"+icsEsc(sum));if(desc)L.push("DESCRIPTION:"+icsEsc(desc));addAlarm(rem);L.push("END:VEVENT");
   };
@@ -2911,7 +3020,7 @@ function printMonth(y,m){
     const evs=its.filter(x=>!pinHid(x.i.type)).map(x=>{
       const i=x.i;let s="";
       if(i.type==="txn")s=(i.kind==="income"?"+":"−")+i.amount+(i.text?" "+i.text:"");
-      else s=(i.type==="task"&&oState(i,d)==="d"?"✓ ":"")+i.text;
+      else s=(i.type==="task"&&oState(i,dk(y,m,d))==="d"?"✓ ":"")+i.text;
       return esc(String(s).slice(0,42));
     });
     cells.push(`<td class="${wk?"we":""}${hn.length?" hol":""}"><span class="pd">${d}</span> <span class="pa">${dt.getUTCDate()} ${AM[dt.getUTCMonth()]}</span>${pm&&pm.t?`<span class="pt">${esc(pm.t)}</span>`:""}${hn.length?`<span class="ph">${esc(hn.join(", "))}</span>`:""}${evs.length?`<span class="pe">${evs.join("; ")}</span>`:""}</td>`);
@@ -2923,6 +3032,167 @@ function printMonth(y,m){
   html=`<h2 style="font-size:20px">${esc(MN[m-1][0])} ${y} BS · ${esc(MN[m-1][1])} ${n(y)}</h2><div style="font-size:12px">Nepali Calendar · BS ${y} · ${len} days</div><table class="pcal"><thead><tr>${wdEN.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table><div class="phlist"><h3 style="font-size:14px;margin:10px 0 4px">Holidays in BS ${y}</h3><table><thead><tr><th>BS date</th><th>AD date</th><th>Holiday</th></tr></thead><tbody>${hl||'<tr><td colspan="3">No holidays</td></tr>'}</tbody></table></div><div style="font-size:10px;color:#555;margin-top:8px">Printed ${esc(new Date().toLocaleString())} · Verify official holidays with the Nepal Gazette / Ministry of Home Affairs.</div>`;
   printHTML(html);
 }
+/* ---------- complete, PIN-aware backup snapshots ---------- */
+const BACKUP_VERSION=5;
+const BACKUP_DEVICE_KEYS=new Set(["npc_pin","npc_pin_throttle","npc_srvtoken","npc_srvurl"]);
+const BACKUP_PRIVATE_STATE=new Set(["npc_occ","npc_bud","npc_notif","npc_snooze","npc_fired","npc_last","npc_notes"]);
+const backupKey=k=>typeof k==="string"&&k.indexOf("npc_")===0&&!BACKUP_DEVICE_KEYS.has(k)&&!["__proto__","constructor","prototype"].includes(k);
+const backupRecord=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{};
+const backupDict=()=>Object.create(null);
+const backupCopy=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v));
+function backupPayload(j){return j&&j.data&&typeof j.data==="object"&&!Array.isArray(j.data)?j.data:j}
+function backupEnvelope(kind,data){return{app:"npcal",kind,version:BACKUP_VERSION,savedAt:new Date().toISOString(),data}}
+async function backupData(partial){
+  const locked=pinHiddenAny();
+  /* Server and file backups are all-or-nothing. A locked privacy mask must
+     never silently turn into a plaintext backup of hidden entries. */
+  if(locked&&!partial)throw new Error("PRIVACY_LOCKED");
+  const items=(locked?IT.filter(i=>!pinHid(i.type)):IT).map(i=>backupCopy(i)).filter(Boolean),kv=backupDict(),ls=backupDict();
+  if(DB){try{(await rq(txStore("kv").getAll())).forEach(e=>{if(backupKey(e.k)&&!(locked&&BACKUP_PRIVATE_STATE.has(e.k)))kv[e.k]=backupCopy(e.v)})}catch(e){}}
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(backupKey(k)&&!(locked&&BACKUP_PRIVATE_STATE.has(k)))ls[k]=localStorage.getItem(k)}}catch(e){}
+  const state={npc_hol:H,npc_len:OV,npc_srclen:SL,npc_sync:SYNC,npc_auto:AUTO,npc_occ:OCC,npc_bud:BUD,npc_notif:NOTIF,npc_snooze:SNOOZE,npc_fired:[...FIRED],npc_last:LAST,npc_tb:SHOWBAR};
+  Object.keys(state).forEach(k=>{
+    if(locked&&BACKUP_PRIVATE_STATE.has(k))return;
+    /* localStorage is written synchronously by the app; IndexedDB may still
+       contain the previous value while an asynchronous write is in flight. */
+    if(ls[k]!==undefined){try{kv[k]=JSON.parse(ls[k])}catch(e){kv[k]=backupCopy(state[k])}}
+    else if(kv[k]===undefined){kv[k]=backupCopy(state[k]);ls[k]=JSON.stringify(kv[k])}
+    else ls[k]=JSON.stringify(kv[k]);
+  });
+  return{items,holidays:backupCopy(H),lengths:backupCopy(OV),srcLengths:backupCopy(SL),panchang:backupCopy(Object.values(PM)),kv,ls};
+}
+function backupKv(d){
+  const out=backupDict(),ls=backupRecord(d.ls);
+  Object.keys(ls).forEach(k=>{if(!backupKey(k))return;try{out[k]=JSON.parse(ls[k])}catch(e){out[k]=ls[k]}});
+  if(d.kv&&typeof d.kv==="object"&&!Array.isArray(d.kv))Object.keys(d.kv).forEach(k=>{if(backupKey(k))out[k]=backupCopy(d.kv[k])});
+  const fields={holidays:"npc_hol",lengths:"npc_len",srcLengths:"npc_srclen",sync:"npc_sync",auto:"npc_auto",occ:"npc_occ",bud:"npc_bud",notif:"npc_notif",snooze:"npc_snooze",fired:"npc_fired",last:"npc_last",showbar:"npc_tb"};
+  Object.keys(fields).forEach(f=>{if(d[f]!==undefined)out[fields[f]]=backupCopy(d[f])});
+  return out;
+}
+function backupLs(d,kv){
+  const out=backupDict(),ls=backupRecord(d.ls);
+  Object.keys(ls).forEach(k=>{if(backupKey(k))out[k]=String(ls[k])});
+  Object.keys(kv).forEach(k=>{out[k]=JSON.stringify(kv[k])});
+  return out;
+}
+function cleanPanchangRows(rows){
+  if(!Array.isArray(rows))return[];
+  return rows.filter(r=>r&&Number.isInteger(r.date)&&parseBs(bsStr(r.date))!==null).map(r=>({date:r.date,y:Math.floor(r.date/10000),m:Math.floor(r.date/100)%100,d:r.date%100,ym:Math.floor(r.date/100),ad:String(r.ad||""),wd:+r.wd||0,t:String(r.t||""),f:String(r.f||""),h:r.h?1:0,marriage:!!r.marriage,bratabandha:!!r.bratabandha}));
+}
+function applyBackupState(kv){
+  if(kv.npc_hol&&typeof kv.npc_hol==="object"&&!Array.isArray(kv.npc_hol))H=kv.npc_hol;
+  if(kv.npc_len&&typeof kv.npc_len==="object"&&!Array.isArray(kv.npc_len))OV=kv.npc_len;
+  if(kv.npc_srclen&&typeof kv.npc_srclen==="object"&&!Array.isArray(kv.npc_srclen))SL=kv.npc_srclen;
+  if(kv.npc_sync&&typeof kv.npc_sync==="object"&&!Array.isArray(kv.npc_sync))SYNC=kv.npc_sync;
+  if(kv.npc_auto!==undefined)AUTO=!!kv.npc_auto;
+  if(kv.npc_occ&&typeof kv.npc_occ==="object"&&!Array.isArray(kv.npc_occ))OCC=kv.npc_occ;
+  if(kv.npc_bud&&typeof kv.npc_bud==="object"&&!Array.isArray(kv.npc_bud))BUD=kv.npc_bud;
+  if(Array.isArray(kv.npc_notif))NOTIF=kv.npc_notif;
+  if(kv.npc_snooze&&typeof kv.npc_snooze==="object"&&!Array.isArray(kv.npc_snooze))SNOOZE=kv.npc_snooze;
+  if(Array.isArray(kv.npc_fired))FIRED=new Set(kv.npc_fired);
+  if(kv.npc_last!==undefined)LAST=+kv.npc_last||0;
+  if(kv.npc_tb!==undefined)SHOWBAR=kv.npc_tb!==false;
+  if(kv.npc_np!==undefined)np=!!kv.npc_np;
+  if(kv.npc_dg!==undefined)dg=!!kv.npc_dg;
+  if(typeof kv.npc_theme==="string")theme=kv.npc_theme;
+}
+async function importBackupData(d){
+  if(!d||typeof d!=="object"||!Array.isArray(d.items))throw new Error("INVALID_BACKUP");
+  const locked=pinHiddenAny(),items=locked?d.items.filter(i=>i&&!pinHid(i.type)):d.items;
+  const idMap=new Map(),c=await merge(items,idMap),kv=backupKv(d);
+  if(locked)BACKUP_PRIVATE_STATE.forEach(k=>delete kv[k]);
+  remapBackupState(kv,idMap);mergeBackupState(kv);
+  const ls=backupLs(d,kv);if(locked)BACKUP_PRIVATE_STATE.forEach(k=>delete ls[k]);
+  const pan=cleanPanchangRows(d.panchang);
+  for(const k of Object.keys(kv)){try{localStorage.setItem(k,JSON.stringify(kv[k]))}catch(e){}await putKv(k,kv[k]).catch(()=>{})}
+  for(const k of Object.keys(ls)){if(kv[k]===undefined)try{localStorage.setItem(k,ls[k])}catch(e){}}
+  if(pan.length)await savePanchang(pan);else if(Array.isArray(d.panchang))PM={};
+  applyBackupState(kv);if(Array.isArray(d.panchang))PM=Object.fromEntries(pan.map(r=>[r.date,r]));
+  return{count:c,state:Object.keys(kv).length,panchang:pan.length};
+}
+function remapBackupKey(key,idMap){
+  const text=String(key);
+  /* Legacy IDs may themselves contain '@'. Prefer the longest known ID so
+     references remain intact instead of splitting at the first separator. */
+  const old=[...idMap.keys()].filter(id=>text===id||text.startsWith(id+"@"))
+    .sort((a,b)=>b.length-a.length)[0];
+  if(old!==undefined)return String(idMap.get(old))+text.slice(old.length);
+  const at=text.indexOf("@"),prefix=at<0?text:text.slice(0,at),mapped=idMap.get(prefix)||prefix;
+  return mapped+(at<0?"":text.slice(at));
+}
+function remapBackupIds(value,idMap){
+  if(Array.isArray(value))return value.map(v=>typeof v==="string"?remapBackupKey(v,idMap):remapBackupIds(v,idMap));
+  if(!value||typeof value!=="object")return value;
+  const out=backupDict();Object.keys(value).forEach(k=>{out[remapBackupKey(k,idMap)]=remapBackupIds(value[k],idMap)});return out;
+}
+function remapBackupNotifications(value,idMap){
+  if(!Array.isArray(value))return value;
+  return value.filter(entry=>entry&&typeof entry==="object"&&!Array.isArray(entry)).map(entry=>{
+    const out=backupDict();Object.keys(entry).forEach(k=>{out[k]=entry[k]});
+    if(idMap.has(String(entry.id)))out.id=idMap.get(String(entry.id));
+    if(typeof entry.key==="string")out.key=remapBackupKey(entry.key,idMap);
+    return out;
+  });
+}
+function remapBackupState(kv,idMap){
+  ["npc_occ","npc_snooze","npc_fired"].forEach(k=>{if(kv[k]!==undefined)kv[k]=remapBackupIds(kv[k],idMap)});
+  if(kv.npc_notif!==undefined)kv.npc_notif=remapBackupNotifications(kv.npc_notif,idMap);
+  return kv;
+}
+function mergeBackupState(kv){
+  /* Merge imports retain unrelated device history. A backup snapshot still
+     replaces settings and full restores use replaceBackupData instead. */
+  if(kv.npc_occ!==undefined){
+    if(!kv.npc_occ||typeof kv.npc_occ!=="object"||Array.isArray(kv.npc_occ))delete kv.npc_occ;
+    else kv.npc_occ=Object.assign(backupDict(),backupRecord(OCC),kv.npc_occ);
+  }
+  if(kv.npc_snooze!==undefined){
+    if(!kv.npc_snooze||typeof kv.npc_snooze!=="object"||Array.isArray(kv.npc_snooze))delete kv.npc_snooze;
+    else kv.npc_snooze=Object.assign(backupDict(),backupRecord(SNOOZE),kv.npc_snooze);
+  }
+  if(kv.npc_fired!==undefined){
+    if(!Array.isArray(kv.npc_fired))delete kv.npc_fired;
+    else kv.npc_fired=[...new Set([...FIRED,...kv.npc_fired].map(String))];
+  }
+  if(kv.npc_notif!==undefined){
+    if(!Array.isArray(kv.npc_notif))delete kv.npc_notif;
+    else{
+      const byKey=new Map();let anonymous=0;
+      [...NOTIF,...kv.npc_notif].forEach(entry=>{
+        if(!entry||typeof entry!=="object"||Array.isArray(entry))return;
+        const key=entry.key===undefined?"anonymous-"+(++anonymous):String(entry.key);
+        byKey.set(key,entry);
+      });
+      kv.npc_notif=[...byKey.values()].sort((a,b)=>(+b.at||0)-(+a.at||0)).slice(0,120);
+    }
+  }
+  return kv;
+}
+async function replaceBackupData(d){
+  if(!d||typeof d!=="object"||!Array.isArray(d.items))throw new Error("INVALID_BACKUP");
+  if(pinHiddenAny())throw new Error("PRIVACY_LOCKED");
+  let kv=backupKv(d),pan=cleanPanchangRows(d.panchang),used=new Set(),idMap=new Map(),next=Date.now(),rows=[];
+  const fresh=()=>{while(used.has(String(next)))next++;return next++};
+  d.items.forEach(raw=>{
+    const o=normalizeItem(raw);if(!o)return;
+    const old=o.id;let id=typeof old==="string"&&/^\d+$/.test(old)?+old:old;
+    if(typeof id!=="number"||!Number.isSafeInteger(id)||id<=0||used.has(String(id)))id=fresh();
+    o.id=id;used.add(String(id));rows.push(o);
+    if(old!==undefined&&old!==null&&(typeof old!=="number"||String(old)!==String(id)))idMap.set(String(old),id);
+  });
+  remapBackupState(kv,idMap);
+  const ls=backupLs(d,kv);ls.npc_occ=JSON.stringify(kv.npc_occ||{});ls.npc_snooze=JSON.stringify(kv.npc_snooze||{});ls.npc_fired=JSON.stringify(kv.npc_fired||[]);ls.npc_notif=JSON.stringify(kv.npc_notif||[]);
+  if(DB){await new Promise((ok,no)=>{try{
+    const tx=DB.transaction(["items","kv","panchang"],"readwrite"),items=tx.objectStore("items"),keys=tx.objectStore("kv"),days=tx.objectStore("panchang");
+    items.clear();rows.forEach(o=>items.put(o));keys.clear();Object.keys(kv).forEach(k=>keys.put({k,v:kv[k]}));days.clear();pan.forEach(r=>days.put(r));
+    tx.oncomplete=ok;tx.onerror=()=>no(tx.error);tx.onabort=()=>no(tx.error||new Error("aborted"));
+  }catch(e){no(e)}})}else{IT=rows;PM=Object.fromEntries(pan.map(r=>[r.date,r]))}
+  IT=rows;PM=Object.fromEntries(pan.map(r=>[r.date,r]));applyBackupState(kv);
+  try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.indexOf("npc_")===0&&!BACKUP_DEVICE_KEYS.has(k))localStorage.removeItem(k)}
+    Object.keys(ls).forEach(k=>localStorage.setItem(k,ls[k]));Object.keys(kv).forEach(k=>localStorage.setItem(k,JSON.stringify(kv[k])))}catch(e){}
+  return{items:rows.length,state:Object.keys(kv).length,panchang:pan.length};
+}
+
 /* ---------- import/export ---------- */
 let DLC=null;
 try{if(window.claude&&typeof window.claude.use==="function")window.claude.use("downloads").then(x=>{DLC=x}).catch(()=>{})}catch(e){}
@@ -2931,80 +3201,100 @@ async function dl(name,blob){
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
   toast(t("Downloaded ","डाउनलोड भयो ")+name);
 }
-const sig=i=>[i.date,i.type,i.kind||"",i.amount||"",i.text,i.time||"",i.tag||"",i.remind||"",i.done?1:0,i.endDate||"",i.rec||""].join("|");
-async function merge(items){
-  const have=new Set(IT.map(sig));let c=0;
+const sig=i=>JSON.stringify([i.date,i.type,i.kind||"",i.amount??"",i.text??"",i.time||"",i.tag||"",i.remind||0,!!i.done,i.endDate||null,i.rec||"",i.cat||"",i.recUntil||null,(i.skip||[]).slice().sort((a,b)=>a-b)]);
+async function merge(items,idMap){
+  const have=new Map(IT.map(i=>[sig(i),i]));let c=0;
   for(const x of items){
-    const o=normalizeItem(x);if(!o){continue}
-    if(have.has(sig(o)))continue;
-    delete o.id;await addItem(o);have.add(sig(o));c++;
+    const o=normalizeItem(x);if(!o)continue;
+    const old=o.id,existing=have.get(sig(o));
+    if(existing){
+      if(idMap&&old!==undefined&&old!==null)idMap.set(String(old),existing.id);
+      continue;
+    }
+    delete o.id;await addItem(o);have.set(sig(o),o);c++;
+    if(idMap&&old!==undefined&&old!==null&&String(old)!==String(o.id))idMap.set(String(old),o.id);
   }
   return c;
 }
-$("xj").onclick=()=>{
-  const items=pinHiddenAny()?IT.filter(i=>!pinHid(i.type)):IT;
-  dl("nepali-calendar-backup.json",new Blob([JSON.stringify({app:"npcal",version:4,exportedAt:new Date().toISOString(),range:{bs:[Y0,Y1]},items,holidays:H,lengths:OV,srcLengths:SL,panchang:Object.values(PM)},null,1)],{type:"application/json"}));
-  if(pinHiddenAny())toast(t("Locked income/expense and notes were left out of the backup","लक गरिएका आय/खर्च र नोट ब्याकअपमा समावेश गरिएन"),undefined,4000);
+$("xj").onclick=async()=>{
+  try{
+    const data=await backupData(true);
+    await dl("nepali-calendar-backup.json",new Blob([JSON.stringify(backupEnvelope("json-backup",data),null,1)],{type:"application/json"}));
+    if(pinHiddenAny())toast(t("Locked income/expense and notes were left out of the backup","लक गरिएका आय/खर्च र नोट ब्याकअपमा समावेश गरिएन"),undefined,4000);
+  }catch(e){toast(t("Could not create backup","ब्याकअप बनाउन सकिएन"),"err")}
 };
 $("ij").onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;let pc=0;
+  const f=e.target.files[0];if(!f)return;
   try{
-    const j=JSON.parse(await f.text()),c=await merge(Array.isArray(j.items)?j.items:[]);
-    if(j.holidays&&typeof j.holidays==="object"){for(const y in j.holidays){const yy=+y,a=cleanHList(j.holidays[y]);if(a&&yy>=Y0&&yy<=Y1){if(!Array.isArray(H[yy]))H[yy]=defs(yy);for(const h of a){if(h.d<=lens(yy)[h.m-1])H[yy].push(h)}}}await putKv("npc_hol",H).catch(()=>{})}
-    if(j.lengths&&typeof j.lengths==="object"){for(const y in j.lengths){const yy=+y,v=j.lengths[y];if(yy>=Y0&&yy<=Y1&&okLens(v))OV[yy]=v}await putKv("npc_len",OV).catch(()=>{})}
-    if(j.srcLengths&&typeof j.srcLengths==="object"){for(const y in j.srcLengths){const yy=+y,v=j.srcLengths[y];if(yy>=Y0&&yy<=Y1&&okLens(v))SL[yy]=v}await putKv("npc_srclen",SL).catch(()=>{})}
-    if(Array.isArray(j.panchang)){const rows=j.panchang.filter(r=>r&&Number.isInteger(r.date)&&parseBs(bsStr(r.date))!==null).map(r=>({date:r.date,y:Math.floor(r.date/10000),m:Math.floor(r.date/100)%100,d:r.date%100,ym:Math.floor(r.date/100),ad:String(r.ad||""),wd:+r.wd||0,t:String(r.t||""),f:String(r.f||""),h:r.h?1:0}));await savePanchang(rows);pc=rows.length}
-    if(c||pc)toast(t("Imported ","आयात भयो ")+c+t(" new items"," नयाँ प्रविष्टि")+(pc?t(" and "," र ")+pc+t(" panchanga days"," पञ्चाङ्ग दिन"):""));
-    else toast(t("Nothing new to import — everything was already here","नयाँ केही आयात भएन — सबै पहिले नै छ"));
+    const j=JSON.parse(await f.text()),d=backupPayload(j),result=await importBackupData(d);
+    toast(t("Imported ","आयात भयो ")+result.count+t(" new items and "," नयाँ प्रविष्टि र ")+result.state+t(" settings"," सेटिङ"));
     render();syncStatus();renderDataSummary();
-  }catch(x){toast(t("Invalid JSON file","अवैध JSON फाइल"),"err")}
+  }catch(x){toast(t("Invalid JSON backup","अवैध JSON ब्याकअप"),"err")}
   e.target.value="";
 };
-$("xx").onclick=()=>{
+$("xx").onclick=async()=>{
   if(!window.XLSX){toast(t("Excel library not loaded (xlsx.full.min.js missing). Use JSON export instead.","Excel लाइब्रेरी लोड भएन (xlsx.full.min.js छैन)। JSON निर्यात प्रयोग गर्नुहोस्।"),"err",5000);return}
-  const W=XLSX.utils,wb=W.book_new(),so=(pinHiddenAny()?IT.filter(i=>!pinHid(i.type)):IT).slice().sort((a,b)=>a.date-b.date),dd=i=>({"BS Date":bsStr(i.date),"AD Date":adStr(i.date)});
-  if(pinHiddenAny())toast(t("Locked income/expense and notes were left out of the export","लक गरिएका आय/खर्च र नोट निर्यातमा समावेश गरिएन"),undefined,4000);
-  const add=(nm,ty,f)=>W.book_append_sheet(wb,W.json_to_sheet(so.filter(i=>i.type===ty).map(i=>({...dd(i),...f(i)}))),nm);
-  add("Transactions","txn",i=>({Type:i.kind,Description:i.text,Amount:i.amount}));
-  add("Tasks","task",i=>({Task:i.text,Time:i.time||"",Tag:i.tag||"",Remind:i.remind||"",Done:i.done?"Yes":"No"}));
-  add("Notes","note",i=>({Note:i.text}));
-  add("Birthdays","bday",i=>({Name:i.text}));
-  add("Shopping","shop",i=>({Item:i.text,Done:i.done?"Yes":"No"}));
-  add("Events","event",i=>({Event:i.text,Time:i.time||"",Tag:i.tag||"",EndBS:isSpan(i)?bsStr(i.endDate):"",Remind:i.remind||""}));
-  add("OfficeLeave","leave",i=>({Note:i.text,EndBS:isSpan(i)?bsStr(i.endDate):""}));
-  const hs=[];Object.keys(H).forEach(y=>(H[y]||[]).forEach(h=>hs.push({"BS Year":+y,Month:h.m,Day:h.d,Name:h.n})));
-  const ls=[];Object.keys(OV).forEach(y=>ls.push({Year:+y,Lengths:OV[y].join(",")}));if(ls.length)W.book_append_sheet(wb,W.json_to_sheet(ls),"Lengths");
-  W.book_append_sheet(wb,W.json_to_sheet(hs),"Holidays");
-  const ps=Object.values(PM).sort((a,b)=>a.date-b.date).map(r=>({"BS Date":bsStr(r.date),"AD Date":r.ad,Tithi:r.t,Festival:r.f,"Public holiday":r.h?"Yes":"No"}));if(ps.length)W.book_append_sheet(wb,W.json_to_sheet(ps),"Panchanga");
-  dl("nepali-calendar.xlsx",new Blob([XLSX.write(wb,{type:"array",bookType:"xlsx"})]));
+  try{
+    const data=await backupData(true),W=XLSX.utils,wb=W.book_new(),so=data.items.slice().sort((a,b)=>a.date-b.date);
+    const common=i=>({"BS Date":bsStr(i.date),"AD Date":adStr(i.date),Category:i.cat||"",Repeat:i.rec||(i.type==="bday"?"yearly":""),RepeatUntil:i.recUntil?bsStr(i.recUntil):"",Skip:(i.skip||[]).map(bsStr).join(","),EndBS:isSpan(i)?bsStr(i.endDate):"",Time:i.time||"",Tag:i.tag||"",Remind:i.remind||"",Done:i.done?"Yes":"No"});
+    const add=(nm,ty,f)=>W.book_append_sheet(wb,W.json_to_sheet(so.filter(i=>i.type===ty).map(i=>({...common(i),...f(i)}))),nm);
+    add("Transactions","txn",i=>({Type:i.kind,Description:i.text,Amount:i.amount}));
+    add("Tasks","task",i=>({Task:i.text}));
+    add("Notes","note",i=>({Note:i.text}));
+    add("Birthdays","bday",i=>({Name:i.text}));
+    add("Shopping","shop",i=>({Item:i.text}));
+    add("Events","event",i=>({Event:i.text}));
+    add("OfficeLeave","leave",i=>({Note:i.text}));
+    const hs=[];Object.keys(data.holidays||{}).forEach(y=>(data.holidays[y]||[]).forEach(h=>hs.push({"BS Year":+y,Month:h.m,Day:h.d,Name:h.n})));
+    const ls=[];Object.keys(data.lengths||{}).forEach(y=>ls.push({Year:+y,Lengths:data.lengths[y].join(",")}));
+    if(ls.length)W.book_append_sheet(wb,W.json_to_sheet(ls),"Lengths");
+    W.book_append_sheet(wb,W.json_to_sheet(hs),"Holidays");
+    const ps=(data.panchang||[]).slice().sort((a,b)=>a.date-b.date).map(r=>({"BS Date":bsStr(r.date),"AD Date":r.ad,Tithi:r.t,Festival:r.f,"Public holiday":r.h?"Yes":"No"}));
+    if(ps.length)W.book_append_sheet(wb,W.json_to_sheet(ps),"Panchanga");
+    /* Excel cells have a length limit. Chunk the complete snapshot instead of
+       silently dropping budgets, occurrence state, or settings. */
+    const snapshot=JSON.stringify(data),chunks=[];for(let at=0;at<snapshot.length;at+=30000)chunks.push(snapshot.slice(at,at+30000));
+    W.book_append_sheet(wb,W.json_to_sheet(chunks.map((text,index)=>({Part:index+1,Parts:chunks.length,Snapshot:text}))),"BackupState");
+    await dl("nepali-calendar.xlsx",new Blob([XLSX.write(wb,{type:"array",bookType:"xlsx"})]));
+    if(pinHiddenAny())toast(t("Locked income/expense and notes were left out of the export","लक गरिएका आय/खर्च र नोट निर्यातमा समावेश गरिएन"),undefined,4000);
+  }catch(e){toast(t("Could not create Excel export","Excel निर्यात बनाउन सकिएन"),"err")}
 };
+function excelItem(type,r){
+  const k=parseBs(r["BS Date"]);if(!k)return null;
+  let text="",o={date:k,type};
+  if(type==="txn"){o.kind=String(r.Type||"").toLowerCase()==="income"?"income":"expense";o.amount=+r.Amount;if(!(o.amount>0))return null;o.text=String(r.Description||"");o.cat=String(r.Category||"")}
+  else if(type==="task"){text=String(r.Task||"");o.time=String(r.Time||"");o.tag=String(r.Tag||"");o.remind=+r.Remind||0;o.done=r.Done===true||String(r.Done).toLowerCase()==="yes"}
+  else if(type==="note")text=String(r.Note||"");
+  else if(type==="bday")text=String(r.Name||"");
+  else if(type==="shop"){text=String(r.Item||"");o.done=r.Done===true||String(r.Done).toLowerCase()==="yes"}
+  else if(type==="event"){text=String(r.Event||"");o.time=String(r.Time||"");o.tag=String(r.Tag||"");o.remind=+r.Remind||0}
+  else if(type==="leave"){text=String(r.Note||"Office leave");o.remind=+r.Remind||0}
+  if(!text&&type!=="leave")return null;o.text=text;
+  const rec=String(r.Repeat||(type==="bday"?"yearly":"")).toLowerCase();if(REC_SET.has(rec))o.rec=rec;
+  const until=parseBs(r.RepeatUntil||"");if(until&&until>=k)o.recUntil=until;
+  const end=parseBs(r.EndBS||"");if(end&&end>k)o.endDate=end;
+  const skip=String(r.Skip||"").split(",").map(x=>parseBs(x.trim())).filter(x=>x&&x>=k);if(skip.length)o.skip=skip;
+  return o;
+}
 $("ix").onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   if(!window.XLSX){toast(t("Excel library not loaded (xlsx.full.min.js missing). Use JSON import instead.","Excel लाइब्रेरी लोड भएन (xlsx.full.min.js छैन)। JSON आयात प्रयोग गर्नुहोस्।"),"err",5000);e.target.value="";return}
   try{
-    const wb=XLSX.read(await f.arrayBuffer(),{type:"array"}),rows=nm=>wb.Sheets[nm]?XLSX.utils.sheet_to_json(wb.Sheets[nm]):[],items=[];
-    rows("Transactions").forEach(r=>{const k=parseBs(r["BS Date"]);if(k)items.push({date:k,type:"txn",kind:String(r.Type).toLowerCase()==="income"?"income":"expense",amount:+r.Amount,text:String(r.Description||"")})});
-    rows("Tasks").forEach(r=>{const k=parseBs(r["BS Date"]);if(k&&r.Task)items.push({date:k,type:"task",text:String(r.Task),time:String(r.Time||""),tag:String(r.Tag||""),remind:+r.Remind||0,done:r.Done==="Yes"})});
-    rows("Notes").forEach(r=>{const k=parseBs(r["BS Date"]);if(k&&r.Note)items.push({date:k,type:"note",text:String(r.Note)})});
-    rows("Birthdays").forEach(r=>{const k=parseBs(r["BS Date"]);if(k&&r.Name)items.push({date:k,type:"bday",text:String(r.Name)})});
-    rows("Shopping").forEach(r=>{const k=parseBs(r["BS Date"]);if(k&&r.Item)items.push({date:k,type:"shop",text:String(r.Item),done:r.Done==="Yes"})});
-    rows("Events").forEach(r=>{const k=parseBs(r["BS Date"]);if(k&&r.Event){const it={date:k,type:"event",text:String(r.Event),time:String(r.Time||""),tag:String(r.Tag||""),remind:+r.Remind||0};const e=parseBs(r.EndBS||"");if(e&&e>k)it.endDate=e;items.push(it)}});
-    rows("OfficeLeave").forEach(r=>{const k=parseBs(r["BS Date"]);if(k){const it={date:k,type:"leave",text:String(r.Note||"Office leave")};const e=parseBs(r.EndBS||"");if(e&&e>k)it.endDate=e;items.push(it)}});
+    const wb=XLSX.read(await f.arrayBuffer(),{type:"array"}),rows=nm=>wb.Sheets[nm]?XLSX.utils.sheet_to_json(wb.Sheets[nm]):[],stateRows=rows("BackupState");
+    if(stateRows.length){
+      const parts=stateRows.slice().sort((a,b)=>+a.Part-+b.Part),snapshot=JSON.parse(parts.map(r=>String(r.Snapshot||"")).join("")),result=await importBackupData(backupPayload(snapshot));
+      toast(t("Imported ","आयात भयो ")+result.count+t(" new items and "," नयाँ प्रविष्टि र ")+result.state+t(" settings"," सेटिङ"));render();syncStatus();renderDataSummary();e.target.value="";return;
+    }
+    const items=[];[["Transactions","txn"],["Tasks","task"],["Notes","note"],["Birthdays","bday"],["Shopping","shop"],["Events","event"],["OfficeLeave","leave"]].forEach(([sheet,type])=>rows(sheet).forEach(r=>{const o=excelItem(type,r);if(o)items.push(o)}));
     const c=await merge(items);let hc=0,lc=0;
-    rows("Lengths").forEach(r=>{const y=+r.Year,v=String(r.Lengths||"").split(",").map(x=>parseInt(x,10));if(y>=Y0&&y<=Y1&&okLens(v)){OV[y]=v;lc++}});
-    if(lc)await putKv("npc_len",OV).catch(()=>{});
-    rows("Holidays").forEach(r=>{const y=+r["BS Year"],m=+r.Month,d=+r.Day;if(y>=Y0&&y<=Y1&&m>=1&&m<=12&&d>=1&&d<=lens(y)[m-1]&&r.Name){if(!Array.isArray(H[y]))H[y]=defs(y);if(!H[y].some(h=>h.m===m&&h.d===d&&h.n===String(r.Name))){H[y].push({m,d,n:String(r.Name).slice(0,200)});hc++}}});
-    if(hc)await putKv("npc_hol",H).catch(()=>{});
+    rows("Lengths").forEach(r=>{const y=+r.Year,v=String(r.Lengths||"").split(",").map(x=>parseInt(x,10));if(y>=Y0&&y<=Y1&&okLens(v)){OV[y]=v;lc++}});if(lc)await putKv("npc_len",OV).catch(()=>{});
+    rows("Holidays").forEach(r=>{const y=+r["BS Year"],m=+r.Month,d=+r.Day;if(y>=Y0&&y<=Y1&&m>=1&&m<=12&&d>=1&&d<=lens(y)[m-1]&&r.Name){if(!Array.isArray(H[y]))H[y]=defs(y);if(!H[y].some(h=>h.m===m&&h.d===d&&h.n===String(r.Name))){H[y].push({m,d,n:String(r.Name).slice(0,200)});hc++}}});if(hc)await putKv("npc_hol",H).catch(()=>{});
+    const pan=cleanPanchangRows(rows("Panchanga").map(r=>({...r,date:parseBs(r["BS Date"])})));if(pan.length){await savePanchang(pan);PM=Object.fromEntries(pan.map(r=>[r.date,r]))}
     toast(t("Imported ","आयात भयो ")+c+t(" items, "," प्रविष्टि, ")+lc+t(" year lengths and "," वर्ष लम्बाइ र ")+hc+t(" holidays"," बिदा"));render();renderDataSummary();
   }catch(x){toast(t("Could not read this Excel file","यो Excel फाइल पढ्न सकिएन"),"err")}
   e.target.value="";
 };
-$("xd").onclick=async()=>{
-  if(!confirm(t("Delete ALL transactions, tasks, notes, birthdays, shopping items, custom holidays and synced panchanga from this browser? Export a backup first.","यही ब्राउजरबाट सबै कारोबार, काम, नोट, जन्मदिन, किनमेल, आफ्ना बिदा र सिंक पञ्चाङ्ग मेट्ने? पहिले ब्याकअप निर्यात गर्नुहोस्।")))return;
-  IT=[];H={};OV={};SL={};SYNC={};PM={};AUTO=false;try{["npc_hol","npc_len","npc_srclen","npc_sync","npc_auto"].forEach(k=>localStorage.removeItem(k))}catch(e){}
-  if(DB){try{await Promise.all([writeTx("items",st=>st.clear()),writeTx("kv",st=>st.clear()),writeTx("panchang",st=>st.clear())])}catch(e){}}
-  render();syncStatus();renderDataSummary();toast(t("All data deleted","सबै डेटा मेटियो"));
-};
+
 function renderDataSummary(){
   const el=$("dataSummary");if(!el)return;
   const by={};IT.forEach(i=>by[i.type]=(by[i.type]||0)+1);
@@ -3118,7 +3408,7 @@ async function runSync(a,b){
         SL[y]=r.Ly;await putKv("npc_srclen",SL).catch(()=>{});
         const mc=r.rows.filter(x=>x.marriage).length,bc=r.rows.filter(x=>x.bratabandha).length;
         SYNC.years=SYNC.years||{};SYNC.years[y]={at:Date.now(),st:full?"full":"partial",tithi:tc,fest:fc,hol:hc,marriage:mc,bratabandha:bc,days:r.tot,format:r.format};SYNC.at=Date.now();await putKv("npc_sync",SYNC).catch(()=>{});
-        out.push(full?`<div class="ok">✔ ${t("BS","बि.सं.")} ${y} · ${n(r.tot)} ${t("days","दिन")} · ${n(tc)} ${t("tithi","तिथि")} · ${n(fc)} ${t("festival days","चाड दिन")} · ${n(hc)} ${t("public holidays","सार्वजनिक बिदा")} · ${n(mc)} 💍 · ${n(bc)} 🪡 (${r.format})</div>`:`<div class="warn">◐ ${t("BS","बि.सं.")} ${y} · ${t("calendar saved, but tithi / festivals / holidays are not published at the source yet. Sync again later.","क्यालेन्डर सुरक्षित भयो, तर तिथि / चाड / बिदा स्रोतमा अझै प्रकाशित छैनन्। पछि फेरि सिंक गर्नुहोस्।")}</div>`);
+        out.push(full?`<div class="ok">✔ ${t("BS","बि.सं.")} ${y} · ${n(r.tot)} ${t("days","दिन")} · ${n(tc)} ${t("tithi","तिथि")} · ${n(fc)} ${t("festival days","चाड दिन")} · ${n(hc)} ${t("public holidays","सार्वजनिक बिदा")} · ${n(mc)} 💍 · ${n(bc)} 🪡 (${esc(r.format)})</div>`:`<div class="warn">◐ ${t("BS","बि.सं.")} ${y} · ${t("calendar saved, but tithi / festivals / holidays are not published at the source yet. Sync again later.","क्यालेन्डर सुरक्षित भयो, तर तिथि / चाड / बिदा स्रोतमा अझै प्रकाशित छैनन्। पछि फेरि सिंक गर्नुहोस्।")}</div>`);
         if(OV[y]&&OV[y].join()!==r.Ly.join())out.push(`<div class="warn">ℹ ${t("Your manual month lengths for BS","तपाईंको म्यानुअल महिना लम्बाइ बि.सं.")} ${y} ${t("differ from the source","स्रोतभन्दा फरक छ")} (${r.Ly.join(",")}). ${t("Yours are kept.","तपाईंकै राखियो।")}</div>`);
         else if(!OV[y]&&before.length&&before.join()!==r.Ly.join())out.push(`<div class="warn">ℹ ${t("Month lengths for BS","महिना लम्बाइ बि.सं.")} ${y} ${t("were corrected from the source:","स्रोतबाट सच्याइयो:")} ${before.join(",")} → ${r.Ly.join(",")}</div>`);
       }else if(r.st==="none")out.push(`<div class="warn">– ${t("BS","बि.सं.")} ${y} · ${t("not available at the source yet","स्रोतमा अझै उपलब्ध छैन")}</div>`);
@@ -3261,6 +3551,11 @@ if(!__bundled&&"serviceWorker" in navigator&&/^https?:/.test(location.protocol))
     const txt=n(b[2])+" "+MN[b[1]-1][0]+" "+n(b[0])+" BS · "+t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate())+" AD";
     window.__TAURI__.core.invoke("set_tray_tip",{text:txt}).catch(()=>{})}catch(e){}};
   upd();setInterval(upd,60000);
+  const auto=$("setAutostart"),invoke=window.__TAURI__.core.invoke;
+  if(auto&&invoke){
+    invoke("autostart_status").then(status=>{if(status&&status.supported){const row=$("autostartRow");if(row)row.hidden=false;auto.checked=!!status.enabled}}).catch(()=>{});
+    auto.onchange=()=>{const requested=auto.checked;invoke("set_autostart",{enabled:requested}).then(status=>{auto.checked=!!(status&&status.enabled);toast(requested?t("Windows login autostart enabled","विन्डोज लगइन स्वतः सुरु सक्रिय भयो"):t("Windows login autostart disabled","विन्डोज लगइन स्वतः सुरु निष्क्रिय भयो"))}).catch(()=>{auto.checked=!requested;toast(t("Could not change Windows login autostart","विन्डोज लगइन स्वतः सुरु बदल्न सकिएन"),"err")})};
+  }
 })();
 /* ===== Desktop floating date bar (?bar=1 window) ===== */
 (function(){
@@ -3377,45 +3672,52 @@ window.NPCal={Y0,Y1,S,MN,WDEN,WDNE,lens,sum,bs2ad,ad2bs,calcToday,shiftBs,bdayIn
 window.NPCal.app={get today(){return today},get Y(){return Y},get M(){return M},get SEL(){return SEL},get IT(){return IT},get H(){return H},get OV(){return OV},get PM(){return PM},get BUD(){return BUD},get OCC(){return OCC},get NOTIF(){return NOTIF},get SNOOZE(){return SNOOZE},get VIS(){return VIS},get EDIT(){return EDIT},render,renderPlanner,renderBudgets,renderReports,renderNotifHist,setTab,initConverter,initBudgets,initPan,initWorkdays,fillSet,fillBsSelects,fillDaySelect,up,upn,hol,info,applyFilter,filterItems,filterState,workCalc,panShow,printMonth,buildICS,dayShareText,checkReminders,fireNotif,snooze,dueList,shareText,sharePng,applyLang,qdOpen,qdClose,qdRender,qdSave,get QD(){return QD},get CV(){return CV},cvSet,cvStep,cvWeekStart,cvSumRange,get PIN(){return PIN},pinOpen,pinClose,pinKey,pinSubmit,pinLoad,pinSave,pinClear,pinCheck,pinSetHash,pinHid,pinHiddenAny,pinFinLocked,pinNoteLocked,pinLock,pinRefresh,pinRender,pinBtnPaint,renderPriv,pinSha,pinVis,pinFilterOpts,holSetBetween,leaveSetBetween,spanDays,itemEnd,isSpan,converterState:()=>({convMode,dobMode,asMode})};
 /* ---------- local server backup (python server.py on this PC) ---------- */
 const SRV={on:false,busy:false,dirtyAt:0};
-const srvUrl=()=>{try{const v=(localStorage.getItem("npc_srvurl")||"").trim();return /^https?:\/\//.test(v)?v.replace(/\/+$/,""):"http://127.0.0.1:8777"}catch(e){return"http://127.0.0.1:8777"}};
-function srvDirty(){SRV.dirtyAt=Date.now();try{ABK.dirtyAt=Date.now()}catch(e){}}
+const srvToken=()=>{try{return(localStorage.getItem("npc_srvtoken")||"").trim()}catch(e){return""}};
+const srvUrl=()=>{try{const v=(localStorage.getItem("npc_srvurl")||"").trim(),u=new URL(v||"http://127.0.0.1:8777");if(!/^https?:$/.test(u.protocol)||u.username||u.password)return"http://127.0.0.1:8777";return u.origin}catch(e){return"http://127.0.0.1:8777"}};
 const srvInt=()=>{const v=+ld("npc_srvint",0);return[30,360,1440,10080].indexOf(v)>=0?v:0};
-async function srvFetch(path,opt){const c=new AbortController(),to=setTimeout(()=>c.abort(),3000);try{return await fetch(srvUrl()+path,Object.assign({signal:c.signal},opt||{}))}catch(e){return null}finally{clearTimeout(to)}}
+function srvDirty(){SRV.dirtyAt=Date.now();try{ABK.dirtyAt=Date.now()}catch(e){}}
+async function srvFetch(path,opt){
+  const c=new AbortController(),to=setTimeout(()=>c.abort(),3000),request=Object.assign({},opt||{}),headers=Object.assign({},request.headers||{});
+  if(srvToken())headers.Authorization="Bearer "+srvToken();
+  request.signal=c.signal;request.cache="no-store";request.credentials="omit";request.headers=headers;
+  try{return await fetch(srvUrl()+path,request)}catch(e){return null}finally{clearTimeout(to)}
+}
 async function srvPing(){const r=await srvFetch("/api/health");SRV.on=!!(r&&r.ok);return SRV.on}
-async function srvLs(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("npc_")===0)o[k]=localStorage.getItem(k)}}catch(e){}return o}
-async function srvPayload(){const kv={};if(DB){try{(await rq(txStore("kv").getAll())).forEach(e=>{kv[e.k]=e.v})}catch(e){}}
-  return{app:"npcal",kind:"server-backup",version:1,savedAt:new Date().toISOString(),data:{items:IT.slice(),holidays:H,lengths:OV,srcLengths:SL,panchang:Object.values(PM),kv,ls:await srvLs()}}}
+async function srvPayload(){return backupEnvelope("server-backup",await backupData(false))}
 function srvStat(){const el=$("srvStat");if(!el)return;const last=+ld("npc_srvlast",0);
-  el.textContent=SRV.on?t("Server online — backups go to ./backups/ (newest 60 kept)","सर्भर अनलाइन — ब्याकअप ./backups/ मा जान्छ (नवीनतम ६० राखिन्छ)")+(last?" · "+t("last: ","पछिल्लो: ")+new Date(last).toLocaleString():""):t("Server offline — run python server.py in the app folder, then reload","सर्भर अफलाइन — एप फोल्डरमा python server.py चलाएर पुनः लोड गर्नुहोस्");
+  el.textContent=SRV.on?t("Server online — backups go to ./backups/ (newest 60 kept)","सर्भर अनलाइन — ब्याकअप ./backups/ मा जान्छ (नवीनतम ६० राखिन्छ)")+(last?" · "+t("last: ","पछिल्लो: ")+new Date(last).toLocaleString():""):t("Server offline — run python server.py and enter its backup token","सर्भर अफलाइन — python server.py चलाएर ब्याकअप टोकन राख्नुहोस्");
   const b=$("srvNow");if(b)b.disabled=!SRV.on}
-async function srvBackup(silent){if(SRV.busy||!SRV.on)return false;SRV.busy=true;
-  try{const r=await srvFetch("/api/backup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(await srvPayload())});
-    if(r&&r.ok){const j=await r.json().catch(()=>({}));SRV.t=Date.now();try{localStorage.setItem("npc_srvlast",String(SRV.t))}catch(e){}srvStat();if(!silent)toast(t("Backed up to local server","लोकल सर्भरमा ब्याकअप भयो")+(j.name?" ("+j.name+")":""));return true}
-    if(!silent)toast(t("Server backup failed","सर्भर ब्याकअप असफल"),"err");srvStat();return false
-  }catch(e){if(!silent)toast(t("Server backup failed","सर्भर ब्याकअप असफल"),"err");return false}finally{SRV.busy=false}}
-async function srvRestore(){const r=await srvFetch("/api/backup/latest");if(!r||!r.ok){toast(t("No server backup found","सर्भर ब्याकअप फेला परेन"),"err");return}
-  let j;try{j=await r.json()}catch(e){toast(t("Backup file is unreadable","ब्याकअप फाइल पढ्न सकिएन"),"err");return}
-  const d=j&&j.data?j.data:j;if(!d||typeof d!=="object"){toast(t("Backup file is unreadable","ब्याकअप फाइल पढ्न सकिएन"),"err");return}
-  if(!confirm(t("Restore the latest server backup? All current data will be replaced by the backup.","पछिल्लो सर्भर ब्याकअप पुनर्स्थापना गर्ने? हालको सबै डेटा ब्याकअपले बदलिनेछ।")))return;
+async function srvBackup(silent){
+  if(SRV.busy||!SRV.on)return false;SRV.busy=true;
   try{
-    if(DB){await writeTx("items",st=>st.clear());const rows=Array.isArray(d.items)?d.items:[];
-      for(const it of rows){const o=normalizeItem(it);if(o){delete o.id;await addItem(o)}}
-      await writeTx("panchang",st=>st.clear());if(Array.isArray(d.panchang))await savePanchang(d.panchang)}
-    else IT=(Array.isArray(d.items)?d.items:[]).map(normalizeItem).filter(Boolean);
-    if(d.kv&&typeof d.kv==="object"){for(const k in d.kv){if(k.indexOf("npc_")===0)await putKv(k,d.kv[k]).catch(()=>{})}}
-    else{if(d.holidays)await putKv("npc_hol",d.holidays).catch(()=>{});if(d.lengths)await putKv("npc_len",d.lengths).catch(()=>{});if(d.srcLengths)await putKv("npc_srclen",d.srcLengths).catch(()=>{})}
-    if(d.ls&&typeof d.ls==="object"){for(const k in d.ls){try{localStorage.setItem(k,String(d.ls[k]))}catch(e){}}}
-    toast(t("Restored — reloading","पुनर्स्थापित — पुनः लोड हुँदै"));location.reload();
-  }catch(e){toast(t("Restore failed","पुनर्स्थापना असफल"),"err")}}
-function srvTick(){if(!SRV.on)return;const iv=srvInt();if(!iv)return;const last=+ld("npc_srvlast",0)||0,now=Date.now();
+    const r=await srvFetch("/api/backup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(await srvPayload())});
+    if(r&&r.ok){const j=await r.json().catch(()=>({}));SRV.t=Date.now();try{localStorage.setItem("npc_srvlast",String(SRV.t))}catch(e){}srvStat();if(!silent)toast(t("Backed up to local server","लोकल सर्भरमा ब्याकअप भयो")+(j.name?" ("+j.name+")":""));return true}
+    if(!silent)toast(t("Server backup failed or token was rejected","सर्भर ब्याकअप असफल वा टोकन अस्वीकृत"),"err");srvStat();return false
+  }catch(e){
+    if(!silent)toast(e&&e.message==="PRIVACY_LOCKED"?t("Unlock the privacy lock before making a server backup","सर्भर ब्याकअप गर्नु अघि गोपनीयता लक खोल्नुहोस्"):t("Server backup failed","सर्भर ब्याकअप असफल"),"err");return false
+  }finally{SRV.busy=false}
+}
+async function srvRestore(){
+  const r=await srvFetch("/api/backup/latest");if(!r||!r.ok){toast(t("No server backup found or token was rejected","सर्भर ब्याकअप फेला परेन वा टोकन अस्वीकृत"),"err");return}
+  let j;try{j=await r.json()}catch(e){toast(t("Backup file is unreadable","ब्याकअप फाइल पढ्न सकिएन"),"err");return}
+  const d=backupPayload(j);if(!d||typeof d!=="object"||!Array.isArray(d.items)){toast(t("Backup file is unreadable","ब्याकअप फाइल पढ्न सकिएन"),"err");return}
+  if(pinHiddenAny()){toast(t("Unlock the privacy lock before restoring a full backup","पूर्ण ब्याकअप पुनर्स्थापना गर्नु अघि गोपनीयता लक खोल्नुहोस्"),"err");return}
+  if(!confirm(t("Restore the latest server backup? All current app data will be replaced by the backup. Device server settings and your PIN are kept.","पछिल्लो सर्भर ब्याकअप पुनर्स्थापना गर्ने? हालको सबै एप डेटा ब्याकअपले बदलिनेछ। यन्त्रको सर्भर सेटिङ र PIN सुरक्षित रहनेछ।")))return;
+  try{await replaceBackupData(d);toast(t("Restored — reloading","पुनर्स्थापित — पुनः लोड हुँदै"));location.reload()}
+  catch(e){toast(e&&e.message==="PRIVACY_LOCKED"?t("Unlock the privacy lock before restoring","पुनर्स्थापना गर्नु अघि गोपनीयता लक खोल्नुहोस्"):t("Restore failed","पुनर्स्थापना असफल"),"err")}
+}
+function srvTick(){if(!SRV.on||pinHiddenAny())return;const iv=srvInt();if(!iv)return;const last=+ld("npc_srvlast",0)||0,now=Date.now();
   if(now-last>=iv*60000||(SRV.dirtyAt&&now-SRV.dirtyAt<90000&&now-last>=30000))srvBackup(true)}
-async function srvBoot(){const sel=$("srvInt");if(sel)sel.value=String(srvInt());
+async function srvBoot(){
+  const sel=$("srvInt");if(sel)sel.value=String(srvInt());
   const su=$("srvUrl");if(su){su.value=srvUrl();su.onchange=()=>{try{localStorage.setItem("npc_srvurl",su.value.trim())}catch(x){}srvPing().then(srvStat)}}
+  const st=$("srvToken");if(st){st.value=srvToken();st.onchange=()=>{try{if(st.value.trim())localStorage.setItem("npc_srvtoken",st.value.trim());else localStorage.removeItem("npc_srvtoken")}catch(x){}srvPing().then(srvStat)}}
   await srvPing();srvStat();
   if($("srvNow"))$("srvNow").onclick=()=>srvBackup(false);
   if($("srvRestore"))$("srvRestore").onclick=srvRestore;
   if(sel)sel.onchange=e=>{try{localStorage.setItem("npc_srvint",String(+e.target.value))}catch(x){}srvStat()};
-  setInterval(()=>{srvPing().then(srvStat);srvTick()},60000);srvTick()}
+  setInterval(()=>{srvPing().then(srvStat);srvTick()},60000);srvTick()
+}
 
 /* ---------- auto file backup (folder sync / download / device docs) ---------- */
 const ABK={busy:false,fp:"",dirtyAt:0,t:0,dir:""};
@@ -3425,13 +3727,7 @@ const abkCap=()=>!!(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor
 const abkCordova=()=>typeof window.requestFileSystem==="function";
 const abkStamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())};
 function abkHash(s){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(h2>>>0).toString(16)+(h1>>>0).toString(16)}
-async function abkData(){
-  const kv={},pan=[];
-  if(DB){try{(await rq(txStore("kv").getAll())).forEach(e=>{kv[e.k]=e.v})}catch(e){}
-    try{(await rq(txStore("panchang").getAll())).forEach(r=>pan.push(r))}catch(e){}}
-  const ls={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k)ls[k]=localStorage.getItem(k)}}catch(e){}
-  return{items:IT.slice(),holidays:H,lengths:OV,srcLengths:SL,panchang:pan,kv,ls};
-}
+async function abkData(){return backupData(false)}
 function abkCordovaBases(){
   const b=[];
   try{const cf=window.cordova&&window.cordova.file;
@@ -3501,9 +3797,9 @@ async function abkRun(silent){
       if(r.via==="app-docs")abkPruneCordova().catch(()=>{});
       if(!silent)toast(t("Auto backup saved","स्वतः ब्याकअप सुरक्षित भयो")+(r.via?" ("+r.via+")":""));abkStat();return true}
     if(!silent)toast(t("Auto backup failed","स्वतः ब्याकअप असफल")+(r.err?": "+r.err:""),"err");abkStat();return false
-  }catch(e){if(!silent)toast(t("Auto backup failed","स्वतः ब्याकअप असफल"),"err");return false}finally{ABK.busy=false}
+  }catch(e){if(!silent)toast(e&&e.message==="PRIVACY_LOCKED"?t("Unlock the privacy lock before making a file backup","फाइल ब्याकअप गर्नु अघि गोपनीयता लक खोल्नुहोस्"):t("Auto backup failed","स्वतः ब्याकअप असफल"),"err");return false}finally{ABK.busy=false}
 }
-function abkTick(){const C=abkCfg();if(!C.on)return;const now=Date.now(),last=+ld("npc_abkts",0)||0;
+function abkTick(){const C=abkCfg();if(!C.on||pinHiddenAny())return;const now=Date.now(),last=+ld("npc_abkts",0)||0;
   if(now-last>=C.int*60000||(ABK.dirtyAt&&now-ABK.dirtyAt<120000&&now-last>=60000))abkRun(true)}
 function abkStat(){const el=$("abkStat");if(!el)return;const C=abkCfg(),last=+ld("npc_abkts",0);
   el.textContent=(C.on?t("On — every ","चालू — हरेक ")+({30:t("30 min","३० मिनेट"),60:t("hour","घण्टा"),360:t("6 hours","६ घण्टा"),1440:t("day","दिन")}[C.int]||C.int+t(" min"," मिनेट"))+t(" · dest: "," · गन्तव्य: ")+(C.dest==="download"?t("download","डाउनलोड"):t("app folder","एप फोल्डर")):t("Off","बन्द"))+(last?" · "+t("last: ","पछिल्लो: ")+new Date(last).toLocaleString():"")+(ABK.dir?" · "+ABK.dir:"")}

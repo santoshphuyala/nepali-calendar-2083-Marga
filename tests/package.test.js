@@ -1,0 +1,25 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.join(__dirname, '..');
+const assets = ['index.html', 'sw.js', 'manifest.webmanifest', 'xlsx.full.min.js',
+  'icon-192.png', 'icon-512.png', 'icon.svg'];
+
+test('native and desktop web assets have no stale copies', () => {
+  for (const directory of ['app-android/www', 'app-desktop/ui']) {
+    for (const asset of assets) {
+      assert.ok(fs.readFileSync(path.join(root, asset)).equals(
+        fs.readFileSync(path.join(root, directory, asset))), `${directory}/${asset}`);
+    }
+  }
+  assert.ok(fs.readFileSync(path.join(root, 'index.html')).equals(
+    fs.readFileSync(path.join(root, 'final Nepali Calendar (BS_AD).html'))));
+});
+
+test('the unused conflicting calendar table is not shipped', () => {
+  assert.equal(fs.existsSync(path.join(root, 'bs_cal_data.js')), false);
+});

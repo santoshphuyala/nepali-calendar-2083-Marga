@@ -1,0 +1,13 @@
+{
+  "name": "nepali-calendar-desktop",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "sync:web": "node ../scripts/sync-web.js",
+    "check:web": "node ../scripts/sync-web.js --check",
+    "build": "npm run sync:web && tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1"
+  }
+}

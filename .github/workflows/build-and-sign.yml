@@ -20,6 +20,13 @@ on:
     tags: ['v*']
     paths-ignore: ['**.md', 'docs/**', 'LICENSE', '.gitignore']
   workflow_dispatch:
+    inputs:
+      platform:
+        description: Platform to build when manually dispatching
+        required: true
+        type: choice
+        default: all
+        options: [all, android, windows]
 
 permissions:
   contents: write
@@ -36,6 +43,7 @@ jobs:
       android: ${{ steps.d.outputs.android }}
       android_dir: ${{ steps.d.outputs.android_dir }}
       windows: ${{ steps.d.outputs.windows }}
+      windows_dir: ${{ steps.d.outputs.windows_dir }}
       node: ${{ steps.d.outputs.node }}
       java: ${{ steps.d.outputs.java }}
     steps:
@@ -46,42 +54,50 @@ jobs:
           BUILD_WINDOWS: ${{ vars.BUILD_WINDOWS }}
           NODE_VERSION_VAR: ${{ vars.NODE_VERSION }}
           JAVA_VERSION_VAR: ${{ vars.JAVA_VERSION }}
+          PLATFORM: ${{ inputs.platform || 'all' }}
         run: |
-          android=none; android_dir=.; windows=none
+          android=none; android_dir=.; windows=none; windows_dir=.
 
-          # ---- Android ----
-          if [ -f pubspec.yaml ] && [ -d android ]; then
+          # Prefer the repository's actual nested projects over generic fallbacks.
+          if [ -f app-android/config.xml ] && [ -f app-android/package.json ]; then
+            android=cordova; android_dir=app-android
+          elif [ -f pubspec.yaml ] && [ -d android ]; then
             android=flutter
-          elif [ -d src-tauri/gen/android ]; then
-            android=none                                   # Tauri mobile: not supported here
+          elif [ -d src-tauri/gen/android ] || [ -d app-desktop/src-tauri/gen/android ]; then
+            android=none
           elif [ -f android/gradlew ] && [ -f package.json ]; then
-            android=js; android_dir=android                # React Native / Capacitor
+            android=js; android_dir=android
           elif [ -f android/gradlew ]; then
             android=gradle; android_dir=android
           elif [ -f gradlew ] && git ls-files | grep -q 'src/main/AndroidManifest.xml$'; then
             android=gradle; android_dir=.
           fi
 
-          # ---- Windows ----
-          if [ -f src-tauri/tauri.conf.json ] || [ -f src-tauri/Cargo.toml ]; then
-            windows=tauri
+          if [ -f app-desktop/src-tauri/tauri.conf.json ] || [ -f app-desktop/src-tauri/Cargo.toml ]; then
+            windows=tauri; windows_dir=app-desktop
+          elif [ -f src-tauri/tauri.conf.json ] || [ -f src-tauri/Cargo.toml ]; then
+            windows=tauri; windows_dir=.
           elif [ -f pubspec.yaml ] && [ -d windows/runner ]; then
             windows=flutter
-          elif [ -n "$(git ls-files -- ':(glob)*.py' ':(glob)*.spec' 'src/main.py' 'src/app.py')" ]; then
+          elif [ -n "$(git ls-files -- 'src/main.py' 'src/app.py' 'main.py' 'app.py' ':(glob)*.spec')" ]; then
             windows=python
           fi
 
           [ "$BUILD_ANDROID" = "false" ] && android=none
           [ "$BUILD_WINDOWS" = "false" ] && windows=none
+          [ "$PLATFORM" = "android" ] && windows=none
+          [ "$PLATFORM" = "windows" ] && android=none
 
-          # ---- Node version: repo variable > .nvmrc > .node-version > package.json engines.node > latest LTS ----
+          # .nvmrc is concrete; never pass an npm semver range to setup-node.
           node="$NODE_VERSION_VAR"
-          [ -z "$node" ] && [ -f .nvmrc ]         && node=$(head -1 .nvmrc | tr -d ' \r\n' | sed 's/^v//')
-          [ -z "$node" ] && [ -f .node-version ]  && node=$(head -1 .node-version | tr -d ' \r\n' | sed 's/^v//')
-          [ -z "$node" ] && [ -f package.json ]   && node=$(jq -r '.engines.node // empty' package.json 2>/dev/null || true)
-          [ -z "$node" ] && node="lts/*"
+          [ -z "$node" ] && [ -f .nvmrc ] && node=$(head -1 .nvmrc | tr -d ' \r\n' | sed 's/^v//')
+          [ -z "$node" ] && [ -f .node-version ] && node=$(head -1 .node-version | tr -d ' \r\n' | sed 's/^v//')
+          if [ -z "$node" ] && [ -f "$android_dir/package.json" ]; then
+            candidate=$(jq -r '.engines.node // empty' "$android_dir/package.json" 2>/dev/null || true)
+            [[ "$candidate" =~ ^[0-9]+(\.[0-9]+)?$ ]] && node="$candidate"
+          fi
+          [ -z "$node" ] && node=20
 
-          # ---- Java version: repo variable > from Gradle wrapper (8.5+ -> 21, older -> 17) ----
           java="$JAVA_VERSION_VAR"
           if [ -z "$java" ]; then
             java=17
@@ -99,16 +115,16 @@ jobs:
           echo "android=$android"         >> "$GITHUB_OUTPUT"
           echo "android_dir=$android_dir" >> "$GITHUB_OUTPUT"
           echo "windows=$windows"         >> "$GITHUB_OUTPUT"
+          echo "windows_dir=$windows_dir" >> "$GITHUB_OUTPUT"
           {
             echo "### Detected project type"
             echo "| Platform | Type |"; echo "|---|---|"
-            echo "| Android | \`$android\` |"
-            echo "| Windows | \`$windows\` |"
+            echo "| Android | \`$android\` ($android_dir) |"
+            echo "| Windows | \`$windows\` ($windows_dir) |"
             echo "| Node | \`$node\` |"
             echo "| Java | \`$java\` |"
-            [ "$android$windows" = "nonenone" ] && echo "" && echo "Nothing to build in this repo – skipping."
           } >> "$GITHUB_STEP_SUMMARY"
-          echo "Android=$android ($android_dir)  Windows=$windows  Node=$node  Java=$java"
+          echo "Android=$android ($android_dir)  Windows=$windows ($windows_dir)  Node=$node  Java=$java"
 
   # ------------------------------------------------------------------
   android:
@@ -135,16 +151,21 @@ jobs:
           channel: stable
           cache: true
 
-      - if: env.KIND == 'js'
+      - if: env.KIND == 'js' || env.KIND == 'cordova'
         uses: actions/setup-node@v4
         with:
           node-version: ${{ needs.detect.outputs.node }}
+          cache: npm
+          cache-dependency-path: ${{ needs.detect.outputs.android_dir }}/package-lock.json
 
       - name: Decode keystore
         env:
           KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
-          if [ -z "$KS_B64" ]; then echo "::error::Secret ANDROID_KEYSTORE_BASE64 is missing"; exit 1; fi
+          if [ -z "$KS_B64" ] || [ -z "$SIGN_STORE_PASSWORD" ] || [ -z "$SIGN_KEY_ALIAS" ] || [ -z "$SIGN_KEY_PASSWORD" ]; then
+            echo "::error::Android signing requires ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD"
+            exit 1
+          fi
           echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
           echo "KS=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
           # Also place a copy next to each app module, in case build.gradle already has a signingConfig
@@ -161,16 +182,26 @@ jobs:
               flutter build apk --release
               flutter build appbundle --release
               ;;
+            cordova)
+              cd "$ADIR"
+              npm ci --no-audit --no-fund
+              npm run sync:web
+              npm test
+              npx cordova prepare android
+              npx cordova build android --release
+              ;;
             js)
-              if   [ -f package-lock.json ]; then npm ci
-              elif [ -f yarn.lock ];        then corepack enable && (yarn install --frozen-lockfile || yarn install)
+              cd "$ADIR"
+              if   [ -f package-lock.json ]; then npm ci --no-audit --no-fund
+              elif [ -f yarn.lock ];        then corepack enable && yarn install --frozen-lockfile
               elif [ -f pnpm-lock.yaml ];   then corepack enable && pnpm install --frozen-lockfile
               else npm install; fi
               if ls capacitor.config.* >/dev/null 2>&1; then
                 npm run build --if-present
                 npx cap sync android
               fi
-              cd android && chmod +x gradlew && ./gradlew assembleRelease bundleRelease --no-daemon
+              if [ -f android/gradlew ]; then cd android; fi
+              chmod +x gradlew && ./gradlew assembleRelease bundleRelease --no-daemon
               ;;
             gradle)
               cd "$ADIR" && chmod +x gradlew && ./gradlew assembleRelease bundleRelease --no-daemon
@@ -231,6 +262,7 @@ jobs:
         shell: pwsh
     env:
       KIND: ${{ needs.detect.outputs.windows }}
+      WDIR: ${{ needs.detect.outputs.windows_dir }}
       APP_NAME: ${{ github.event.repository.name }}
       PFX_PASSWORD: ${{ secrets.WINDOWS_PFX_PASSWORD }}
       TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
@@ -280,10 +312,9 @@ jobs:
         uses: Swatinem/rust-cache@v2
         with:
           workspaces: |
-            src-tauri -> target
-            . -> target
+            ${{ needs.detect.outputs.windows_dir }}/src-tauri -> target
 
-      - if: env.KIND == 'tauri' && hashFiles('package.json') != ''
+      - if: env.KIND == 'tauri'
         uses: actions/setup-node@v4
         with:
           node-version: ${{ needs.detect.outputs.node }}
@@ -291,21 +322,26 @@ jobs:
       - name: Build Tauri app
         if: env.KIND == 'tauri'
         run: |
-          if (Test-Path package.json) {
-            if (Test-Path pnpm-lock.yaml)    { corepack enable; $pm = 'pnpm'; pnpm install --frozen-lockfile }
-            elseif (Test-Path yarn.lock)     { corepack enable; $pm = 'yarn'; yarn install }
-            elseif (Test-Path package-lock.json) { $pm = 'npm'; npm ci }
-            else                             { $pm = 'npm'; npm install }
-            if ($LASTEXITCODE -ne 0) { exit 1 }
-            $pkg = Get-Content package.json -Raw | ConvertFrom-Json
-            if ($pkg.scripts -and $pkg.scripts.tauri) { & $pm run tauri build } else { npx --yes @tauri-apps/cli build }
-          } else {
-            $v1 = Select-String -Path src-tauri/Cargo.toml -Pattern '^\s*tauri\s*=\s*(\{[^}]*version\s*=\s*)?"[\^~=]?1\.' -Quiet
-            if ($v1) { cargo install tauri-cli --version "^1" --locked } else { cargo install tauri-cli --version "^2" --locked }
-            cargo tauri build
-          }
-          if ($LASTEXITCODE -ne 0) { exit 1 }
-          foreach ($t in 'src-tauri/target/release', 'target/release') {
+          Push-Location $env:WDIR
+          try {
+            if (Test-Path package.json) {
+              if (Test-Path pnpm-lock.yaml) { corepack enable; pnpm install --frozen-lockfile }
+              elseif (Test-Path yarn.lock) { corepack enable; yarn install --frozen-lockfile }
+              elseif (Test-Path package-lock.json) { npm ci --no-audit --no-fund }
+              else { npm install }
+              if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed' }
+              $pkg = Get-Content package.json -Raw | ConvertFrom-Json
+              if ($pkg.scripts -and $pkg.scripts.PSObject.Properties.Name -contains 'build') { npm run build }
+              else { npx tauri build }
+            } else {
+              $v1 = Select-String -Path src-tauri/Cargo.toml -Pattern '^\s*tauri\s*=\s*(\{[^}]*version\s*=\s*)?"[\^~=]?1\.' -Quiet
+              if ($v1) { cargo install tauri-cli --version "^1" --locked } else { cargo install tauri-cli --version "^2" --locked }
+              if ($LASTEXITCODE -ne 0) { throw 'Tauri CLI installation failed' }
+              cargo tauri build
+            }
+            if ($LASTEXITCODE -ne 0) { throw 'Tauri build failed' }
+          } finally { Pop-Location }
+          foreach ($t in "$env:WDIR/src-tauri/target/release", "$env:WDIR/target/release") {
             if (Test-Path "$t/bundle") {
               Get-ChildItem "$t/bundle" -Recurse -Include *.msi, *.exe | Copy-Item -Destination signed-out
             }

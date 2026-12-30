@@ -222,23 +222,75 @@ fn show_main(app: &tauri::AppHandle) {
     }
 }
 
-// Register this exe to launch at Windows login, hidden to tray.
-fn enable_autostart() {
-    if let Ok(exe) = std::env::current_exe() {
-        let cmd = format!("\"{}\" --hidden", exe.display());
-        let _ = std::process::Command::new("reg")
-            .args([
-                "add",
-                r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run",
-                "/v",
-                "NepaliCalendar",
-                "/t",
-                "REG_SZ",
-                "/d",
-                &cmd,
-                "/f",
-            ])
-            .output();
+// Windows login autostart is opt-in; no registry write happens during setup.
+#[cfg(windows)]
+fn autostart_enabled() -> bool {
+    std::process::Command::new("reg")
+        .args([
+            "query",
+            r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run",
+            "/v",
+            "NepaliCalendar",
+        ])
+        .output()
+        .map(|o| o.status.success())
+        .unwrap_or(false)
+}
+
+#[cfg(not(windows))]
+fn autostart_enabled() -> bool {
+    false
+}
+
+#[tauri::command]
+fn autostart_status() -> serde_json::Value {
+    serde_json::json!({"supported": cfg!(windows), "enabled": autostart_enabled()})
+}
+
+#[tauri::command]
+fn set_autostart(enabled: bool) -> Result<bool, String> {
+    #[cfg(windows)]
+    {
+        if !enabled && !autostart_enabled() {
+            return Ok(false);
+        }
+        let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+        let command = format!("\"{}\" --hidden", exe.display());
+        let output = if enabled {
+            std::process::Command::new("reg")
+                .args([
+                    "add",
+                    r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run",
+                    "/v",
+                    "NepaliCalendar",
+                    "/t",
+                    "REG_SZ",
+                    "/d",
+                    &command,
+                    "/f",
+                ])
+                .output()
+        } else {
+            std::process::Command::new("reg")
+                .args([
+                    "delete",
+                    r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run",
+                    "/v",
+                    "NepaliCalendar",
+                    "/f",
+                ])
+                .output()
+        }
+        .map_err(|e| e.to_string())?;
+        if !output.status.success() {
+            return Err(String::from_utf8_lossy(&output.stderr).trim().to_string());
+        }
+        return Ok(autostart_enabled());
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = enabled;
+        Err("Windows login autostart is not supported on this platform".into())
     }
 }
 
@@ -248,6 +300,8 @@ fn main() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
             set_tray_tip,
+            autostart_status,
+            set_autostart,
             set_bar_always_on_top,
             start_bar_drag,
             show_main_window,
@@ -268,8 +322,6 @@ fn main() {
             tray: Mutex::new(None),
         })
         .setup(move |app| {
-            enable_autostart();
-
             let show = MenuItem::with_id(app, "show", "Show Nepali Calendar", true, None::<&str>)?;
             let bar = MenuItem::with_id(app, "bar", "Show / hide date bar", true, None::<&str>)?;
             let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
@@ -326,6 +378,9 @@ fn main() {
             let win = app.get_webview_window("main").expect("main window");
             if start_hidden {
                 let _ = win.hide();
+                if let Some(b) = app.get_webview_window("bar") {
+                    let _ = b.hide();
+                }
             }
             // Minimize button -> hide to tray instead of taskbar.
             let win2 = win.clone();
