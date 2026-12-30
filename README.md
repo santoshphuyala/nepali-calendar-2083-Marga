@@ -51,6 +51,8 @@ CORS is never wildcard. Static serving is limited to public app assets; `server.
 - The PIN uses PBKDF2-SHA-256 where Web Crypto is available, migrates legacy hashes after a successful unlock, and persists failed-attempt throttling. The PIN protects the UI; it does **not** encrypt the underlying stored data.
 - Imported IDs are remapped in occurrence, snooze, fired-reminder, and notification-history references when necessary.
 
+Browser notification permission is requested only when you tap **Enable**. If notifications are blocked or unsupported, the calendar banner stays hidden; **Settings → Notifications & reminders** shows the status, and in-app reminders continue to work.
+
 ## Android
 
 Requirements: Node 20+, npm, JDK 17, and Android SDK 36.

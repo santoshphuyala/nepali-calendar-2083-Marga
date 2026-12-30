@@ -316,6 +316,31 @@ test('native reminders request public lock-screen visibility and high importance
   assert.equal(options.data.npcal, true);
 });
 
+test('notification banner only appears when permission is undecided', () => {
+  const { app, context, document } = fresh();
+  let requests = 0;
+  context.Notification = {
+    permission: 'denied',
+    requestPermission() { requests++; return Promise.resolve('granted'); },
+  };
+  app.updateNotifBanner();
+  assert.equal(document.getElementById('notifBanner').hidden, true);
+  context.Notification.permission = 'default';
+  app.updateNotifBanner();
+  assert.equal(document.getElementById('notifBanner').hidden, false);
+  assert.equal(requests, 0, 'rendering the banner must not request permission');
+  context.Notification.permission = 'granted';
+  app.updateNotifBanner();
+  assert.equal(document.getElementById('notifBanner').hidden, true);
+});
+
+test('reminder entry saving does not automatically request notification permission', () => {
+  const source = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const requests = source.match(/Notification\.requestPermission\(/g) || [];
+  assert.equal(requests.length, 1, 'only the explicit Enable action should request permission');
+  assert.match(source, /async function askPerm\(\)[\s\S]*Notification\.requestPermission\(/);
+});
+
 test('service worker bypasses APIs below a repository scope', async () => {
   const source = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8');
   const listeners = {}; let matches = 0; let fetched;
