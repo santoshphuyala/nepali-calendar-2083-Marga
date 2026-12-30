@@ -69,8 +69,8 @@ jobs:
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           echo "Using build-tools: $BT"
           mkdir -p signed-out
-          find app-android/platforms/android/app/build/outputs -type f -name '*.apk' -iname '*release*' \
-            -not -path '*/node_modules/*' | sort > "$RUNNER_TEMP/files.txt"
+          find . -type f -name '*.apk' -iname '*release*' -path '*/outputs/*' \
+            -not -path '*/node_modules/*' -not -path './signed-out/*' | sort > "$RUNNER_TEMP/files.txt"
           cat "$RUNNER_TEMP/files.txt"
           while read -r f; do
             name=$(basename "$f")
@@ -86,6 +86,7 @@ jobs:
           rm -f signed-out/*.idsig
           if [ -z "$(ls -A signed-out)" ]; then
             echo "::error::No signed release APK was produced"
+            find . -type f -name '*.apk' -not -path '*/node_modules/*' -print | head -50 || true
             exit 1
           fi
           ls -la signed-out
