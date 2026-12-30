@@ -61,7 +61,7 @@ jobs:
           npm run sync:web
           npm test
           npx cordova prepare android
-          npx cordova build android --release
+          npx cordova build android --release -- --packageType=apk
       - name: Test backup server
         run: python3 -m unittest -v tests/server_test.py
       - name: Sign and verify release APK

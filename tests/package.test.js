@@ -26,7 +26,7 @@ test('the unused conflicting calendar table is not shipped', () => {
 
 test('Android workflow signs and verifies a release APK instead of uploading a debug APK', () => {
   const workflow = fs.readFileSync(path.join(root, '.github/workflows/android.yml'), 'utf8');
-  assert.match(workflow, /npx cordova build android --release/);
+  assert.match(workflow, /npx cordova build android --release -- --packageType=apk/);
   assert.match(workflow, /zipalign/);
   assert.match(workflow, /apksigner/);
   assert.match(workflow, /nepali-calendar-signed-apk/);
