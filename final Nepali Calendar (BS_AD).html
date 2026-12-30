@@ -1740,7 +1740,6 @@ $("info").onclick=async e=>{
     if(ty==="leave"&&!v)o.text=t("Office leave","कार्यालय छुट्टी");
     if(ty==="bday")o.rec="yearly";
     if(ty==="shop")o.done=false;
-    if((ty==="task"&&o.time)||ty==="bday"||o.remind)if(window.Notification&&Notification.permission==="default")Notification.requestPermission().catch(()=>{});
     if(endK&&endK>k&&!recV)o.endDate=endK;
   }
   if(recV&&ty!=="bday"){o.rec=recV;if(recUntil)o.recUntil=recUntil}
@@ -1911,12 +1910,10 @@ async function qdSave(){
     if(!txt){toast(t("Write a note first","पहिले नोट लेख्नुहोस्"),"err");return}o={date:k,type:"note",text:txt};if(rec)o.rec=rec;
   }else if(ty==="task"){
     if(!txt){toast(t("Enter a description","विवरण लेख्नुहोस्"),"err");return}o={date:k,type:"task",text:txt,time:val("qdTm"),done:false,tag:val("qdTag")};const r=+val("qdRm");if(r>0)o.remind=r;if(rec)o.rec=rec;
-    if(o.time||o.remind)if(window.Notification&&Notification.permission==="default")Notification.requestPermission().catch(()=>{});
   }else if(ty==="event"){
     if(!txt){toast(t("Enter an event name","कार्यक्रमको नाम लेख्नुहोस्"),"err");return}
     const dn=Math.max(1,Math.min(60,parseInt(val("qdDays"))||1)),endK=shiftBs(k,dn-1);
     o={date:k,type:"event",text:txt,time:val("qdTm"),tag:val("qdTag")};if(dn>1&&endK>k)o.endDate=endK;const r=+val("qdRm");if(r>0)o.remind=r;
-    if(o.remind)if(window.Notification&&Notification.permission==="default")Notification.requestPermission().catch(()=>{});
   }else if(ty==="leave"){
     const dn=Math.max(1,Math.min(60,parseInt(val("qdDays"))||1)),endK=shiftBs(k,dn-1);
     o={date:k,type:"leave",text:txt||t("Office leave","कार्यालय छुट्टी")};if(dn>1&&endK>k)o.endDate=endK;
@@ -2734,9 +2731,10 @@ function updateNotifBanner(){
   const el=$("notifBanner"),tx=$("notifBannerTxt"),ask=$("notifBannerAsk");if(!el)return;
   const p=permState();
   const snoozedPending=Object.values(SNOOZE).filter(v=>v&&v.at>Date.now()).length;
-  if(BANNER_OFF||p==="granted"){el.hidden=true;return}
-  if(p==="unsupported"){tx.textContent=t("🔔 In-app reminders are on. This browser does not support system notifications.","🔔 इन-एप सम्झना सक्रिय छ। यो ब्राउजरले सिस्टम सूचना समर्थन गर्दैन।");ask.hidden=true;el.hidden=false;return}
-  if(p==="denied"){tx.textContent=t("🔕 Notifications are blocked in this browser. Allow them from site settings to get reminders.","🔕 सूचना रोकिएका छन्। साइट सेटिङबाट अनुमति दिनुहोस्।");ask.hidden=true;el.hidden=false;return}
+  /* Only offer an opt-in prompt while permission is undecided. A denied or
+     unsupported browser cannot be fixed by repeatedly showing this card;
+     keep those instructions in Settings instead. */
+  if(BANNER_OFF||p!=="default"){el.hidden=true;return}
   tx.textContent=t("🔔 Enable notifications to get reminders for tasks, birthdays and recurring events.","🔔 काम, जन्मदिन र दोहोरिने घटनाको सम्झनाका लागि सूचना सक्रिय गर्नुहोस्।")+(snoozedPending?" · "+n(snoozedPending)+t(" snoozed"," स्थगित"):"");
   ask.hidden=false;el.hidden=false;
 }

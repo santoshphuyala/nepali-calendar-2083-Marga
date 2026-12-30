@@ -1,5 +1,5 @@
 /* Offline app-shell cache for Nepali Calendar. Bump CACHE when the shell changes. */
-const CACHE = 'npcal-v10';
+const CACHE = 'npcal-v11';
 const FILES = [
   './', './index.html', './xlsx.full.min.js', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon.svg'

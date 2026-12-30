@@ -61,7 +61,7 @@ globalThis.__test={
   itemRow,esc,sig,addItem,merge,normalizeItem,cleanCat,catName,
   pinSetHash,pinCheck,pinLoad,pinSave,pinThrottleSave,pinThrottleLoad,
   init,openDb,writeTx,txStore,rq,putKv,savePanchang,reidx,cvSumRange,
-  nativeOptions,nativeDate,nativePlugin,syncNativeReminders,
+  nativeOptions,nativeDate,nativePlugin,syncNativeReminders,updateNotifBanner,permState,
   bsTs,shiftBs,dk,bsStr
 };`;
   script = script.replace(initMarker, exposure + '\nif(false)' + initMarker);
