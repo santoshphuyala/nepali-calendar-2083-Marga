@@ -68,13 +68,17 @@ The pinned dependencies include Cordova 13, cordova-android 15.1, the file/devic
 
 Reminders use a high-importance Android channel, `VISIBILITY_PUBLIC` through `androidLockscreen: true`, wake-up alarms, and idle delivery where supported. Android system notification settings and lock-screen visibility settings still apply. On Android 12+, open **Alarms & reminders** in notification settings if exact alarms are not already allowed; inexact delivery remains a fallback. `POST_NOTIFICATIONS` is requested at runtime on Android 13+.
 
-Build the normal debug APK with the **Android APK** workflow, or run the commands above locally. The **Build & Sign** workflow can run an Android-only signed release:
+Run the commands above locally for a development debug build. The **Android APK** workflow builds a release APK on `main` or manual dispatch, signs it with the repository keystore, verifies the signature, and uploads `nepali-calendar-signed-apk`; it no longer uploads a debug APK.
 
 ```sh
-gh workflow run build-and-sign.yml --ref arena/a4e76520-nepali-calendar-2083-marga -f platform=android
+gh workflow run android.yml --ref main
 ```
 
-Signing requires the repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`. The signed artifact is uploaded as `android-signed`; the normal debug artifact is `nepali-calendar-debug-apk`.
+Signing requires the repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`. The **Build & Sign** workflow remains available for an Android-only signed release and uploads its artifact as `android-signed`:
+
+```sh
+gh workflow run build-and-sign.yml --ref main -f platform=android
+```
 
 ## Desktop
 
@@ -109,7 +113,7 @@ The tests cover HTML escaping, deduplication signatures, all 73,051 embedded BS-
 ## CI and reproducibility
 
 - `.nvmrc` pins Node 20; Android and desktop use exact npm versions and lockfiles.
-- `android.yml` builds/tests the debug APK and runs server tests.
+- `android.yml` builds/tests a release APK, signs and verifies it with the repository keystore, runs server tests, and uploads only the signed APK artifact. Signed builds run on `main` or manual dispatch, not pull requests from untrusted forks.
 - `desktop.yml` builds the Windows Tauri installer with the locked Tauri CLI.
 - `build-and-sign.yml` detects nested Cordova/Tauri projects, supports `platform=android` or `platform=windows` for manual dispatch, and signs release artifacts. Optional variables `BUILD_ANDROID=false` and `BUILD_WINDOWS=false` can disable platforms.
 
