@@ -4,33 +4,53 @@ on:
   push:
     branches: [main]
     paths:
+      - "index.html"
+      - "sw.js"
+      - "manifest.webmanifest"
+      - "xlsx.full.min.js"
+      - "icon*"
       - "app-desktop/**"
+      - "_build_desktop.bat"
+      - "scripts/sync-web.js"
+      - "tests/**"
+      - "server.py"
+      - ".github/workflows/desktop.yml"
+  pull_request:
+    paths:
+      - "index.html"
+      - "sw.js"
+      - "manifest.webmanifest"
+      - "xlsx.full.min.js"
+      - "icon*"
+      - "app-desktop/**"
+      - "scripts/sync-web.js"
+      - "tests/**"
+      - "server.py"
       - ".github/workflows/desktop.yml"
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   windows:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-
+          cache: npm
+          cache-dependency-path: app-desktop/package-lock.json
       - uses: dtolnay/rust-toolchain@stable
-
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: app-desktop/src-tauri
-
-      - name: Install Tauri CLI
-        run: npm install -g @tauri-apps/cli
-
-      - name: Build Windows app
+      - name: Build Windows app with locked Tauri CLI
         working-directory: app-desktop
-        run: tauri build
-
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
       - uses: actions/upload-artifact@v4
         with:
           name: nepali-calendar-desktop

@@ -1,23 +1,41 @@
 {
   "name": "com.nepali.calendar",
   "displayName": "Nepali Calendar",
-  "version": "1.0.0",
-  "description": "A sample Apache Cordova application that responds to the deviceready event.",
-  "main": "index.js",
+  "version": "1.1.0",
+  "description": "Offline Nepali BS/AD calendar with local lock-screen reminders",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "sync:web": "node ../scripts/sync-web.js",
+    "check:web": "node ../scripts/sync-web.js --check",
+    "test": "npm run check:web && node --test ../tests/app.test.js ../tests/package.test.js",
+    "build": "npm run sync:web && cordova build android"
   },
-  "keywords": [
-    "ecosystem:cordova"
-  ],
-  "author": "Apache Cordova Team",
-  "license": "Apache-2.0",
+  "dependencies": {
+    "cordova-plugin-device": "3.0.0",
+    "cordova-plugin-file": "8.1.3",
+    "cordova-plugin-local-notifications-continued": "1.2.7"
+  },
   "devDependencies": {
-    "cordova-android": "^15.1.0"
+    "cordova": "13.0.0",
+    "cordova-android": "15.1.0",
+    "fake-indexeddb": "6.2.9"
   },
   "cordova": {
     "platforms": [
       "android"
-    ]
+    ],
+    "plugins": {
+      "cordova-plugin-device": {},
+      "cordova-plugin-file": {
+        "ANDROIDX_WEBKIT_VERSION": "1.4.0"
+      },
+      "cordova-plugin-local-notifications-continued": {
+        "ANDROIDX_WEBKIT_VERSION": "1.4.0",
+        "ANDROIDX_CORE_VERSION": "1.12.0"
+      }
+    }
+  },
+  "engines": {
+    "node": ">=20.17.0"
   }
 }

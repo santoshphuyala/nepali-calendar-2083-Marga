@@ -18,3 +18,7 @@ Thumbs.db
 tools/
 
 backups/
+
+# Python test/cache artifacts
+__pycache__/
+*.pyc
