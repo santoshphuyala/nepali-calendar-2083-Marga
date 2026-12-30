@@ -33,3 +33,13 @@ test('Android workflow signs and verifies a release APK instead of uploading a d
   assert.doesNotMatch(workflow, /app-debug\.apk|nepali-calendar-debug-apk|build debug APK/);
   assert.doesNotMatch(workflow, /^\s+pull_request:/m);
 });
+
+test('both Android workflows emit APKs with increasing CI version codes', () => {
+  for (const file of ['.github/workflows/android.yml', '.github/workflows/build-and-sign.yml']) {
+    const workflow = fs.readFileSync(path.join(root, file), 'utf8');
+    assert.match(workflow, /npx cordova build android --release -- --packageType=apk --versionCode=/);
+    assert.ok(workflow.includes('VERSION_CODE=$(( $(date +%s) - 1700000000 ))'), file);
+  }
+  const universal = fs.readFileSync(path.join(root, '.github/workflows/build-and-sign.yml'), 'utf8');
+  assert.match(universal, /--packageType=bundle --versionCode=/);
+});

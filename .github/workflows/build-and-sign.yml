@@ -188,7 +188,12 @@ jobs:
               npm run sync:web
               npm test
               npx cordova prepare android
-              npx cordova build android --release
+              # Share a monotonically increasing CI version code across both
+              # Android workflows so either artifact can update the app.
+              VERSION_CODE=$(( $(date +%s) - 1700000000 ))
+              echo "Android versionCode=$VERSION_CODE"
+              npx cordova build android --release -- --packageType=apk --versionCode="$VERSION_CODE"
+              npx cordova build android --release -- --packageType=bundle --versionCode="$VERSION_CODE"
               ;;
             js)
               cd "$ADIR"
@@ -225,7 +230,7 @@ jobs:
                 "$BT/apksigner" sign --ks "$KS" --ks-key-alias "$SIGN_KEY_ALIAS" \
                   --ks-pass env:SIGN_STORE_PASSWORD --key-pass env:SIGN_KEY_PASSWORD \
                   --out "signed-out/$name" "$RUNNER_TEMP/aligned.apk"
-                "$BT/apksigner" verify --print-certs "signed-out/$name" | head -2
+                "$BT/apksigner" verify --print-certs "signed-out/$name"
                 ;;
               *.aab)
                 cp "$f" "signed-out/$name"

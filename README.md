@@ -76,11 +76,13 @@ Run the commands above locally for a development debug build. The **Android APK*
 gh workflow run android.yml --ref main
 ```
 
-Signing requires the repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`. The **Build & Sign** workflow remains available for an Android-only signed release and uploads its artifact as `android-signed`:
+Signing requires the repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`. Both Android workflows pass an increasing CI `versionCode` to Cordova so repeated builds can update the same installation. The **Build & Sign** workflow produces both APK and AAB files and uploads them as `android-signed`:
 
 ```sh
 gh workflow run build-and-sign.yml --ref main -f platform=android
 ```
+
+To update an existing installation, the APK must be signed with the **same certificate** as the installed app. If it was installed from a debug build or a different key, back up its data and uninstall it before installing the release build, or sign with the original key; Android rejects a different signing certificate even when the version code is higher.
 
 ## Desktop
 

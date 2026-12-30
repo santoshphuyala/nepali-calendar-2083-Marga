@@ -61,7 +61,10 @@ jobs:
           npm run sync:web
           npm test
           npx cordova prepare android
-          npx cordova build android --release -- --packageType=apk
+          # Use the same increasing CI version-code scheme as Build & Sign.
+          VERSION_CODE=$(( $(date +%s) - 1700000000 ))
+          echo "Android versionCode=$VERSION_CODE"
+          npx cordova build android --release -- --packageType=apk --versionCode="$VERSION_CODE"
       - name: Test backup server
         run: python3 -m unittest -v tests/server_test.py
       - name: Sign and verify release APK
