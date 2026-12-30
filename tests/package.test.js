@@ -23,3 +23,13 @@ test('native and desktop web assets have no stale copies', () => {
 test('the unused conflicting calendar table is not shipped', () => {
   assert.equal(fs.existsSync(path.join(root, 'bs_cal_data.js')), false);
 });
+
+test('Android workflow signs and verifies a release APK instead of uploading a debug APK', () => {
+  const workflow = fs.readFileSync(path.join(root, '.github/workflows/android.yml'), 'utf8');
+  assert.match(workflow, /npx cordova build android --release/);
+  assert.match(workflow, /zipalign/);
+  assert.match(workflow, /apksigner/);
+  assert.match(workflow, /nepali-calendar-signed-apk/);
+  assert.doesNotMatch(workflow, /app-debug\.apk|nepali-calendar-debug-apk|build debug APK/);
+  assert.doesNotMatch(workflow, /^\s+pull_request:/m);
+});
